@@ -1,0 +1,59 @@
+package modelo.entidades;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class TanqueTest {
+    TanquePrueba tanque;
+
+    public class TanquePrueba extends Tanque{
+        public TanquePrueba(Coordenada c, int vida) {
+            super(c, vida);
+        }
+
+        public Coordenada getCoordenadas(){
+            return coordenada;
+        }
+
+        public boolean getActivo(){
+            return activo;
+        }
+        public int getVida(){
+            return vida;
+        }
+    }
+
+    @BeforeEach
+    void setUp() {
+        tanque = new TanquePrueba(new Coordenada(10, 5), 3);
+    }
+
+    @Test
+    void testTanqueSeMueveHaciaArriba() {
+        tanque.cambiarDireccion(Direccion.ARRIBA);
+        Coordenada c = tanque.getCoordenadas();
+        assertTrue(c.estaEnMismoLugar(new Coordenada(10, 3)));
+    }
+
+    @Test
+    void testTanqueSeMueveHaciaArribaYLuegoHaciaAbajo() {
+        tanque.cambiarDireccion(Direccion.ARRIBA);
+        tanque.cambiarDireccion(Direccion.ABAJO);
+        Coordenada c = tanque.getCoordenadas();
+        assertTrue(c.estaEnMismoLugar(new Coordenada(10, 5)));
+    }
+
+    @Test
+    void testTanqueRecibeDanoPeroNoMuere(){
+        tanque.recibirDano(2);
+        assertTrue(tanque.getActivo());
+    }
+
+    @Test
+    void testTanqueRecibeDanoYQuedaInactivo(){
+        tanque.recibirDano(3);
+        assertFalse(tanque.getActivo());
+    }
+}
