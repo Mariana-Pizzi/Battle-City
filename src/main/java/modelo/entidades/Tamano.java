@@ -8,4 +8,12 @@ public class Tamano {
         this.ancho = ancho;
         this.largo = largo;
     }
+
+    public int getAncho() {
+        return ancho;
+    }
+
+    public int getLargo() {
+        return largo;
+    }
 }
