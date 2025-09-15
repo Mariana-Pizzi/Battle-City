@@ -19,10 +19,10 @@ public class Grilla {
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
     public boolean entidadDentroDeLimites(Entidad e) {
-        return e.getPosicionX() >= 0 &&
-                e.getPosicionY() >= 0 &&
-                e.getPosicionX() + e.getAncho() <= cantidadColumnas * (double) tamanoCeldaPixeles &&
-                e.getPosicionY() + e.getAlto() <= cantidadFilas * (double) tamanoCeldaPixeles;
+        return e.getCoordenada().getX() >= 0 &&
+                e.getCoordenada().getY() >= 0 &&
+                e.getCoordenada().getX() + e.getTamano().getAncho() <= cantidadColumnas * (double) tamanoCeldaPixeles &&
+                e.getCoordenada().getY() + e.getTamano().getLargo() <= cantidadFilas * (double) tamanoCeldaPixeles;
     }
 
     public boolean dentroDeLimites(int fila, int columna) {

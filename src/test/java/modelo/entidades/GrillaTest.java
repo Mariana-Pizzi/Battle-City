@@ -15,9 +15,24 @@ class GrillaTest {
     private int FILAS = 3;
     private int TAMANO = 16;
 
-    static class EntidadPrueba extends Entidad {
+
+    static class EntidadPrueba implements Entidad {
+        private Coordenada coordenada;
+        private Tamano tamano;
+
         EntidadPrueba(double x, double y, int ancho, int alto) {
-            super(x, y, ancho, alto);
+            this.coordenada = new Coordenada(x, y);
+            this.tamano = new Tamano(ancho, alto);
+        }
+
+        @Override
+        public Coordenada getCoordenada() {
+            return coordenada;
+        }
+
+        @Override
+        public Tamano getTamano() {
+            return tamano;
         }
     }
 
