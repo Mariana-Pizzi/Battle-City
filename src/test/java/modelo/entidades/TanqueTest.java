@@ -8,13 +8,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class TanqueTest {
     TanquePrueba tanque;
 
-    public class TanquePrueba extends Tanque{
+    public static class TanquePrueba extends Tanque{
         public TanquePrueba(Coordenada c, int vida) {
             super(c, vida);
-        }
-
-        public Coordenada getCoordenadas(){
-            return coordenada;
         }
 
         public boolean getActivo(){
@@ -33,7 +29,7 @@ class TanqueTest {
     @Test
     void testTanqueSeMueveHaciaArriba() {
         tanque.cambiarDireccion(Direccion.ARRIBA);
-        Coordenada c = tanque.getCoordenadas();
+        Coordenada c = tanque.getCoordenada();
         assertTrue(c.estaEnMismoLugar(new Coordenada(10, 3)));
     }
 
@@ -41,7 +37,7 @@ class TanqueTest {
     void testTanqueSeMueveHaciaArribaYLuegoHaciaAbajo() {
         tanque.cambiarDireccion(Direccion.ARRIBA);
         tanque.cambiarDireccion(Direccion.ABAJO);
-        Coordenada c = tanque.getCoordenadas();
+        Coordenada c = tanque.getCoordenada();
         assertTrue(c.estaEnMismoLugar(new Coordenada(10, 5)));
     }
 

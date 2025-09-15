@@ -1,22 +1,18 @@
 package modelo.entidades;
 
-public abstract class Tanque implements Movible, Disparable, Destructible, Direccionable{
-    public static final int ANCHO = 20;
-    public static final int ALTO  = 20;
+public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable{
+    public static final Tamano TAMANO = new Tamano(20,20);
 
-    protected Tamano tamano;
     protected boolean activo;
     protected Direccion direccion;
     protected int velocidadPx;
     protected int vida;
     protected int fuerzaDisparo;
     protected boolean disparadoDisponible;
-    protected Coordenada coordenada;
 
     public Tanque(Coordenada coordenada, int vida) {
-        this.coordenada = coordenada;
+        super(coordenada, TAMANO);
         this.vida = vida;
-        this.tamano = new Tamano(20, 20);
         this.activo = true;
         this.direccion = Direccion.ARRIBA;
         this.velocidadPx = 2;
@@ -35,7 +31,7 @@ public abstract class Tanque implements Movible, Disparable, Destructible, Direc
 
     @Override
     public void mover() {
-        coordenada.trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx);
+        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx);
     }
 
     @Override
@@ -46,7 +42,7 @@ public abstract class Tanque implements Movible, Disparable, Destructible, Direc
 
     @Override
     public void disparar() {
-        Bala bala = new Bala(coordenada, direccion, fuerzaDisparo);
+        Bala bala = new Bala(getCoordenada(), direccion, fuerzaDisparo);
     }
 
     @Override

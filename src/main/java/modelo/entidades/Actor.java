@@ -19,4 +19,8 @@ public abstract class Actor {
         return coordenada;
     }
 
+    protected boolean getActivo() {
+        return activo;
+    }
+
 }
