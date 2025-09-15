@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-public abstract class Actor {
+public abstract class Actor implements Entidad {
     private boolean activo;
     private Tamano tamano;
     private Coordenada coordenada;
@@ -15,12 +15,22 @@ public abstract class Actor {
         return coordenada.estaEnMismoLugar(otroActor.coordenada);
     }
 
-    protected Coordenada getCoordenada() {
+    @Override
+    public Coordenada getCoordenada() {
         return coordenada;
     }
+
+    @Override
+    public Tamano getTamano() {return tamano;}
 
     protected boolean getActivo() {
         return activo;
     }
+
+    protected abstract boolean bloqueadoPorAgua();
+
+    protected abstract boolean bloqueadoPorAcero();
+
+    protected abstract boolean bloqueadoPorLadrillo();
 
 }

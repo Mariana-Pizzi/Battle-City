@@ -1,11 +1,25 @@
 package modelo.entidades;
 
-public abstract class Bloque extends Actor {
+public abstract class Bloque implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
 
+    private Coordenada coordenada;
+    private Tamano tamano;
+
     protected Bloque(Coordenada coordenada) {
-        super(coordenada, TAMANO);
+        this.coordenada = coordenada;
+        this.tamano = TAMANO;
     }
 
     public abstract boolean bloqueaPasoDe(Actor actor);
+
+    @Override
+    public Coordenada getCoordenada() {
+        return coordenada;
+    }
+
+    @Override
+    public Tamano getTamano() {
+        return tamano;
+    }
 }

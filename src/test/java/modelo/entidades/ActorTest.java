@@ -11,6 +11,10 @@ class ActorTest {
         ActorPrueba(Coordenada c, Tamano t) {
             super(c, t);
         }
+
+        @Override public boolean bloqueadoPorAgua()     { return false; }
+        @Override public boolean bloqueadoPorLadrillo() { return false; }
+        @Override public boolean bloqueadoPorAcero()    { return false; }
     }
 
     @Nested
