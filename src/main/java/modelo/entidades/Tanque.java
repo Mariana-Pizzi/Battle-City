@@ -9,6 +9,9 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     protected int vida;
     protected int fuerzaDisparo;
     protected boolean disparadoDisponible;
+    private boolean detenidoEnAgua;
+    private boolean detenidoEnAcero;
+    private boolean detenidoEnLadrillo;
 
     public Tanque(Coordenada coordenada, int vida) {
         super(coordenada, TAMANO);
@@ -51,6 +54,21 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         if(vida <= 0){
             activo = false;
         }
+    }
+
+    @Override
+    public boolean bloqueadoPorAgua(){
+        return true;
+    }
+
+    @Override
+    public boolean bloqueadoPorAcero(){
+        return true;
+    }
+
+    @Override
+    public boolean bloqueadoPorLadrillo(){
+        return true;
     }
 
 }

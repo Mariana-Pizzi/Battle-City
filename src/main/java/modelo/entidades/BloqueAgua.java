@@ -5,13 +5,9 @@ public class BloqueAgua extends Bloque{
         super(coordenada);
     }
 
+    @Override
     public boolean bloqueaPasoDe(Actor actor){
-        if(actor instanceof Bala) {
-            return false;
-        }else if(actor instanceof Tanque){
-            return true;
-        }
-        return true;
+        return actor.bloqueadoPorAgua();
     }
 
 

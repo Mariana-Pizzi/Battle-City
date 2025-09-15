@@ -18,8 +18,9 @@ public class BloqueLadrillo extends Bloque implements Destructible {
         }
     }
 
+    @Override
     public boolean bloqueaPasoDe(Actor actor){
-        return !destruido;
+        return !destruido && actor.bloqueadoPorLadrillo();
     }
 
 }

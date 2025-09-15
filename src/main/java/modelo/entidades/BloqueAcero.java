@@ -6,6 +6,6 @@ public class BloqueAcero extends Bloque{
     }
 
     public boolean bloqueaPasoDe(Actor actor){
-        return true;
+        return actor.bloqueadoPorAcero();
     }
 }
