@@ -8,7 +8,7 @@ public class Tablero {
 
     public Tablero(Grilla grilla) {
         this.grilla = grilla;
-        this.celdas = new Bloque[grilla.getCantidadFilas()][grilla.getCantidadColumnas()];
+        this.celdas = new Entidad[grilla.getCantidadFilas()][grilla.getCantidadColumnas()];
     }
 
     private void validarCelda(Celda celda) {
