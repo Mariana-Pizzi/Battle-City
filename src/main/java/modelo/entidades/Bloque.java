@@ -5,15 +5,25 @@ public abstract class Bloque implements Entidad {
 
     private Coordenada coordenada;
     private Tamano tamano;
+    private boolean destruido;
 
     protected Bloque(Coordenada coordenada) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
+        this.destruido = false;
     }
 
     public abstract boolean bloqueaPasoDe(Actor actor);
 
     public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
+
+    public void marcarDestruido() {
+        destruido = true;
+    }
+
+    public boolean estaDestruido() {
+        return destruido;
+    }
 
     @Override
     public Coordenada getCoordenada() {

@@ -14,15 +14,8 @@ public class GestorDeColisiones {
         if(impacto.destruirBala) {
             bala.destruir();
         }
-    }
-
-    public void resolver(Bala bala, BloqueLadrillo ladrillo) {
-        ImpactoBloque impacto = ladrillo.reaccionarAlImpacto(bala);
-        if(impacto.destruirBala) {
-            bala.destruir();
-        }
-        if(impacto.destruirBloque){
-            ladrillo.recibirDano(bala.getDano());
+        if(impacto.destruirBloque) {
+            bloque.marcarDestruido();
         }
     }
 
