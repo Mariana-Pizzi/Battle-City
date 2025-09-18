@@ -23,4 +23,12 @@ public class BloqueLadrillo extends Bloque implements Destructible {
         return !destruido && actor.bloqueadoPorLadrillo();
     }
 
+
+    @Override
+    public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        if (destruido) {
+            return ImpactoBloque.destruirBalaYBloque()
+        }
+        return ImpactoBloque.destruirBala();
+    }
 }
