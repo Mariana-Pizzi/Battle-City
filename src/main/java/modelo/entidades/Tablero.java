@@ -1,8 +1,7 @@
 package modelo.entidades;
 
-import modelo.excepciones.CeldaFueraRangoError;
-
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 public class Tablero implements RegistroTablero {
@@ -14,7 +13,7 @@ public class Tablero implements RegistroTablero {
     private List<Bala> balas;
     private Base base;
     private Spawn spawn;
-    private SistemaDeColisiones colisiones;
+    private GestorDeColisiones colisiones;
 
     public Tablero() {
         this.grilla = new Grilla();
@@ -23,9 +22,7 @@ public class Tablero implements RegistroTablero {
         this.tanques = new ArrayList<>();
         this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
-        this.base = new Base();
-        this.spawn = new Spawn();
-        this.colisiones = new SistemaDeColisiones();
+        this.colisiones = new GestorDeColisiones();
     }
 
     public void colocarEnCelda(Bloque bloque) {
@@ -83,6 +80,17 @@ public class Tablero implements RegistroTablero {
             }
         }
         //resolver sistema de colisiones (bala-bala, bala-tanque, bala-bloque, tanque-bloque, bala-base)
+    }
+
+    public void eliminarBalaFuera() {
+        Iterator<Bala> balaIt = balas.iterator();
+        while (balaIt.hasNext()) {
+            Bala b = balaIt.next();
+            if (!grilla.entidadDentroDeLimites(b)) {
+                b.destruir();
+                balaIt.remove();
+            }
+        }
     }
 
 }
