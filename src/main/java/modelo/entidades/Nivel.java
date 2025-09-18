@@ -1,0 +1,104 @@
+package modelo.entidades;
+
+import java.util.List;
+
+public class Nivel {
+
+    private int numero;
+    private Tablero tablero;
+    private Estado estado;
+    private List<Jugador> jugadores;
+    private List<TanqueJugador> tanques;
+    private Base base;
+    private Spawn spawn;
+
+    private List<BloqueAgua> bloquesAgua;
+    private List<BloqueAcero> bloquesAcero;
+    private List<BloqueBosque> bloquesBosque;
+    private List<BloqueLadrillo> bloquesLadrillo;
+
+    private List<TanqueRapido> enemigosRapidos;
+    private List<TanqueBasico> enemigosBasicos;
+    private List<TanqueReforzado> enemigosReforzados;
+
+    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn, List<BloqueAgua> bAgua, List<BloqueAcero> bAcero, List<BloqueBosque> bBosque, List<BloqueLadrillo> bLadrillo, List<TanqueRapido> eRapido, List<TanqueBasico> eBasico, List<TanqueReforzado> eReforzado) {
+        this.tanques = tanques;
+        this.base = base;
+        this.spawn = spawn;
+        this.bloquesAgua = bAgua;
+        this.bloquesAcero = bAcero;
+        this.bloquesBosque = bBosque;
+        this.bloquesLadrillo = bLadrillo;
+        this.enemigosRapidos = eRapido;
+        this.enemigosBasicos = eBasico;
+        this.enemigosReforzados = eReforzado;
+
+        this.numero = 0;
+        this.estado = Estado.CORRIENDO;
+        this.tablero = new Tablero();
+        llenarTablero(bAcero, bAgua, bBosque, bLadrillo);
+    }
+
+    public void iniciar(List<Jugador> jugadores) {
+        this.jugadores = jugadores;
+        for (Jugador jugador : jugadores) {
+            jugador.asignarTanque(tanques.get(jugador.getId()));
+        }
+        this.estado = Estado.CORRIENDO;
+    }
+
+    public void actualizar(Reloj reloj) {
+        tablero.actualizar(reloj);
+        //spawn y cosas con temporizadores corresponde que vayan aca ¿?
+    }
+
+    public void colocarBloque(List<? extends Bloque> bloques){
+        for (Bloque bloque : bloques) {
+            tablero.colocarEntidadEnCelda(bloque);
+        }
+    }
+
+    public void colocarTanque(List<? extends Tanque> tanques){
+        for (Tanque tanque : tanques) {
+            tablero.colocarEntidadEnCelda(tanque);
+        }
+    }
+
+    public void llenarTablero(List<BloqueAcero> bloquesAcero, List<BloqueAgua> bloquesAgua, List<BloqueBosque> bloquesBosque, List<BloqueLadrillo> bloquesLadrillo) {
+        colocarBloque(bloquesAcero);
+        colocarBloque(bloquesAgua);
+        colocarBloque(bloquesBosque);
+        colocarBloque(bloquesLadrillo);
+
+        colocarTanque(tanques);
+        colocarTanque(enemigosBasicos);
+        colocarTanque(enemigosRapidos);
+        colocarTanque(enemigosReforzados);
+
+        tablero.colocarEntidadEnCelda(base);
+        tablero.colocarEntidadEnCelda(spawn);
+    }
+
+    public boolean verificarEnemigosVivos() {
+        for (TanqueBasico e : enemigosBasicos) if (e.estaActivo()) return true;
+        for (TanqueRapido e : enemigosRapidos) if (e.estaActivo()) return true;
+        for (TanqueReforzado e : enemigosReforzados) if (e.estaActivo()) return true;
+        return false;
+    }
+
+    public boolean nivelSuperado() {
+        return this.estado == Estado.VICTORIA;
+    }
+
+    public Estado verificarEstadoNivel() {
+        if (estado == Estado.CORRIENDO) {
+            if (!verificarEnemigosVivos()) {
+                estado = Estado.VICTORIA;
+            } else if (base.estaDestruida()) {
+                estado = Estado.DERROTA;
+            }
+        }
+        return estado;
+    }
+
+}
