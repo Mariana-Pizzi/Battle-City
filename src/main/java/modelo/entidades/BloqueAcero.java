@@ -5,7 +5,13 @@ public class BloqueAcero extends Bloque{
         super(coordenada);
     }
 
+    @Override
     public boolean bloqueaPasoDe(Actor actor){
         return actor.bloqueadoPorAcero();
+    }
+
+    @Override
+    public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        return ImpactoBloque.soloDestruirBala();
     }
 }
