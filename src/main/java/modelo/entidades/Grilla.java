@@ -9,13 +9,10 @@ public class Grilla {
     private int cantidadFilas;
     private int tamanoCeldaPixeles;
 
-    public Grilla(int columnas, int filas, int tamanoCelda) {
-        if (columnas <= 0 || filas <= 0 || tamanoCelda <= 0) {
-            throw new NumeroInvalidoError("columna, fila y tamanoCelda deben ser mayor a 0");
-        }
-        this.cantidadColumnas = columnas;
-        this.cantidadFilas = filas;
-        this.tamanoCeldaPixeles = tamanoCelda;
+    public Grilla() {
+        this.cantidadColumnas = 40;
+        this.cantidadFilas = 30;
+        this.tamanoCeldaPixeles = 20;
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
     public boolean entidadDentroDeLimites(Entidad e) {
