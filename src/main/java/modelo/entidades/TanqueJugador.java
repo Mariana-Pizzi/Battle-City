@@ -4,8 +4,8 @@ public class TanqueJugador extends Tanque implements Entidad {
     private long invulnerableHastaNanos;
     private long congeladoHastaNanos;
 
-    public TanqueJugador(Coordenada coordenada, int vida) {
-        super(coordenada, vida);
+    public TanqueJugador(Coordenada coordenada) {
+        super(coordenada, 3);
     }
 
     public boolean esInvulnerable() {
