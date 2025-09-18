@@ -13,6 +13,8 @@ public abstract class Bloque implements Entidad {
 
     public abstract boolean bloqueaPasoDe(Actor actor);
 
+    public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
+
     @Override
     public Coordenada getCoordenada() {
         return coordenada;
