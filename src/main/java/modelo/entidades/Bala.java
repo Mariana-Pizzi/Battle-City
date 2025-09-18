@@ -11,6 +11,7 @@ public class Bala extends Actor implements Movible {
     private boolean detenidoEnAcero;
     private boolean detenidoEnLadrillo;
     private boolean activo;
+    private double dt;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano) {
         super(coordenada, TAMANO);
@@ -22,17 +23,18 @@ public class Bala extends Actor implements Movible {
         this.detenidoEnAcero = true;
         this.detenidoEnLadrillo = true;
         this.activo = true;
+        this.dt = 0;
     }
 
     public void actualizar(Tablero tablero, Reloj reloj) {
-        double dt = reloj.milisDesdeUltimoAvance() / 1000;
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadXSeg * dt);
+        dt = reloj.milisDesdeUltimoAvance() / 1000;
+        mover();
         //chequear colisiones y limites usando tablero/grilla
     }
 
     @Override
     public void mover() {
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx);
+        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx * dt);
     }
 
     public void herir(Tanque t) {
