@@ -1,14 +1,15 @@
 package modelo.entidades;
 
-public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable{
+public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable {
     public static final Tamano TAMANO = new Tamano(20,20);
 
-    protected boolean activo;
     protected Direccion direccion;
     protected int velocidadPx;
     protected int vida;
+    protected Bala balaActiva;
+
+    protected boolean activo;
     protected int fuerzaDisparo;
-    protected boolean disparadoDisponible;
     private boolean detenidoEnAgua;
     private boolean detenidoEnAcero;
     private boolean detenidoEnLadrillo;
@@ -20,7 +21,9 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         this.direccion = Direccion.ARRIBA;
         this.velocidadPx = 2;
         this.fuerzaDisparo = 1;
-        this.disparadoDisponible = true;
+        this.detenidoEnAgua = true;
+        this.detenidoEnAcero = true;
+        this.detenidoEnLadrillo = true;
     }
 
     @Override
@@ -39,13 +42,14 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
 
     @Override
     public boolean puedeDisparar() {
-        //si bala ya no existe
-        return disparadoDisponible;
+        return balaActiva == null || !balaActiva.estaActivo();
     }
 
     @Override
     public void disparar() {
-        Bala bala = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+        if (puedeDisparar()) {
+            balaActiva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+        }
     }
 
     @Override
