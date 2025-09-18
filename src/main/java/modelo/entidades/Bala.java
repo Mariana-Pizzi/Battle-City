@@ -78,4 +78,9 @@ public class Bala extends Actor implements Movible {
         return true;
     }
 
+    @Override
+    public void aceptar(RegistroTablero registro) {
+        registro.registrar(this);
+    }
+
 }
