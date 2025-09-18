@@ -75,4 +75,11 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         return true;
     }
 
+    public boolean estaActivo() {
+        return activo;
+    }
+
+    @Override
+    public abstract void aceptar(RegistroTablero r);
+
 }
