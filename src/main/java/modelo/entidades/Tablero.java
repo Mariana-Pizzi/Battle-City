@@ -2,30 +2,87 @@ package modelo.entidades;
 
 import modelo.excepciones.CeldaFueraRangoError;
 
-public class Tablero {
-    private Grilla grilla;
-    private Entidad[][] celdas;
+import java.util.ArrayList;
+import java.util.List;
 
-    public Tablero(Grilla grilla) {
-        this.grilla = grilla;
-        this.celdas = new Entidad[grilla.getCantidadFilas()][grilla.getCantidadColumnas()];
+public class Tablero implements RegistroTablero {
+    private Grilla grilla;
+    private List<Bloque> bloques;
+    private List<TanqueEnemigo> enemigos;
+    private List<TanqueJugador> tanques;
+    private List<Jugador> jugadores;
+    private List<Bala> balas;
+    private Base base;
+    private Spawn spawn;
+    private SistemaDeColisiones colisiones;
+
+    public Tablero() {
+        this.grilla = new Grilla();
+        this.bloques = new ArrayList<>();
+        this.enemigos = new ArrayList<>();
+        this.tanques = new ArrayList<>();
+        this.jugadores = new ArrayList<>();
+        this.balas = new ArrayList<>();
+        this.base = new Base();
+        this.spawn = new Spawn();
+        this.colisiones = new SistemaDeColisiones();
     }
 
-    private void validarCelda(Celda celda) {
-        if (celda == null || !grilla.celdaDentroLimite(celda)) {
-            throw new CeldaFueraRangoError("Celda fuera de rango: " + celda);
+    public void colocarEnCelda(Bloque bloque) {
+        Celda celda = grilla.conversionCelda(bloque.getCoordenada().getX(), bloque.getCoordenada().getY());
+        celda.ocupar();
+        bloques.add(bloque);
+    }
+
+    public void colocarEntidadEnCelda(Entidad entidad) {
+        grilla.conversionCelda(entidad.getCoordenada().getX(), entidad.getCoordenada().getY());
+        entidad.aceptar(this);
+    }
+
+    public void Tablero(List<Bloque> bloques, List<TanqueEnemigo> enemigos, List<Jugador> jugadores, Base base, Spawn spawn) {
+        for (Bloque bloque : bloques) {
+            colocarEnCelda(bloque);
         }
     }
 
-    public Entidad obtenerEntidadEn(Celda celda){
-        validarCelda(celda);
-        return celdas[celda.getFila()][celda.getColumna()];
+    public boolean hayEnemigosVivos() {
+        for (var e : enemigos) {
+            if (e.estaActivo()) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public void colocarEntidadEnCelda(Celda celda, Entidad entidad) {
-        validarCelda(celda);
-        celda.ocupar();
-        celdas[celda.getFila()][celda.getColumna()] = entidad;
+    public boolean haySpawnsPendientes() {
+        return false;
+        //conectar con Spawn
+    }
+
+    public boolean baseDestruida() {
+        return base.estaDestruida();
+    }
+
+    @Override public void registrar(Bloque b) { colocarEnCelda(b); }
+    @Override public void registrar(Base b)   { this.base = b; }
+    @Override public void registrar(Spawn s)  { this.spawn = s; }
+    @Override public void registrar(TanqueEnemigo te) { enemigos.add(te); }
+    @Override public void registrar(TanqueJugador t) { tanques.add(t); }
+    @Override public void registrar(Bala b)   { balas.add(b); }
+
+    public void actualizar(Reloj reloj) {
+        for (TanqueEnemigo e : enemigos) {
+            if (e.estaActivo()) {
+                e.actualizarIa(reloj, this);
+            }
+        }
+
+        for (Bala b : balas) {
+            if (b.estaActivo()) {
+                b.actualizar(this, reloj);
+            }
+        }
+        //resolver sistema de colisiones (bala-bala, bala-tanque, bala-bloque, tanque-bloque, bala-base)
     }
 
 }
