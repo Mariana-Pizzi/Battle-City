@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-public class TanqueJugador extends Tanque{
+public class TanqueJugador extends Tanque implements Entidad {
     private long invulnerableHastaNanos;
     private long congeladoHastaNanos;
 
@@ -29,5 +29,10 @@ public class TanqueJugador extends Tanque{
         if (vida <= 0) {
             activo = false;
         }
+    }
+
+    @Override
+    public void aceptar(RegistroTablero registro) {
+        registro.registrar(this);
     }
 }
