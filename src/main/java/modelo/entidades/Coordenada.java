@@ -17,6 +17,11 @@ public class Coordenada {
         this.y += otraCoordenada.y * velocidadPx;
     }
 
+    public void trasladar(Coordenada otraCoordenada, double velocidadPx) {
+        this.x += otraCoordenada.x * velocidadPx;
+        this.y += otraCoordenada.y * velocidadPx;
+    }
+
     public double getX() {
         return x;
     }
