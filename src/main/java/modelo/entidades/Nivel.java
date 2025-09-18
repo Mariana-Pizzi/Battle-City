@@ -19,9 +19,10 @@ public class Nivel {
 
     private List<TanqueRapido> enemigosRapidos;
     private List<TanqueBasico> enemigosBasicos;
-    private List<TanqueReforzado> enemigosReforzados;
+    private List<TanqueBlindado> enemigosBlindados;
+    private List<TanquePotente> enemigosPotentes;
 
-    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn, List<BloqueAgua> bAgua, List<BloqueAcero> bAcero, List<BloqueBosque> bBosque, List<BloqueLadrillo> bLadrillo, List<TanqueRapido> eRapido, List<TanqueBasico> eBasico, List<TanqueReforzado> eReforzado) {
+    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn, List<BloqueAgua> bAgua, List<BloqueAcero> bAcero, List<BloqueBosque> bBosque, List<BloqueLadrillo> bLadrillo, List<TanqueRapido> eRapido, List<TanqueBasico> eBasico, List<TanqueBlindado> eReforzado, List<TanquePotente> ePotentes) {
         this.tanques = tanques;
         this.base = base;
         this.spawn = spawn;
@@ -31,7 +32,8 @@ public class Nivel {
         this.bloquesLadrillo = bLadrillo;
         this.enemigosRapidos = eRapido;
         this.enemigosBasicos = eBasico;
-        this.enemigosReforzados = eReforzado;
+        this.enemigosBlindados = eReforzado;
+        this.enemigosPotentes = ePotentes;
 
         this.numero = 0;
         this.estado = Estado.CORRIENDO;
@@ -73,7 +75,8 @@ public class Nivel {
         colocarTanque(tanques);
         colocarTanque(enemigosBasicos);
         colocarTanque(enemigosRapidos);
-        colocarTanque(enemigosReforzados);
+        colocarTanque(enemigosBlindados);
+        colocarTanque(enemigosPotentes);
 
         tablero.colocarEntidadEnCelda(base);
         tablero.colocarEntidadEnCelda(spawn);
@@ -82,7 +85,8 @@ public class Nivel {
     public boolean verificarEnemigosVivos() {
         for (TanqueBasico e : enemigosBasicos) if (e.estaActivo()) return true;
         for (TanqueRapido e : enemigosRapidos) if (e.estaActivo()) return true;
-        for (TanqueReforzado e : enemigosReforzados) if (e.estaActivo()) return true;
+        for (TanqueBlindado e : enemigosBlindados) if (e.estaActivo()) return true;
+        for (TanquePotente e : enemigosPotentes) if (e.estaActivo()) return true;
         return false;
     }
 
