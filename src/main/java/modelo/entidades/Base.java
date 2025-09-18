@@ -1,0 +1,42 @@
+package modelo.entidades;
+
+public class Base implements Destructible, Entidad {
+    public static final Tamano TAMANO = new Tamano(20, 20);
+
+    private Coordenada coordenada;
+    private Tamano tamano;
+    private boolean destruida;
+    private int vida;
+
+    public Base(Coordenada coordenada) {
+        this.coordenada = coordenada;
+        this.tamano = TAMANO;
+        this.destruida = false;
+        this.vida = 1;
+    }
+
+    public boolean estaDestruida() {
+        return destruida;
+    }
+
+    @Override
+    public void recibirDano(int dano) {
+        vida -= dano;
+        destruida = true;
+    }
+
+    @Override
+    public Coordenada getCoordenada() {
+        return coordenada;
+    }
+
+    @Override
+    public Tamano getTamano() {
+        return tamano;
+    }
+
+    @Override
+    public void aceptar(RegistroTablero registro) {
+        registro.registrar(this);
+    }
+}
