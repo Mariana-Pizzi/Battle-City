@@ -26,6 +26,7 @@ public class BloqueLadrillo extends Bloque implements Destructible {
 
     @Override
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        recibirDano(bala.getDano());
         if (destruido) {
             return new ImpactoBloque(true, true);
         }
