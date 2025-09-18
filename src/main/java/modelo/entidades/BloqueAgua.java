@@ -10,5 +10,10 @@ public class BloqueAgua extends Bloque{
         return actor.bloqueadoPorAgua();
     }
 
+    @Override
+    public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        return ImpactoBloque.nada();
+    }
+
 
 }
