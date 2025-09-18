@@ -79,7 +79,44 @@ public class Tablero implements RegistroTablero {
                 b.actualizar(this, reloj);
             }
         }
-        //resolver sistema de colisiones (bala-bala, bala-tanque, bala-bloque, tanque-bloque, bala-base)
+
+        for (int i = 0; i < balas.size(); i++) {
+            Bala bala = balas.get(i);
+            if(!bala.estaActivo()) { continue;}
+            for (int j = i + 1; j < balas.size(); j++) {
+                Bala bala2 = balas.get(j);
+                if(!bala2.estaActivo()) { continue;}
+                if(colisiones.intersecta(bala, bala2)){
+                    colisiones.resolver(bala, bala2);
+                }
+            }
+        }
+
+        for (Bala bala : balas) {
+            if(!bala.estaActivo()) { continue;}
+            for (Bloque bloque : bloques) {
+                if (colisiones.intersecta(bala, bloque)) {
+                    colisiones.resolver(bala, bloque);
+                }
+            }
+        }
+
+        for (Bala bala : balas) {
+            if(!bala.estaActivo()) { continue;}
+            for (TanqueEnemigo e : enemigos) {
+                if (e.estaActivo() && colisiones.intersecta(bala, e)) {
+                    colisiones.resolver(bala, e);
+                }
+            }
+
+            for (TanqueJugador tanque : tanques) {
+                if (tanque.estaActivo() && colisiones.intersecta(bala, tanque)) {
+                    colisiones.resolver(bala, tanque);
+                }
+            }
+
+            if (base != null && colisiones.intersecta(bala, base)) colisiones.resolver(bala, base);
+        }
     }
 
     public void eliminarBalaFuera() {
@@ -92,5 +129,4 @@ public class Tablero implements RegistroTablero {
             }
         }
     }
-
 }
