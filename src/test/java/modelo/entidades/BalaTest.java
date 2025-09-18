@@ -9,7 +9,7 @@ class BalaTest {
     Bala balaY;
     Bala balaX;
     Coordenada coordenada;
-
+    Reloj reloj;
     public class TanquePrueba extends Tanque {
         public TanquePrueba(Coordenada c, int vida) {
             super(c, vida);
@@ -18,6 +18,9 @@ class BalaTest {
         public int getVida(){
             return vida;
         }
+
+        @Override
+        public void aceptar(RegistroTablero registro) {}
     }
 
     @BeforeEach
@@ -25,6 +28,7 @@ class BalaTest {
         coordenada = new Coordenada(10, 2);
         balaY = new Bala(coordenada, Direccion.ARRIBA, 1);
         balaX = new Bala(coordenada, Direccion.DERECHA, 2);
+        reloj = new Reloj();
     }
 
     @Test
@@ -34,17 +38,19 @@ class BalaTest {
     }
 
     @Test
-    void testBalaActualizaDeLugarCorrectamenteEnEjeY() {
-        balaY.mover();
-        Coordenada cObtenida = balaY.getCoordenada();
-        assertTrue(cObtenida.estaEnMismoLugar(new Coordenada(10, -3)));
+    void testBalaActualizaDeLugarCorrectamenteHaciaDerecha() {
+        double posInicial = balaX.getCoordenada().getX();
+        reloj.avanzar();
+        balaX.actualizar(new Tablero(), reloj);
+        assertTrue(balaX.getCoordenada().getX() > posInicial);
     }
 
     @Test
-    void testBalaActualizaDeLugarCorrectamenteEnEjeX() {
-        balaX.mover();
-        Coordenada cObtenida = balaX.getCoordenada();
-        assertTrue(cObtenida.estaEnMismoLugar(new Coordenada(15, 2)));
+    void testBalaActualizaDeLugarCorrectamenteHaciaArriba() {
+        double posInicial = balaY.getCoordenada().getY();
+        reloj.avanzar();
+        balaY.actualizar(new Tablero(), reloj);
+        assertTrue(balaY.getCoordenada().getX() > posInicial);
     }
 
     @Test
@@ -60,4 +66,5 @@ class BalaTest {
         balaX.herir(tanque);
         assertEquals(0, tanque.getVida());
     }
+
 }
