@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ActorTest {
-
     static class ActorPrueba extends Actor {
         ActorPrueba(Coordenada c, Tamano t) {
             super(c, t);
@@ -15,7 +14,9 @@ class ActorTest {
         @Override public boolean bloqueadoPorAgua()     { return false; }
         @Override public boolean bloqueadoPorLadrillo() { return false; }
         @Override public boolean bloqueadoPorAcero()    { return false; }
+        @Override public void aceptar(RegistroTablero r) {}
     }
+
 
     @Nested
     class Colisiones {

@@ -11,10 +11,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GrillaTest {
     private Grilla grilla;
-    private int COLS = 4;
-    private int FILAS = 3;
-    private int TAMANO = 16;
-
+    private int COLS = 40;
+    private int FILAS = 30;
+    private int TAMANO = 20;
 
     static class EntidadPrueba implements Entidad {
         private Coordenada coordenada;
@@ -34,29 +33,14 @@ class GrillaTest {
         public Tamano getTamano() {
             return tamano;
         }
+
+        @Override
+        public void aceptar(RegistroTablero registro) {}
     }
 
     @BeforeEach
     void setUp() {
-        grilla = new Grilla(COLS, FILAS, TAMANO);
-    }
-
-    @Nested
-    class ValoresNegativos {
-        @Test
-        void testCrearConColumnasNegativoDebeLanzarError(){
-            assertThrows(NumeroInvalidoError.class, () -> new Grilla(-40, 20, 400));
-        }
-
-        @Test
-        void testCrearConFilasNegativoDebeLanzarError(){
-            assertThrows(NumeroInvalidoError.class, () -> new Grilla(40, -20, 400));
-        }
-
-        @Test
-        void testCrearConTamanoNegativoDebeLanzarError(){
-            assertThrows(NumeroInvalidoError.class, () -> new Grilla(40, 20, -400));
-        }
+        grilla = new Grilla();
     }
 
     @Nested

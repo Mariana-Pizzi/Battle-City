@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TanqueTest {
+
     TanquePrueba tanque;
 
     public static class TanquePrueba extends Tanque{
@@ -19,6 +20,9 @@ class TanqueTest {
         public int getVida(){
             return vida;
         }
+
+        @Override
+        public void aceptar(RegistroTablero r){}
     }
 
     @BeforeEach
@@ -52,4 +56,5 @@ class TanqueTest {
         tanque.recibirDano(3);
         assertFalse(tanque.getActivo());
     }
+
 }
