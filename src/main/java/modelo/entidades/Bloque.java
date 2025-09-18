@@ -22,4 +22,9 @@ public abstract class Bloque implements Entidad {
     public Tamano getTamano() {
         return tamano;
     }
+
+    @Override
+    public void aceptar(RegistroTablero registro) {
+        registro.registrar(this);
+    }
 }
