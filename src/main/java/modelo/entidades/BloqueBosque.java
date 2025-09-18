@@ -5,7 +5,13 @@ public class BloqueBosque extends Bloque{
         super(coordenada);
     }
 
+    @Override
     public boolean bloqueaPasoDe(Actor actor){
         return false;
+    }
+
+    @Override
+    public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        return ImpactoBloque.nada();
     }
 }
