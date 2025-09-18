@@ -6,7 +6,7 @@ public class BloqueLadrillo extends Bloque implements Destructible {
 
     public BloqueLadrillo(Coordenada coordenada) {
         super(coordenada);
-        this.resistencia = 1;
+        this.resistencia = 3;
         this.destruido = false;
     }
 
