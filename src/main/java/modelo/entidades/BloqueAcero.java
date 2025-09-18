@@ -12,6 +12,6 @@ public class BloqueAcero extends Bloque{
 
     @Override
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {
-        return ImpactoBloque.soloDestruirBala();
+        return new ImpactoBloque(true, false);
     }
 }

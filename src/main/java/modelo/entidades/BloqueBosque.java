@@ -12,6 +12,6 @@ public class BloqueBosque extends Bloque{
 
     @Override
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {
-        return ImpactoBloque.nada();
+        return new ImpactoBloque(false, false);
     }
 }
