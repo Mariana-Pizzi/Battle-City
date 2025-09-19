@@ -25,21 +25,9 @@ public class Tablero implements RegistroTablero {
         this.colisiones = new GestorDeColisiones();
     }
 
-    public void colocarEnCelda(Bloque bloque) {
-        Celda celda = grilla.conversionCelda(bloque.getCoordenada().getX(), bloque.getCoordenada().getY());
-        celda.ocupar();
-        bloques.add(bloque);
-    }
-
     public void colocarEntidadEnCelda(Entidad entidad) {
         grilla.conversionCelda(entidad.getCoordenada().getX(), entidad.getCoordenada().getY());
         entidad.aceptar(this);
-    }
-
-    public void Tablero(List<Bloque> bloques, List<TanqueEnemigo> enemigos, List<Jugador> jugadores, Base base, Spawn spawn) {
-        for (Bloque bloque : bloques) {
-            colocarEnCelda(bloque);
-        }
     }
 
     public boolean hayEnemigosVivos() {
@@ -60,7 +48,7 @@ public class Tablero implements RegistroTablero {
         return base.estaDestruida();
     }
 
-    @Override public void registrar(Bloque b) { colocarEnCelda(b); }
+    @Override public void registrar(Bloque b) { bloques.add(b); }
     @Override public void registrar(Base b)   { this.base = b; }
     @Override public void registrar(Spawn s)  { this.spawn = s; }
     @Override public void registrar(TanqueEnemigo te) { enemigos.add(te); }
