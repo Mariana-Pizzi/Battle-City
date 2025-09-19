@@ -22,7 +22,9 @@ public class Nivel {
     private List<TanqueBlindado> enemigosBlindados;
     private List<TanquePotente> enemigosPotentes;
 
-    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn, List<BloqueAgua> bAgua, List<BloqueAcero> bAcero, List<BloqueBosque> bBosque, List<BloqueLadrillo> bLadrillo, List<TanqueRapido> eRapido, List<TanqueBasico> eBasico, List<TanqueBlindado> eReforzado, List<TanquePotente> ePotentes) {
+    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn,
+                 List<BloqueAgua> bAgua, List<BloqueAcero> bAcero, List<BloqueBosque> bBosque, List<BloqueLadrillo> bLadrillo,
+                 List<TanqueRapido> eRapido, List<TanqueBasico> eBasico, List<TanqueBlindado> eReforzado, List<TanquePotente> ePotentes) {
         this.tanques = tanques;
         this.base = base;
         this.spawn = spawn;
@@ -42,9 +44,10 @@ public class Nivel {
     }
 
     public void iniciar(List<Jugador> jugadores) {
-        this.jugadores = jugadores;
-        for (Jugador jugador : jugadores) {
-            jugador.asignarTanque(tanques.get(jugador.getId()));
+        for (int i = 0; i < jugadores.size(); i++) {
+            Jugador jugador = jugadores.get(i);
+            jugador.asignarTanque(tanques.get(i));
+            tablero.colocarEntidadEnCelda(tanques.get(i));
         }
         this.estado = Estado.CORRIENDO;
     }
@@ -72,7 +75,6 @@ public class Nivel {
         colocarBloque(bloquesBosque);
         colocarBloque(bloquesLadrillo);
 
-        colocarTanque(tanques);
         colocarTanque(enemigosBasicos);
         colocarTanque(enemigosRapidos);
         colocarTanque(enemigosBlindados);
