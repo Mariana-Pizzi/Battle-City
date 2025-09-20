@@ -44,6 +44,9 @@ public class Nivel {
     }
 
     public void iniciar(List<Jugador> jugadores) {
+        if (jugadores == null) {
+            throw new JugadoresNuloError();
+        }
         for (int i = 0; i < jugadores.size(); i++) {
             Jugador jugador = jugadores.get(i);
             jugador.asignarTanque(tanques.get(i));
@@ -53,23 +56,35 @@ public class Nivel {
     }
 
     public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
         tablero.actualizar(reloj);
         //spawn y cosas con temporizadores corresponde que vayan aca ¿?
     }
 
     public void colocarBloque(List<? extends Bloque> bloques){
+        if (bloques == null) {
+            throw new BloqueNuloError();
+        }
         for (Bloque bloque : bloques) {
             tablero.colocarEntidadEnCelda(bloque);
         }
     }
 
     public void colocarTanque(List<? extends Tanque> tanques){
+        if (tanques == null) {
+            throw new TanqueNuloError();
+        }
         for (Tanque tanque : tanques) {
             tablero.colocarEntidadEnCelda(tanque);
         }
     }
 
     public void llenarTablero(List<BloqueAcero> bloquesAcero, List<BloqueAgua> bloquesAgua, List<BloqueBosque> bloquesBosque, List<BloqueLadrillo> bloquesLadrillo) {
+        if (bloquesAcero == null || bloquesAgua == null || bloquesBosque == null || bloquesLadrillo == null) {
+            throw new BloqueNuloError();
+        }
         colocarBloque(bloquesAcero);
         colocarBloque(bloquesAgua);
         colocarBloque(bloquesBosque);
