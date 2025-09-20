@@ -1,6 +1,4 @@
-package modelo.entidades;
-
-import org.xml.sax.SAXParseException;
+package modelo.excepciones;
 
 public class ValidacionXMLException extends RuntimeException {
     public ValidacionXMLException(String message) {

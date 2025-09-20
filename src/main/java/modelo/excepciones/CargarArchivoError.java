@@ -1,4 +1,4 @@
-package modelo.entidades;
+package modelo.excepciones;
 
 public class CargarArchivoError extends RuntimeException {
     public CargarArchivoError(String message) {
