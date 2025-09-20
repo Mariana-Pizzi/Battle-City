@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.ArchivoNoEncontradoError;
+import modelo.excepciones.CargarArchivoError;
+import modelo.excepciones.ValidacionXMLException;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.w3c.dom.Document;
