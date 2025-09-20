@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.NumeroInvalidoError;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,6 +33,9 @@ public class YABC {
     }
 
     private void iniciarNivel(int indiceNivel) {
+        if (indiceNivel < 0) {
+            throw new NumeroInvalidoError("indiceNivel no puede ser negativo");
+        }
         Nivel nivel = niveles.get(indiceNivel);
         nivel.iniciar(this.jugadores);
     }
@@ -46,7 +51,7 @@ public class YABC {
         }
     }
 
-    public void actualizar(Nivel nivel) {
+    private void actualizar(Nivel nivel) {
         Estado e = nivel.verificarEstadoNivel();
         if (e == Estado.VICTORIA && indiceNivel == 3) {
             this.estado = Estado.VICTORIA;
