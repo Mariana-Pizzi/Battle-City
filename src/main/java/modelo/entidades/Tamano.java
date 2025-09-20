@@ -1,10 +1,15 @@
 package modelo.entidades;
 
+import modelo.excepciones.NumeroInvalidoError;
+
 public class Tamano {
     private int ancho;
     private int largo;
-//verificar que no sean negativos
+
     public Tamano(int ancho, int largo) {
+        if (ancho < 0 || largo < 0) {
+            throw new NumeroInvalidoError("El ancho y largo deben ser positivos");
+        }
         this.ancho = ancho;
         this.largo = largo;
     }
