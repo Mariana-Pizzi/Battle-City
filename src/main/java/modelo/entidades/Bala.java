@@ -30,6 +30,12 @@ public class Bala extends Actor implements Movible {
     }
 
     public void actualizar(Tablero tablero, Reloj reloj) {
+        if (tablero == null) {
+            throw new TableroNuloError();
+        }
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
         dt = reloj.milisDesdeUltimoAvance() / 1000;
         mover();
         //chequear colisiones y limites usando tablero/grilla
@@ -41,6 +47,9 @@ public class Bala extends Actor implements Movible {
     }
 
     public void herir(Tanque t) {
+        if (t == null) {
+            throw new TanqueNuloError();
+        }
         t.recibirDano(dano);
     }
 
@@ -85,6 +94,9 @@ public class Bala extends Actor implements Movible {
 
     @Override
     public void aceptar(RegistroTablero registro) {
+        if (registro == null){
+            throw new RegistroNuloError();
+        }
         registro.registrar(this);
     }
 
