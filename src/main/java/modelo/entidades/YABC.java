@@ -5,7 +5,6 @@ import java.util.List;
 
 public class YABC {
 
-    private Reloj reloj;
     private CargadorNivelXML cargador;
     private List<Jugador> jugadores;
     private List<Nivel> niveles;
@@ -14,46 +13,45 @@ public class YABC {
     private int indiceNivel;
 
     public YABC(ModoJuego modo) {
-        this.reloj = new Reloj();
         this.cargador = new CargadorNivelXML();
-        this.jugadores = new ArrayList<Jugador>(2);
         this.niveles = new ArrayList<Nivel>();
         this.estado = Estado.CORRIENDO;
-        this.modo = modo;
         this.indiceNivel = 0;
+        this.modo = modo;
+        this.jugadores = new ArrayList<Jugador>(2);
+        cargarJugadore(modo);
         cargador.cargarNivelesDesdeXML();
-        //inicializar jugadores segun modo (1 o 2) ¿?
+    }
+
+    private void cargarJugadore(ModoJuego modo) {
+        for(int i = 1; i <= modo.getCantJugadores(); i++){
+            Jugador j = new Jugador(i);
+            jugadores.add(j);
+        }
     }
 
     private void iniciarNivel(int indiceNivel) {
         Nivel nivel = niveles.get(indiceNivel);
         nivel.iniciar(this.jugadores);
-        this.estado = Estado.CORRIENDO;
     }
 
     public void iniciarJuego() {
         this.niveles = cargador.getNivelesCargados();
-        this.indiceNivel = 1;
-        iniciarNivel(indiceNivel);
+        for (Nivel nivel : niveles) {
+            iniciarNivel(indiceNivel);
+            if(nivel.nivelSuperado()) {
+                indiceNivel++;
+            }
+            actualizar(nivel);
+        }
     }
 
-    public void actualizar() {
-        if (estado != Estado.CORRIENDO) { return; };
-
-        reloj.avanzar();
-        Nivel nivel = niveles.get(indiceNivel);
-        nivel.actualizar(reloj);
-
+    public void actualizar(Nivel nivel) {
         Estado e = nivel.verificarEstadoNivel();
-        if (e == Estado.CORRIENDO) {
-            if (indiceNivel < niveles.size() - 1) {
-                indiceNivel++;
-                iniciarNivel(indiceNivel);
-            } else {
-                estado = Estado.VICTORIA;
-            }
+        if (e == Estado.VICTORIA && indiceNivel == 3) {
+            this.estado = Estado.VICTORIA;
         } else if (e == Estado.DERROTA) {
-            estado = Estado.DERROTA;
+            this.estado = Estado.DERROTA;
         }
     }
 
