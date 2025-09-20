@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.excepciones.BalaNulaError;
+import modelo.excepciones.BaseNulaError;
+import modelo.excepciones.BloqueNuloError;
+import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.Entidad;
 
 public class GestorDeColisiones {

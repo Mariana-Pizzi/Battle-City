@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.ActorNuloError;
+import modelo.excepciones.BalaNulaError;
+import modelo.excepciones.DanoNegativoError;
 import modelo.interfaces.Destructible;
 
 public class BloqueLadrillo extends Bloque implements Destructible {

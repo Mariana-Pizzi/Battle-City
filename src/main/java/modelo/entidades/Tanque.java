@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.DanoNegativoError;
+import modelo.excepciones.DireccionNulaError;
 import modelo.excepciones.TanqueNoExiste;
 import modelo.interfaces.*;
 

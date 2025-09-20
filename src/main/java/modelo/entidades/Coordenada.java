@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.CoordenadaNulaError;
+import modelo.excepciones.VelocidadNegativaError;
+
 public class Coordenada {
     private double x;
     private double y;

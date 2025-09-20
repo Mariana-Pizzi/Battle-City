@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.TanqueNuloError;
+
 public class Jugador {
 
     private int id;

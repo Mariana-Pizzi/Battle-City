@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.excepciones.DanoNegativoError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.RegistroTablero;
 

@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.ActorNuloError;
+import modelo.excepciones.BalaNulaError;
+
 public class BloqueAcero extends Bloque{
     public BloqueAcero(Coordenada coordenada) {
         super(coordenada);

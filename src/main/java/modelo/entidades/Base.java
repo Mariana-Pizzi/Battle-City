@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.DanoNegativoError;
+import modelo.excepciones.RegistroNuloError;
 import modelo.interfaces.Destructible;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.RegistroTablero;

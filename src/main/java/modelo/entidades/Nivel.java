@@ -1,5 +1,10 @@
 package modelo.entidades;
 
+import modelo.excepciones.BloqueNuloError;
+import modelo.excepciones.JugadoresNuloError;
+import modelo.excepciones.RelojNuloError;
+import modelo.excepciones.TanqueNuloError;
+
 import java.util.List;
 
 public class Nivel {

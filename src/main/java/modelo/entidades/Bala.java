@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.excepciones.RegistroNuloError;
+import modelo.excepciones.RelojNuloError;
+import modelo.excepciones.TableroNuloError;
+import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.Movible;
 import modelo.interfaces.RegistroTablero;
 

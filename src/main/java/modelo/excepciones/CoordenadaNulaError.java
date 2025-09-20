@@ -1,4 +1,4 @@
-package modelo.entidades;
+package modelo.excepciones;
 
 public class CoordenadaNulaError extends RuntimeException {
     public CoordenadaNulaError() {

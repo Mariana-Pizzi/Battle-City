@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.ActorNuloError;
+import modelo.excepciones.CoordenadaNulaError;
+import modelo.excepciones.TamanoNuloError;
 import modelo.interfaces.Entidad;
 
 public abstract class Actor implements Entidad {

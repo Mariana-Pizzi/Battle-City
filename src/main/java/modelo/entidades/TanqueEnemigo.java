@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.RelojNuloError;
+import modelo.excepciones.TableroNuloError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.RegistroTablero;
 
