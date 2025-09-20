@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.interfaces.Entidad;
+import modelo.interfaces.RegistroTablero;
+
 public class TanqueJugador extends Tanque implements Entidad {
     private long invulnerableHastaNanos;
     private long congeladoHastaNanos;

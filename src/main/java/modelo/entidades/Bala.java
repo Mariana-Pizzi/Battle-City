@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.interfaces.Movible;
+import modelo.interfaces.RegistroTablero;
+
 public class Bala extends Actor implements Movible {
     public static final Tamano TAMANO = new Tamano(6, 6);
 

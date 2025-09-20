@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.interfaces.Entidad;
+import modelo.interfaces.RegistroTablero;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;

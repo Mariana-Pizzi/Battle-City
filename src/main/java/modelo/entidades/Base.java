@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.interfaces.Destructible;
+import modelo.interfaces.Entidad;
+import modelo.interfaces.RegistroTablero;
+
 public class Base implements Destructible, Entidad {
     public static final Tamano TAMANO = new Tamano(20, 20);
 

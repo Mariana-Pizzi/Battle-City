@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.interfaces.Entidad;
+
 public abstract class Actor implements Entidad {
 
     private Tamano tamano;

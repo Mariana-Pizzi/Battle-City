@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import java.util.*;
+import modelo.interfaces.Entidad;
 
 public class GestorDeColisiones {
 

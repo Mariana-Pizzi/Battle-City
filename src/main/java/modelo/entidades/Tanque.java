@@ -1,6 +1,7 @@
 package modelo.entidades;
 
 import modelo.excepciones.TanqueNoExiste;
+import modelo.interfaces.*;
 
 public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable {
     public static final Tamano TAMANO = new Tamano(20,20);

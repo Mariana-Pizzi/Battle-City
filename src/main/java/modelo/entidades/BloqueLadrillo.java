@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.interfaces.Destructible;
+
 public class BloqueLadrillo extends Bloque implements Destructible {
     private int resistencia;
 

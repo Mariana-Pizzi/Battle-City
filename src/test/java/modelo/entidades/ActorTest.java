@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.interfaces.RegistroTablero;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,7 @@
-package modelo.entidades;
+package modelo.interfaces;
+
+import modelo.entidades.Coordenada;
+import modelo.entidades.Tamano;
 
 public interface Entidad {
     public Tamano getTamano();

@@ -1,4 +1,6 @@
-package modelo.entidades;
+package modelo.interfaces;
+
+import modelo.entidades.*;
 
 public interface RegistroTablero {
     void registrar(Bloque b);

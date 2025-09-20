@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.interfaces.Entidad;
+import modelo.interfaces.RegistroTablero;
+
 import java.util.Random;
 
 public abstract class TanqueEnemigo extends Tanque implements Entidad {

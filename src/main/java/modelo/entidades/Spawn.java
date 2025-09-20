@@ -1,5 +1,8 @@
 package modelo.entidades;
 
+import modelo.interfaces.Entidad;
+import modelo.interfaces.RegistroTablero;
+
 public class Spawn implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
 

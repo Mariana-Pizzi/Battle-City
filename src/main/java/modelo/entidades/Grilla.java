@@ -3,6 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.CeldaFueraRangoError;
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
+import modelo.interfaces.Entidad;
 
 public class Grilla {
     private int cantidadColumnas;

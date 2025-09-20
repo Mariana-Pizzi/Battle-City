@@ -1,4 +1,4 @@
-package modelo.entidades;
+package modelo.interfaces;
 
 public interface Movible {
     public void mover();
