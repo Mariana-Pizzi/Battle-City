@@ -25,6 +25,9 @@ public class Base implements Destructible, Entidad {
 
     @Override
     public void recibirDano(int dano) {
+        if (dano < 0) {
+            throw new DanoNegativoError();
+        }
         vida -= dano;
         destruida = true;
     }
@@ -41,6 +44,9 @@ public class Base implements Destructible, Entidad {
 
     @Override
     public void aceptar(RegistroTablero registro) {
+        if (registro == null) {
+            throw new RegistroNuloError();
+        }
         registro.registrar(this);
     }
 }
