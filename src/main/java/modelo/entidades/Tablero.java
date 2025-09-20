@@ -59,6 +59,9 @@ public class Tablero implements RegistroTablero {
     @Override public void registrar(Bala b)   { balas.add(b); }
 
     public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
         for (TanqueEnemigo e : enemigos) {
             if (e.estaActivo()) {
                 e.actualizarIa(reloj, this);
