@@ -9,12 +9,21 @@ public abstract class Actor implements Entidad {
     private int VelocidadPx;
 
     protected Actor(Coordenada coordenada, Tamano tamano) {
+        if(coordenada == null){
+            throw new CoordenadaNulaError();
+        }
+        if (tamano == null){
+            throw new TamanoNuloError();
+        }
         this.coordenada = coordenada;
         this.tamano = tamano;
 
     }
 
     protected boolean colicionaCon(Actor otroActor){
+        if (otroActor == null){
+            throw new ActorNuloError();
+        }
         double ax = coordenada.getX();
         double ay = coordenada.getY();
         double aOcupaEjeX = ax + tamano.getAncho();
