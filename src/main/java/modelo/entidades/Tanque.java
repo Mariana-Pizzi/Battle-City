@@ -31,6 +31,9 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
 
     @Override
     public void cambiarDireccion(Direccion direccion) {
+        if (direccion == null) {
+            throw new DireccionNulaError();
+        }
         if(!activo){
             throw new TanqueNoExiste("Tanque muerto");
         }
@@ -57,6 +60,9 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
 
     @Override
     public void recibirDano(int dano){
+        if (dano < 0) {
+            throw new DanoNegativoError();
+        }
         vida -= dano;
         if(vida <= 0){
             activo = false;

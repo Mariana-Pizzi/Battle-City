@@ -37,6 +37,12 @@ public abstract class TanqueEnemigo extends Tanque implements Entidad {
 
     //deberia haber una clase IA aparte¿?
     public void actualizarIa(Reloj reloj, Tablero tablero) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
+        if (tablero == null) {
+            throw new TableroNuloError();
+        }
         long ahora = reloj.tiempoActualNanos();
 
         if (proximoCambioDireccionNanos == 0L || ahora >= proximoCambioDireccionNanos) {

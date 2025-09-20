@@ -28,6 +28,9 @@ public class TanqueJugador extends Tanque implements Entidad {
     @Override
     public void recibirDano(int dano){
         //si tiene proteccion no hiere
+        if (dano < 0) {
+            throw new DanoNegativoError();
+        }
         vida -= dano;
         if (vida <= 0) {
             activo = false;
