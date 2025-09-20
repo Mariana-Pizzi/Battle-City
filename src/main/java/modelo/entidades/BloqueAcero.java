@@ -7,11 +7,17 @@ public class BloqueAcero extends Bloque{
 
     @Override
     public boolean bloqueaPasoDe(Actor actor){
+        if (actor == null) {
+            throw new ActorNuloError();
+        }
         return actor.bloqueadoPorAcero();
     }
 
     @Override
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        if (bala == null) {
+            throw new BalaNulaError();
+        }
         return new ImpactoBloque(true, false);
     }
 }
