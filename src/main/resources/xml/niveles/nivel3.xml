@@ -1,0 +1,310 @@
+<?xml version="1.0" ?>
+<levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
+    <level width="800" height="600" cols="40" rows="30">
+        <players>
+            <player id="player1" x="310" y="290"/>
+            <player id="player2" x="470" y="290"/>
+        </players>
+        <enemies>
+            <enemy id="enemy0_1" type="powerfulEnemy" x="30" y="10"/>
+            <enemy id="enemy0_38" type="powerfulEnemy" x="770" y="10"/>
+            <enemy id="enemy1_4" type="regularEnemy" x="90" y="30"/>
+            <enemy id="enemy1_19" type="fastEnemy" x="390" y="30"/>
+            <enemy id="enemy2_24" type="powerfulEnemy" x="490" y="50"/>
+            <enemy id="enemy3_19" type="powerfulEnemy" x="390" y="70"/>
+            <enemy id="enemy4_0" type="regularEnemy" x="10" y="90"/>
+            <enemy id="enemy5_9" type="heavyEnemy" x="190" y="110"/>
+            <enemy id="enemy5_30" type="regularEnemy" x="610" y="110"/>
+            <enemy id="enemy9_38" type="powerfulEnemy" x="770" y="190"/>
+            <enemy id="enemy14_6" type="regularEnemy" x="130" y="290"/>
+            <enemy id="enemy14_31" type="regularEnemy" x="630" y="290"/>
+            <enemy id="enemy15_36" type="heavyEnemy" x="730" y="310"/>
+            <enemy id="enemy20_3" type="fastEnemy" x="70" y="410"/>
+            <enemy id="enemy24_1" type="powerfulEnemy" x="30" y="490"/>
+            <enemy id="enemy25_23" type="fastEnemy" x="470" y="510"/>
+            <enemy id="enemy26_16" type="powerfulEnemy" x="330" y="530"/>
+            <enemy id="enemy26_29" type="regularEnemy" x="590" y="530"/>
+            <enemy id="enemy27_2" type="regularEnemy" x="50" y="550"/>
+            <enemy id="enemy28_19" type="heavyEnemy" x="390" y="570"/>
+            <enemy id="enemy28_39" type="fastEnemy" x="790" y="570"/>
+            <enemy id="enemy29_31" type="powerfulEnemy" x="630" y="590"/>
+        </enemies>
+        <staticObjects>
+            <staticObject type="forestBlock" x="50" y="50"/>
+            <staticObject type="forestBlock" x="70" y="50"/>
+            <staticObject type="forestBlock" x="90" y="50"/>
+            <staticObject type="forestBlock" x="110" y="50"/>
+            <staticObject type="forestBlock" x="130" y="50"/>
+            <staticObject type="forestBlock" x="150" y="50"/>
+            <staticObject type="forestBlock" x="670" y="50"/>
+            <staticObject type="forestBlock" x="690" y="50"/>
+            <staticObject type="forestBlock" x="710" y="50"/>
+            <staticObject type="forestBlock" x="730" y="50"/>
+            <staticObject type="forestBlock" x="50" y="70"/>
+            <staticObject type="forestBlock" x="70" y="70"/>
+            <staticObject type="forestBlock" x="90" y="70"/>
+            <staticObject type="forestBlock" x="110" y="70"/>
+            <staticObject type="forestBlock" x="130" y="70"/>
+            <staticObject type="forestBlock" x="150" y="70"/>
+            <staticObject type="forestBlock" x="690" y="70"/>
+            <staticObject type="forestBlock" x="710" y="70"/>
+            <staticObject type="forestBlock" x="730" y="70"/>
+            <staticObject type="forestBlock" x="750" y="70"/>
+            <staticObject type="forestBlock" x="770" y="70"/>
+            <staticObject type="forestBlock" x="50" y="90"/>
+            <staticObject type="forestBlock" x="70" y="90"/>
+            <staticObject type="forestBlock" x="90" y="90"/>
+            <staticObject type="forestBlock" x="110" y="90"/>
+            <staticObject type="forestBlock" x="710" y="90"/>
+            <staticObject type="forestBlock" x="730" y="90"/>
+            <staticObject type="forestBlock" x="750" y="90"/>
+            <staticObject type="forestBlock" x="770" y="90"/>
+            <staticObject type="forestBlock" x="50" y="110"/>
+            <staticObject type="forestBlock" x="70" y="110"/>
+            <staticObject type="forestBlock" x="90" y="110"/>
+            <staticObject type="forestBlock" x="110" y="110"/>
+            <staticObject type="waterBlock" x="550" y="110"/>
+            <staticObject type="forestBlock" x="710" y="110"/>
+            <staticObject type="forestBlock" x="730" y="110"/>
+            <staticObject type="forestBlock" x="750" y="110"/>
+            <staticObject type="forestBlock" x="770" y="110"/>
+            <staticObject type="forestBlock" x="50" y="130"/>
+            <staticObject type="forestBlock" x="70" y="130"/>
+            <staticObject type="forestBlock" x="90" y="130"/>
+            <staticObject type="forestBlock" x="110" y="130"/>
+            <staticObject type="waterBlock" x="270" y="130"/>
+            <staticObject type="waterBlock" x="290" y="130"/>
+            <staticObject type="waterBlock" x="310" y="130"/>
+            <staticObject type="waterBlock" x="330" y="130"/>
+            <staticObject type="waterBlock" x="470" y="130"/>
+            <staticObject type="waterBlock" x="490" y="130"/>
+            <staticObject type="waterBlock" x="510" y="130"/>
+            <staticObject type="waterBlock" x="530" y="130"/>
+            <staticObject type="waterBlock" x="550" y="130"/>
+            <staticObject type="waterBlock" x="570" y="130"/>
+            <staticObject type="waterBlock" x="590" y="130"/>
+            <staticObject type="forestBlock" x="710" y="130"/>
+            <staticObject type="forestBlock" x="730" y="130"/>
+            <staticObject type="forestBlock" x="750" y="130"/>
+            <staticObject type="forestBlock" x="770" y="130"/>
+            <staticObject type="forestBlock" x="70" y="150"/>
+            <staticObject type="forestBlock" x="90" y="150"/>
+            <staticObject type="waterBlock" x="230" y="150"/>
+            <staticObject type="waterBlock" x="250" y="150"/>
+            <staticObject type="waterBlock" x="270" y="150"/>
+            <staticObject type="waterBlock" x="290" y="150"/>
+            <staticObject type="waterBlock" x="310" y="150"/>
+            <staticObject type="waterBlock" x="330" y="150"/>
+            <staticObject type="waterBlock" x="470" y="150"/>
+            <staticObject type="waterBlock" x="490" y="150"/>
+            <staticObject type="waterBlock" x="510" y="150"/>
+            <staticObject type="waterBlock" x="530" y="150"/>
+            <staticObject type="waterBlock" x="550" y="150"/>
+            <staticObject type="waterBlock" x="570" y="150"/>
+            <staticObject type="waterBlock" x="590" y="150"/>
+            <staticObject type="waterBlock" x="610" y="150"/>
+            <staticObject type="forestBlock" x="710" y="150"/>
+            <staticObject type="forestBlock" x="730" y="150"/>
+            <staticObject type="forestBlock" x="750" y="150"/>
+            <staticObject type="waterBlock" x="230" y="170"/>
+            <staticObject type="waterBlock" x="250" y="170"/>
+            <staticObject type="waterBlock" x="270" y="170"/>
+            <staticObject type="waterBlock" x="290" y="170"/>
+            <staticObject type="waterBlock" x="310" y="170"/>
+            <staticObject type="waterBlock" x="330" y="170"/>
+            <staticObject type="brickBlock" x="350" y="170"/>
+            <staticObject type="brickBlock" x="370" y="170"/>
+            <staticObject type="brickBlock" x="390" y="170"/>
+            <staticObject type="brickBlock" x="410" y="170"/>
+            <staticObject type="brickBlock" x="430" y="170"/>
+            <staticObject type="waterBlock" x="450" y="170"/>
+            <staticObject type="waterBlock" x="470" y="170"/>
+            <staticObject type="waterBlock" x="490" y="170"/>
+            <staticObject type="waterBlock" x="510" y="170"/>
+            <staticObject type="waterBlock" x="530" y="170"/>
+            <staticObject type="waterBlock" x="550" y="170"/>
+            <staticObject type="waterBlock" x="570" y="170"/>
+            <staticObject type="waterBlock" x="590" y="170"/>
+            <staticObject type="waterBlock" x="610" y="170"/>
+            <staticObject type="waterBlock" x="630" y="170"/>
+            <staticObject type="forestBlock" x="710" y="170"/>
+            <staticObject type="forestBlock" x="730" y="170"/>
+            <staticObject type="forestBlock" x="750" y="170"/>
+            <staticObject type="waterBlock" x="230" y="190"/>
+            <staticObject type="waterBlock" x="250" y="190"/>
+            <staticObject type="waterBlock" x="270" y="190"/>
+            <staticObject type="waterBlock" x="290" y="190"/>
+            <staticObject type="waterBlock" x="310" y="190"/>
+            <staticObject type="waterBlock" x="330" y="190"/>
+            <staticObject type="waterBlock" x="450" y="190"/>
+            <staticObject type="waterBlock" x="470" y="190"/>
+            <staticObject type="waterBlock" x="490" y="190"/>
+            <staticObject type="waterBlock" x="510" y="190"/>
+            <staticObject type="waterBlock" x="530" y="190"/>
+            <staticObject type="waterBlock" x="550" y="190"/>
+            <staticObject type="waterBlock" x="570" y="190"/>
+            <staticObject type="waterBlock" x="590" y="190"/>
+            <staticObject type="waterBlock" x="610" y="190"/>
+            <staticObject type="waterBlock" x="630" y="190"/>
+            <staticObject type="forestBlock" x="710" y="190"/>
+            <staticObject type="forestBlock" x="730" y="190"/>
+            <staticObject type="waterBlock" x="230" y="210"/>
+            <staticObject type="waterBlock" x="250" y="210"/>
+            <staticObject type="waterBlock" x="270" y="210"/>
+            <staticObject type="waterBlock" x="290" y="210"/>
+            <staticObject type="waterBlock" x="310" y="210"/>
+            <staticObject type="waterBlock" x="330" y="210"/>
+            <staticObject type="waterBlock" x="470" y="210"/>
+            <staticObject type="waterBlock" x="490" y="210"/>
+            <staticObject type="waterBlock" x="510" y="210"/>
+            <staticObject type="waterBlock" x="530" y="210"/>
+            <staticObject type="waterBlock" x="550" y="210"/>
+            <staticObject type="waterBlock" x="570" y="210"/>
+            <staticObject type="waterBlock" x="590" y="210"/>
+            <staticObject type="waterBlock" x="610" y="210"/>
+            <staticObject type="waterBlock" x="630" y="210"/>
+            <staticObject type="waterBlock" x="230" y="230"/>
+            <staticObject type="waterBlock" x="250" y="230"/>
+            <staticObject type="waterBlock" x="270" y="230"/>
+            <staticObject type="waterBlock" x="290" y="230"/>
+            <staticObject type="waterBlock" x="310" y="230"/>
+            <staticObject type="waterBlock" x="490" y="230"/>
+            <staticObject type="waterBlock" x="510" y="230"/>
+            <staticObject type="waterBlock" x="530" y="230"/>
+            <staticObject type="waterBlock" x="550" y="230"/>
+            <staticObject type="waterBlock" x="570" y="230"/>
+            <staticObject type="waterBlock" x="590" y="230"/>
+            <staticObject type="waterBlock" x="610" y="230"/>
+            <staticObject type="baseBlock" x="390" y="290"/>
+            <staticObject type="waterBlock" x="230" y="310"/>
+            <staticObject type="waterBlock" x="250" y="310"/>
+            <staticObject type="waterBlock" x="510" y="310"/>
+            <staticObject type="waterBlock" x="530" y="310"/>
+            <staticObject type="waterBlock" x="550" y="310"/>
+            <staticObject type="waterBlock" x="570" y="310"/>
+            <staticObject type="waterBlock" x="590" y="310"/>
+            <staticObject type="waterBlock" x="210" y="330"/>
+            <staticObject type="waterBlock" x="230" y="330"/>
+            <staticObject type="waterBlock" x="250" y="330"/>
+            <staticObject type="waterBlock" x="270" y="330"/>
+            <staticObject type="waterBlock" x="290" y="330"/>
+            <staticObject type="waterBlock" x="470" y="330"/>
+            <staticObject type="waterBlock" x="490" y="330"/>
+            <staticObject type="waterBlock" x="510" y="330"/>
+            <staticObject type="waterBlock" x="530" y="330"/>
+            <staticObject type="waterBlock" x="550" y="330"/>
+            <staticObject type="waterBlock" x="570" y="330"/>
+            <staticObject type="waterBlock" x="590" y="330"/>
+            <staticObject type="waterBlock" x="190" y="350"/>
+            <staticObject type="waterBlock" x="210" y="350"/>
+            <staticObject type="waterBlock" x="230" y="350"/>
+            <staticObject type="waterBlock" x="250" y="350"/>
+            <staticObject type="waterBlock" x="270" y="350"/>
+            <staticObject type="waterBlock" x="290" y="350"/>
+            <staticObject type="waterBlock" x="310" y="350"/>
+            <staticObject type="waterBlock" x="470" y="350"/>
+            <staticObject type="waterBlock" x="490" y="350"/>
+            <staticObject type="waterBlock" x="510" y="350"/>
+            <staticObject type="waterBlock" x="530" y="350"/>
+            <staticObject type="waterBlock" x="550" y="350"/>
+            <staticObject type="waterBlock" x="570" y="350"/>
+            <staticObject type="waterBlock" x="590" y="350"/>
+            <staticObject type="waterBlock" x="190" y="370"/>
+            <staticObject type="waterBlock" x="210" y="370"/>
+            <staticObject type="waterBlock" x="230" y="370"/>
+            <staticObject type="waterBlock" x="250" y="370"/>
+            <staticObject type="waterBlock" x="270" y="370"/>
+            <staticObject type="waterBlock" x="290" y="370"/>
+            <staticObject type="brickBlock" x="310" y="370"/>
+            <staticObject type="brickBlock" x="330" y="370"/>
+            <staticObject type="brickBlock" x="350" y="370"/>
+            <staticObject type="brickBlock" x="370" y="370"/>
+            <staticObject type="brickBlock" x="390" y="370"/>
+            <staticObject type="brickBlock" x="410" y="370"/>
+            <staticObject type="brickBlock" x="430" y="370"/>
+            <staticObject type="brickBlock" x="450" y="370"/>
+            <staticObject type="waterBlock" x="470" y="370"/>
+            <staticObject type="waterBlock" x="490" y="370"/>
+            <staticObject type="waterBlock" x="510" y="370"/>
+            <staticObject type="waterBlock" x="530" y="370"/>
+            <staticObject type="waterBlock" x="550" y="370"/>
+            <staticObject type="waterBlock" x="570" y="370"/>
+            <staticObject type="waterBlock" x="590" y="370"/>
+            <staticObject type="waterBlock" x="190" y="390"/>
+            <staticObject type="waterBlock" x="210" y="390"/>
+            <staticObject type="waterBlock" x="230" y="390"/>
+            <staticObject type="waterBlock" x="250" y="390"/>
+            <staticObject type="waterBlock" x="270" y="390"/>
+            <staticObject type="waterBlock" x="290" y="390"/>
+            <staticObject type="waterBlock" x="470" y="390"/>
+            <staticObject type="waterBlock" x="490" y="390"/>
+            <staticObject type="waterBlock" x="510" y="390"/>
+            <staticObject type="waterBlock" x="530" y="390"/>
+            <staticObject type="waterBlock" x="550" y="390"/>
+            <staticObject type="waterBlock" x="570" y="390"/>
+            <staticObject type="waterBlock" x="210" y="410"/>
+            <staticObject type="waterBlock" x="230" y="410"/>
+            <staticObject type="waterBlock" x="250" y="410"/>
+            <staticObject type="waterBlock" x="270" y="410"/>
+            <staticObject type="waterBlock" x="490" y="410"/>
+            <staticObject type="waterBlock" x="510" y="410"/>
+            <staticObject type="waterBlock" x="530" y="410"/>
+            <staticObject type="waterBlock" x="550" y="410"/>
+            <staticObject type="waterBlock" x="570" y="410"/>
+            <staticObject type="forestBlock" x="730" y="430"/>
+            <staticObject type="forestBlock" x="750" y="430"/>
+            <staticObject type="forestBlock" x="730" y="450"/>
+            <staticObject type="forestBlock" x="750" y="450"/>
+            <staticObject type="forestBlock" x="130" y="470"/>
+            <staticObject type="forestBlock" x="150" y="470"/>
+            <staticObject type="forestBlock" x="170" y="470"/>
+            <staticObject type="forestBlock" x="190" y="470"/>
+            <staticObject type="forestBlock" x="710" y="470"/>
+            <staticObject type="forestBlock" x="730" y="470"/>
+            <staticObject type="forestBlock" x="750" y="470"/>
+            <staticObject type="forestBlock" x="130" y="490"/>
+            <staticObject type="forestBlock" x="150" y="490"/>
+            <staticObject type="forestBlock" x="170" y="490"/>
+            <staticObject type="forestBlock" x="190" y="490"/>
+            <staticObject type="forestBlock" x="690" y="490"/>
+            <staticObject type="forestBlock" x="710" y="490"/>
+            <staticObject type="forestBlock" x="730" y="490"/>
+            <staticObject type="forestBlock" x="750" y="490"/>
+            <staticObject type="forestBlock" x="130" y="510"/>
+            <staticObject type="forestBlock" x="150" y="510"/>
+            <staticObject type="forestBlock" x="170" y="510"/>
+            <staticObject type="forestBlock" x="190" y="510"/>
+            <staticObject type="forestBlock" x="210" y="510"/>
+            <staticObject type="forestBlock" x="230" y="510"/>
+            <staticObject type="forestBlock" x="670" y="510"/>
+            <staticObject type="forestBlock" x="690" y="510"/>
+            <staticObject type="forestBlock" x="710" y="510"/>
+            <staticObject type="forestBlock" x="730" y="510"/>
+            <staticObject type="forestBlock" x="750" y="510"/>
+            <staticObject type="forestBlock" x="130" y="530"/>
+            <staticObject type="forestBlock" x="150" y="530"/>
+            <staticObject type="forestBlock" x="170" y="530"/>
+            <staticObject type="forestBlock" x="190" y="530"/>
+            <staticObject type="forestBlock" x="210" y="530"/>
+            <staticObject type="forestBlock" x="230" y="530"/>
+            <staticObject type="forestBlock" x="670" y="530"/>
+            <staticObject type="forestBlock" x="690" y="530"/>
+            <staticObject type="forestBlock" x="710" y="530"/>
+            <staticObject type="forestBlock" x="730" y="530"/>
+            <staticObject type="forestBlock" x="750" y="530"/>
+            <staticObject type="forestBlock" x="130" y="550"/>
+            <staticObject type="forestBlock" x="150" y="550"/>
+            <staticObject type="forestBlock" x="170" y="550"/>
+            <staticObject type="forestBlock" x="190" y="550"/>
+            <staticObject type="forestBlock" x="210" y="550"/>
+            <staticObject type="forestBlock" x="230" y="550"/>
+            <staticObject type="forestBlock" x="690" y="550"/>
+            <staticObject type="forestBlock" x="710" y="550"/>
+            <staticObject type="forestBlock" x="730" y="550"/>
+            <staticObject type="forestBlock" x="150" y="570"/>
+            <staticObject type="forestBlock" x="170" y="570"/>
+            <staticObject type="forestBlock" x="190" y="570"/>
+            <staticObject type="forestBlock" x="210" y="570"/>
+        </staticObjects>
+    </level>
+</levelConfig>
