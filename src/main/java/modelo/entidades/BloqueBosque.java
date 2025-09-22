@@ -1,19 +1,10 @@
 package modelo.entidades;
 
-import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.BalaNulaError;
 
 public class BloqueBosque extends Bloque{
     public BloqueBosque(Coordenada coordenada) {
-        super(coordenada);
-    }
-
-    @Override
-    public boolean bloqueaPasoDe(Actor actor){
-        if (actor == null) {
-            throw new ActorNuloError();
-        }
-        return false;
+        super(coordenada, new TerrenoCamuflaje());
     }
 
     @Override

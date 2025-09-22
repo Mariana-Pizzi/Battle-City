@@ -1,7 +1,9 @@
 package modelo.entidades;
 
+import modelo.excepciones.ActorNuloError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.TerrenoStrategy;
 
 public abstract class Bloque implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
@@ -9,14 +11,21 @@ public abstract class Bloque implements Entidad {
     private Coordenada coordenada;
     private Tamano tamano;
     private boolean destruido;
+    private TerrenoStrategy terreno;
 
-    protected Bloque(Coordenada coordenada) {
+    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.destruido = false;
+        this.terreno = terreno;
     }
 
-    public abstract boolean bloqueaPasoDe(Actor actor);
+    public boolean bloqueaPasoDe(Actor actor) {
+        if (actor == null) {
+            throw new ActorNuloError();
+        }
+        return !actor.permitePasoCon(terreno);
+    }
 
     public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
 

@@ -15,9 +15,6 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
 
     protected boolean activo;
     protected int fuerzaDisparo;
-    private boolean detenidoEnAgua;
-    private boolean detenidoEnAcero;
-    private boolean detenidoEnLadrillo;
 
     public Tanque(Coordenada coordenada, int vida) {
         super(coordenada, TAMANO);
@@ -26,9 +23,6 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         this.direccion = Direccion.ARRIBA;
         this.velocidadPx = 2;
         this.fuerzaDisparo = 1;
-        this.detenidoEnAgua = true;
-        this.detenidoEnAcero = true;
-        this.detenidoEnLadrillo = true;
     }
 
     @Override
@@ -71,26 +65,16 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         }
     }
 
-    @Override
-    public boolean bloqueadoPorAgua(){
-        return true;
-    }
-
-    @Override
-    public boolean bloqueadoPorAcero(){
-        return true;
-    }
-
-    @Override
-    public boolean bloqueadoPorLadrillo(){
-        return true;
-    }
-
     public boolean estaActivo() {
         return activo;
     }
 
     @Override
     public abstract void aceptar(RegistroTablero r);
+
+    @Override
+    public boolean permitePasoCon(TerrenoStrategy strategy) {
+        return strategy.permitePasoDe(this);
+    }
 
 }

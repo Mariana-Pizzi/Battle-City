@@ -3,6 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.*;
 import modelo.interfaces.Movible;
 import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.TerrenoStrategy;
 
 public class Bala extends Actor implements Movible {
     public static final Tamano TAMANO = new Tamano(6, 6);
@@ -10,9 +11,6 @@ public class Bala extends Actor implements Movible {
     private Direccion direccion;
     private int dano;
     private int velocidadPx;
-    private boolean detenidoEnAgua;
-    private boolean detenidoEnAcero;
-    private boolean detenidoEnLadrillo;
     private boolean activo;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano) {
@@ -20,9 +18,6 @@ public class Bala extends Actor implements Movible {
         this.direccion = direccion;
         this.dano = dano;
         this.velocidadPx = 5;
-        this.detenidoEnAgua = false;
-        this.detenidoEnAcero = true;
-        this.detenidoEnLadrillo = true;
         this.activo = true;
     }
 
@@ -67,18 +62,8 @@ public class Bala extends Actor implements Movible {
     }
 
     @Override
-    public boolean bloqueadoPorAgua(){
-        return false;
-    }
-
-    @Override
-    public boolean bloqueadoPorAcero(){
-        return true;
-    }
-
-    @Override
-    public boolean bloqueadoPorLadrillo(){
-        return true;
+    public boolean permitePasoCon(TerrenoStrategy strategy) {
+        return strategy.permitePasoDe(this);
     }
 
     @Override

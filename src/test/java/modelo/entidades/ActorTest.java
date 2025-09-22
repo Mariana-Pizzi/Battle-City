@@ -1,6 +1,7 @@
 package modelo.entidades;
 
 import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.TerrenoStrategy;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -12,9 +13,11 @@ class ActorTest {
             super(c, t);
         }
 
-        @Override public boolean bloqueadoPorAgua()     { return false; }
-        @Override public boolean bloqueadoPorLadrillo() { return false; }
-        @Override public boolean bloqueadoPorAcero()    { return false; }
+        @Override
+        public boolean permitePasoCon(TerrenoStrategy strategy) {
+            throw new UnsupportedOperationException("No se usa en estos tests");
+        }
+
         @Override public void aceptar(RegistroTablero r) {}
     }
 

@@ -1,6 +1,5 @@
 package modelo.entidades;
 
-import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.BalaNulaError;
 import modelo.excepciones.DanoNegativoError;
 import modelo.interfaces.Destructible;
@@ -9,7 +8,7 @@ public class BloqueLadrillo extends Bloque implements Destructible {
     private int resistencia;
 
     public BloqueLadrillo(Coordenada coordenada) {
-        super(coordenada);
+        super(coordenada, new TerrenoSolido());
         this.resistencia = 3;
     }
 
@@ -23,15 +22,6 @@ public class BloqueLadrillo extends Bloque implements Destructible {
             marcarDestruido();
         }
     }
-
-    @Override
-    public boolean bloqueaPasoDe(Actor actor){
-        if (actor == null) {
-            throw new ActorNuloError();
-        }
-        return !estaDestruido() && actor.bloqueadoPorLadrillo();
-    }
-
 
     @Override
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {

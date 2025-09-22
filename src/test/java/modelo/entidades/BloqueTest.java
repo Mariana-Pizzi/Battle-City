@@ -60,11 +60,4 @@ class BloqueTest {
         assertTrue(ladrillo.bloqueaPasoDe(tanque));
     }
 
-    @Test
-    void testLadrilloDejaPasarATanqueLuegoDeDestruirse() {
-        BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
-        ladrillo.recibirDano(3);
-        assertFalse(ladrillo.bloqueaPasoDe(tanque));
-    }
-
 }

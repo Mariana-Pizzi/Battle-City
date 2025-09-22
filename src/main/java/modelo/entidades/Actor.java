@@ -4,8 +4,10 @@ import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.CoordenadaNulaError;
 import modelo.excepciones.TamanoNuloError;
 import modelo.interfaces.Entidad;
+import modelo.interfaces.Pasante;
+import modelo.interfaces.TerrenoStrategy;
 
-public abstract class Actor implements Entidad {
+public abstract class Actor implements Entidad, Pasante {
 
     private Tamano tamano;
     private Coordenada coordenada;
@@ -42,9 +44,7 @@ public abstract class Actor implements Entidad {
         return new Rect(coordenada, tamano);
     }
 
-
-    protected abstract boolean bloqueadoPorAgua();
-    protected abstract boolean bloqueadoPorAcero();
-    protected abstract boolean bloqueadoPorLadrillo();
+    @Override
+    public abstract boolean permitePasoCon(TerrenoStrategy strategy);
 
 }
