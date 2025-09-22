@@ -4,7 +4,8 @@ import modelo.excepciones.BalaNulaError;
 import modelo.excepciones.BaseNulaError;
 import modelo.excepciones.BloqueNuloError;
 import modelo.excepciones.TanqueNuloError;
-import modelo.interfaces.Entidad;
+import modelo.interfaces.Delimitable;
+import modelo.interfaces.Posicionable;
 
 public class GestorDeColisiones {
 
@@ -61,11 +62,11 @@ public class GestorDeColisiones {
         if (tanque == null) {
             throw new TanqueNuloError();
         }
-        return bloque.bloqueaPasoDe(tanque);
+        return bloque.permitePasoDe(tanque);
     }
 
-    public boolean intersecta(Entidad a, Entidad b) {
-        return a.hitbox().intersecta(b.hitbox());
+    public boolean intersecta(Delimitable a, Delimitable b) {
+        return a.delimitador().intersecta(b.delimitador());
     }
 
 }

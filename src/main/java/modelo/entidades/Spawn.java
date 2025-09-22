@@ -1,6 +1,8 @@
 package modelo.entidades;
 
 import modelo.interfaces.Entidad;
+import modelo.interfaces.Transitable;
+import modelo.interfaces.TerrenoStrategy;
 import modelo.interfaces.RegistroTablero;
 
 public class Spawn implements Entidad {
@@ -29,7 +31,7 @@ public class Spawn implements Entidad {
     }
 
     @Override
-    public Rect hitbox() {
+    public Rect delimitador() {
         return new Rect(coordenada, tamano);
     }
 

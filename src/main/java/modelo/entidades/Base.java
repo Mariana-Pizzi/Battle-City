@@ -2,9 +2,9 @@ package modelo.entidades;
 
 import modelo.excepciones.DanoNegativoError;
 import modelo.excepciones.RegistroNuloError;
-import modelo.interfaces.Destructible;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Destructible;
 
 public class Base implements Destructible, Entidad {
     public static final Tamano TAMANO = new Tamano(20, 20);
@@ -45,7 +45,7 @@ public class Base implements Destructible, Entidad {
     }
 
     @Override
-    public Rect hitbox() {
+    public Rect delimitador() {
         return new Rect(coordenada, tamano);
     }
 

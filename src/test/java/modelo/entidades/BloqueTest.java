@@ -2,7 +2,6 @@ package modelo.entidades;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import modelo.entidades.TanqueTest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,43 +20,43 @@ class BloqueTest {
     @Test
     void testAguaBloqueaPasoATanque() {
         BloqueAgua agua = new BloqueAgua(coordenada);
-        assertTrue(agua.bloqueaPasoDe(tanque));
+        assertTrue(agua.permitePasoDe(tanque));
     }
 
     @Test
     void testAguaDejaPasaABala() {
         BloqueAgua agua = new BloqueAgua(coordenada);
-        assertFalse(agua.bloqueaPasoDe(bala));
+        assertFalse(agua.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaABala() {
         BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.bloqueaPasoDe(bala));
+        assertFalse(bosque.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaATanque() {
         BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.bloqueaPasoDe(tanque));
+        assertFalse(bosque.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoATanque() {
         BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.bloqueaPasoDe(tanque));
+        assertTrue(acero.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoABala() {
         BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.bloqueaPasoDe(bala));
+        assertTrue(acero.permitePasoDe(bala));
     }
 
     @Test
     void testLadrilloBloqueaPasoATanque() {
         BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
-        assertTrue(ladrillo.bloqueaPasoDe(tanque));
+        assertTrue(ladrillo.permitePasoDe(tanque));
     }
 
 }

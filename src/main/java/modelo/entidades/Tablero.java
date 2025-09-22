@@ -2,6 +2,7 @@ package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Entidad;
+import modelo.interfaces.Posicionable;
 import modelo.interfaces.RegistroTablero;
 
 import java.util.ArrayList;
@@ -71,7 +72,7 @@ public class Tablero implements RegistroTablero {
 
         for (Bala b : balas) {
             if (b.estaActivo()) {
-                b.actualizar(this, reloj);
+                b.actualizar(reloj);
             }
         }
 

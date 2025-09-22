@@ -4,10 +4,12 @@ import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.CoordenadaNulaError;
 import modelo.excepciones.TamanoNuloError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.Pasante;
+import modelo.interfaces.Transitable;
 import modelo.interfaces.TerrenoStrategy;
+import modelo.interfaces.RegistroTablero;
 
-public abstract class Actor implements Entidad, Pasante {
+
+public abstract class Actor implements Entidad, Transitable {
 
     private Tamano tamano;
     private Coordenada coordenada;
@@ -28,7 +30,7 @@ public abstract class Actor implements Entidad, Pasante {
         if (otroActor == null){
             throw new ActorNuloError();
         }
-        return this.hitbox().intersecta(otroActor.hitbox());
+        return this.delimitador().intersecta(otroActor.delimitador());
     }
 
     @Override
@@ -40,7 +42,7 @@ public abstract class Actor implements Entidad, Pasante {
     public Tamano getTamano() {return tamano;}
 
     @Override
-    public Rect hitbox() {
+    public Rect delimitador() {
         return new Rect(coordenada, tamano);
     }
 

@@ -1,5 +1,5 @@
 package modelo.interfaces;
 
-public interface Pasante {
+public interface Transitable {
     public boolean permitePasoCon(TerrenoStrategy strategy);
 }

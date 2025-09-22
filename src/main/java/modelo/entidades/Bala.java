@@ -1,9 +1,7 @@
 package modelo.entidades;
 
 import modelo.excepciones.*;
-import modelo.interfaces.Movible;
-import modelo.interfaces.RegistroTablero;
-import modelo.interfaces.TerrenoStrategy;
+import modelo.interfaces.*;
 
 public class Bala extends Actor implements Movible {
     public static final Tamano TAMANO = new Tamano(6, 6);
@@ -21,10 +19,7 @@ public class Bala extends Actor implements Movible {
         this.activo = true;
     }
 
-    public void actualizar(Tablero tablero, Reloj reloj) {
-        if (tablero == null) {
-            throw new TableroNuloError();
-        }
+    public void actualizar(Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }

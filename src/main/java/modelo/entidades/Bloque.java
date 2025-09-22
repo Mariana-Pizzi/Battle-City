@@ -2,8 +2,8 @@ package modelo.entidades;
 
 import modelo.excepciones.ActorNuloError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
 import modelo.interfaces.TerrenoStrategy;
+import modelo.interfaces.RegistroTablero;
 
 public abstract class Bloque implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
@@ -20,7 +20,7 @@ public abstract class Bloque implements Entidad {
         this.terreno = terreno;
     }
 
-    public boolean bloqueaPasoDe(Actor actor) {
+    public boolean permitePasoDe(Actor actor) {
         if (actor == null) {
             throw new ActorNuloError();
         }
@@ -48,7 +48,7 @@ public abstract class Bloque implements Entidad {
     }
 
     @Override
-    public Rect hitbox(){
+    public Rect delimitador(){
         return new Rect(coordenada, tamano);
     }
 

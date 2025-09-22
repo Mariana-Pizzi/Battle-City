@@ -1,10 +1,10 @@
 package modelo.entidades;
 
 public class Rect {
-    public double x;
-    public double y;
-    public double largo;
-    public double ancho;
+    private double x;
+    private double y;
+    private double largo;
+    private double ancho;
 
     public Rect(Coordenada coordenada, Tamano tamano) {
         this.x = coordenada.getX();

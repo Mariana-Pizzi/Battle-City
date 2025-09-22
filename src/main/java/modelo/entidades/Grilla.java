@@ -1,9 +1,9 @@
 package modelo.entidades;
 
-import modelo.excepciones.CeldaFueraRangoError;
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
-import modelo.interfaces.Entidad;
+import modelo.interfaces.Delimitable;
+
 
 public class Grilla {
     public static final Coordenada COORDENADA = new Coordenada(0, 0);
@@ -20,8 +20,8 @@ public class Grilla {
         this.tamano = new Tamano(cantidadColumnas * tamanoCeldaPixeles, cantidadFilas * tamanoCeldaPixeles);
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
-    public boolean entidadDentroDeLimites(Entidad e) {
-        Rect rect = e.hitbox();
+    public boolean entidadDentroDeLimites(Delimitable e) {
+        Rect rect = e.delimitador();
         Rect limites = new Rect(COORDENADA, tamano);
         return rect.estaDentroDe(limites);
     }
@@ -47,24 +47,6 @@ public class Grilla {
             throw new CoordenadasFueraGrillaError("Coordenadas fuera de grilla");
         }
         return new Celda(fila, columna);
-    }
-
-    private void validarCelda(Celda celda) {
-        if(!celdaDentroLimite(celda)){
-            throw new CeldaFueraRangoError("Celda fuera de rango" + celda);
-        }
-    }
-
-    public int getTamanoCeldaPixeles(){
-        return tamanoCeldaPixeles;
-    }
-
-    public int getCantidadColumnas(){
-        return cantidadColumnas;
-    }
-
-    public int getCantidadFilas() {
-        return cantidadFilas;
     }
 
 }
