@@ -1,9 +1,6 @@
 package modelo.entidades;
 
-import modelo.excepciones.RegistroNuloError;
-import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.TableroNuloError;
-import modelo.excepciones.TanqueNuloError;
+import modelo.excepciones.*;
 import modelo.interfaces.Movible;
 import modelo.interfaces.RegistroTablero;
 
@@ -13,24 +10,20 @@ public class Bala extends Actor implements Movible {
     private Direccion direccion;
     private int dano;
     private int velocidadPx;
-    private int velocidadXSeg;
     private boolean detenidoEnAgua;
     private boolean detenidoEnAcero;
     private boolean detenidoEnLadrillo;
     private boolean activo;
-    private double dt;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano) {
         super(coordenada, TAMANO);
         this.direccion = direccion;
         this.dano = dano;
         this.velocidadPx = 5;
-        this.velocidadXSeg = 380;
         this.detenidoEnAgua = false;
         this.detenidoEnAcero = true;
         this.detenidoEnLadrillo = true;
         this.activo = true;
-        this.dt = 0;
     }
 
     public void actualizar(Tablero tablero, Reloj reloj) {
@@ -40,13 +33,18 @@ public class Bala extends Actor implements Movible {
         if (reloj == null) {
             throw new RelojNuloError();
         }
-        dt = reloj.milisDesdeUltimoAvance() / 1000;
-        mover();
+        double dt = reloj.milisDesdeUltimoAvance() / 1000;
+        mover(dt);
+    }
+
+    public void mover(double dt) {
+        if (dt < 0) throw new NumeroInvalidoError("El tiempo no puede ser negativo");
+        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx * dt);
     }
 
     @Override
     public void mover() {
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx * dt);
+        mover(1.0);
     }
 
     public void herir(Tanque t) {
@@ -62,18 +60,6 @@ public class Bala extends Actor implements Movible {
 
     public int getDano(){
         return dano;
-    }
-
-    public boolean getDetenidoEnAgua(){
-        return detenidoEnAgua;
-    }
-
-    public boolean getDetenidoEnAcero(){
-        return detenidoEnAcero;
-    }
-
-    public boolean getDetenidoEnLadrillo(){
-        return detenidoEnLadrillo;
     }
 
     public boolean estaActivo() {

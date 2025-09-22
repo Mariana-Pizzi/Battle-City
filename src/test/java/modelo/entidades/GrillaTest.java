@@ -37,6 +37,11 @@ class GrillaTest {
 
         @Override
         public void aceptar(RegistroTablero registro) {}
+
+        @Override
+        public Rect hitbox() {
+            return new Rect(coordenada, tamano);
+        }
     }
 
     @BeforeEach
