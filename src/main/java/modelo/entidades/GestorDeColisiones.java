@@ -32,7 +32,7 @@ public class GestorDeColisiones {
         }
     }
 
-    public void resolver(Bala bala, TanqueJugador tanque) {
+    public void resolver(Bala bala, Tanque tanque) {
         if (bala == null) {
             throw new BalaNulaError();
         }
@@ -40,17 +40,6 @@ public class GestorDeColisiones {
             throw new TanqueNuloError();
         }
         tanque.recibirDano(bala.getDano());
-        bala.destruir();
-    }
-
-    public void resolver(Bala bala, TanqueEnemigo enemigo) {
-        if (bala == null) {
-            throw new BalaNulaError();
-        }
-        if(enemigo == null) {
-            throw new TanqueNuloError();
-        }
-        enemigo.recibirDano(bala.getDano());
         bala.destruir();
     }
 
@@ -75,19 +64,8 @@ public class GestorDeColisiones {
         return bloque.bloqueaPasoDe(tanque);
     }
 
-    //fijarse que ya lo habia implementado en otro lado
     public boolean intersecta(Entidad a, Entidad b) {
-        double ax1 = a.getCoordenada().getX();
-        double ay1 = a.getCoordenada().getY();
-        double ax2 = ax1 + a.getTamano().getAncho();
-        double ay2 = ay1 + a.getTamano().getLargo();
-
-        double bx1 = b.getCoordenada().getX();
-        double by1 = b.getCoordenada().getY();
-        double bx2 = bx1 + b.getTamano().getAncho();
-        double by2 = by1 + b.getTamano().getLargo();
-
-        return ax1 < bx2 && ax2 > bx1 && ay1 < by2 && ay2 > by1;
+        return a.hitbox().intersecta(b.hitbox());
     }
 
 }

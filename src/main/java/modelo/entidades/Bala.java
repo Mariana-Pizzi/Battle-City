@@ -42,7 +42,6 @@ public class Bala extends Actor implements Movible {
         }
         dt = reloj.milisDesdeUltimoAvance() / 1000;
         mover();
-        //chequear colisiones y limites usando tablero/grilla
     }
 
     @Override

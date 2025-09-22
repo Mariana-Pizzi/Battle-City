@@ -6,21 +6,24 @@ import modelo.excepciones.NumeroInvalidoError;
 import modelo.interfaces.Entidad;
 
 public class Grilla {
+    public static final Coordenada COORDENADA = new Coordenada(0, 0);
+
     private int cantidadColumnas;
     private int cantidadFilas;
     private int tamanoCeldaPixeles;
+    private Tamano tamano;
 
     public Grilla() {
         this.cantidadColumnas = 40;
         this.cantidadFilas = 30;
         this.tamanoCeldaPixeles = 20;
+        this.tamano = new Tamano(cantidadColumnas * tamanoCeldaPixeles, cantidadFilas * tamanoCeldaPixeles);
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
     public boolean entidadDentroDeLimites(Entidad e) {
-        return e.getCoordenada().getX() >= 0 &&
-                e.getCoordenada().getY() >= 0 &&
-                e.getCoordenada().getX() + e.getTamano().getAncho() <= cantidadColumnas * (double) tamanoCeldaPixeles &&
-                e.getCoordenada().getY() + e.getTamano().getLargo() <= cantidadFilas * (double) tamanoCeldaPixeles;
+        Rect rect = e.hitbox();
+        Rect limites = new Rect(COORDENADA, tamano);
+        return rect.estaDentroDe(limites);
     }
 
     public boolean dentroDeLimites(int fila, int columna) {

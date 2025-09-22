@@ -45,6 +45,11 @@ public class Base implements Destructible, Entidad {
     }
 
     @Override
+    public Rect hitbox() {
+        return new Rect(coordenada, tamano);
+    }
+
+    @Override
     public void aceptar(RegistroTablero registro) {
         if (registro == null) {
             throw new RegistroNuloError();

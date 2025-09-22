@@ -29,6 +29,11 @@ public class Spawn implements Entidad {
     }
 
     @Override
+    public Rect hitbox() {
+        return new Rect(coordenada, tamano);
+    }
+
+    @Override
     public void aceptar(RegistroTablero registro) {
         registro.registrar(this);
     }
