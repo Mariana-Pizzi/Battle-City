@@ -6,7 +6,7 @@ import modelo.excepciones.TamanoNuloError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.Transitable;
 import modelo.interfaces.TerrenoStrategy;
-import modelo.interfaces.RegistroTablero;
+
 
 
 public abstract class Actor implements Entidad, Transitable {

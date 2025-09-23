@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class GestorDeColisionesTest {
-    private GestorDeColisiones colision;
+class InterseccionesTest {
+    private Intersecciones colision;
     private Bala bala1;
     private Bala bala2;
     private Bala bala3;
@@ -17,7 +17,7 @@ class GestorDeColisionesTest {
 
     @BeforeEach
     void setUp() {
-        colision = new GestorDeColisiones();
+        colision = new Intersecciones();
         coordenada = new Coordenada(10, 10);
         bala1 = new Bala(coordenada,Direccion.DERECHA,1);
         bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1);

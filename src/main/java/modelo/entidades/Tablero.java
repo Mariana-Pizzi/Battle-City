@@ -17,7 +17,7 @@ public class Tablero implements Visitor {
     private List<Bala> balas;
     private Base base;
     private Spawn spawn;
-    private GestorDeColisiones colisiones;
+    private Intersecciones colisiones;
 
     public Tablero() {
         this.grilla = new Grilla();
@@ -26,7 +26,7 @@ public class Tablero implements Visitor {
         this.tanques = new ArrayList<>();
         this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
-        this.colisiones = new GestorDeColisiones();
+        this.colisiones = new Intersecciones();
     }
 
     public void colocarEntidadEnCelda(Entidad entidad) {

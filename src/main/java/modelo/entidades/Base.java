@@ -2,11 +2,11 @@ package modelo.entidades;
 
 import modelo.excepciones.DanoNegativoError;
 import modelo.excepciones.VisitorNuloError;
+import modelo.interfaces.Destructible;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.Visitor;
-import modelo.interfaces.Destructible;
 
-public class Base implements Destructible, Entidad {
+public class Base implements Destructible, Entidad{
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     private Coordenada coordenada;

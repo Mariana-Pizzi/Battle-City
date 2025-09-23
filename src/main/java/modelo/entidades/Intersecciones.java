@@ -5,10 +5,10 @@ import modelo.excepciones.BaseNulaError;
 import modelo.excepciones.BloqueNuloError;
 import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.Delimitable;
-import modelo.interfaces.Posicionable;
+import modelo.interfaces.ResolucionColisiones;
 
-public class GestorDeColisiones {
-
+public class Intersecciones implements ResolucionColisiones {
+    @Override
     public void resolver(Bala unaBala, Bala otraBala) {
         if (unaBala == null || otraBala == null) {
             throw new BalaNulaError();
@@ -17,6 +17,7 @@ public class GestorDeColisiones {
         otraBala.destruir();
     }
 
+    @Override
     public void resolver(Bala bala, Bloque bloque) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -33,6 +34,7 @@ public class GestorDeColisiones {
         }
     }
 
+    @Override
     public void resolver(Bala bala, Tanque tanque) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -44,6 +46,7 @@ public class GestorDeColisiones {
         bala.destruir();
     }
 
+    @Override
     public void resolver(Bala bala, Base base) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -55,6 +58,7 @@ public class GestorDeColisiones {
         bala.destruir();
     }
 
+    @Override
     public boolean resolver(Bloque bloque, Tanque tanque) {
         if (bloque == null) {
             throw new BloqueNuloError();

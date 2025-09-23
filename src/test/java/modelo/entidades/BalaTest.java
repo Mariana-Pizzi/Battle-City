@@ -23,31 +23,6 @@ class BalaTest {
 
         @Override
         public void aceptar(Visitor visitor) {}
-
-        @Override
-        public void cambiarDireccion(Direccion direccion) {}
-
-        @Override
-        public void mover() {}
-
-        @Override
-        public boolean puedeDisparar() {return true;}
-
-        @Override
-        public void disparar() {}
-
-        @Override
-        public void recibirDano(int dano){
-        }
-
-        public boolean estaActivo() {
-            return activo;
-        }
-
-        @Override
-        public boolean permitePasoCon(TerrenoStrategy strategy) {
-            return true;
-        }
     }
 
     @BeforeEach
