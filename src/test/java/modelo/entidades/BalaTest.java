@@ -1,6 +1,7 @@
 package modelo.entidades;
 
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
+import modelo.interfaces.TerrenoStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,7 +22,32 @@ class BalaTest {
         }
 
         @Override
-        public void aceptar(RegistroTablero registro) {}
+        public void aceptar(Visitor visitor) {}
+
+        @Override
+        public void cambiarDireccion(Direccion direccion) {}
+
+        @Override
+        public void mover() {}
+
+        @Override
+        public boolean puedeDisparar() {return true;}
+
+        @Override
+        public void disparar() {}
+
+        @Override
+        public void recibirDano(int dano){
+        }
+
+        public boolean estaActivo() {
+            return activo;
+        }
+
+        @Override
+        public boolean permitePasoCon(TerrenoStrategy strategy) {
+            return true;
+        }
     }
 
     @BeforeEach
@@ -42,7 +68,7 @@ class BalaTest {
     void testBalaActualizaDeLugarCorrectamenteHaciaDerecha() {
         double posInicial = balaX.getCoordenada().getX();
         reloj.avanzar();
-        balaX.actualizar(new Tablero(), reloj);
+        balaX.actualizar(reloj);
         assertTrue(balaX.getCoordenada().getX() > posInicial);
     }
 
@@ -50,7 +76,7 @@ class BalaTest {
     void testBalaActualizaDeLugarCorrectamenteHaciaArriba() {
         double posInicial = balaY.getCoordenada().getY();
         reloj.avanzar();
-        balaY.actualizar(new Tablero(), reloj);
+        balaY.actualizar(reloj);
         assertTrue(balaY.getCoordenada().getX() > posInicial);
     }
 

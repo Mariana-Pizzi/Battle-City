@@ -3,7 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -36,10 +36,10 @@ class GrillaTest {
         }
 
         @Override
-        public void aceptar(RegistroTablero registro) {}
+        public void aceptar(Visitor visitor) {}
 
         @Override
-        public Rect hitbox() {
+        public Rect delimitador(){
             return new Rect(coordenada, tamano);
         }
     }

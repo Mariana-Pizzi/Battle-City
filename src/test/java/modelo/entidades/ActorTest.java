@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 import modelo.interfaces.TerrenoStrategy;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -18,7 +18,7 @@ class ActorTest {
             throw new UnsupportedOperationException("No se usa en estos tests");
         }
 
-        @Override public void aceptar(RegistroTablero r) {}
+        @Override public void aceptar(Visitor visitor) {}
     }
 
 

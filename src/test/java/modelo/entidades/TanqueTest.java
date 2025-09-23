@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,7 +23,7 @@ class TanqueTest {
         }
 
         @Override
-        public void aceptar(RegistroTablero r){}
+        public void aceptar(Visitor visitor){}
     }
 
     @BeforeEach
