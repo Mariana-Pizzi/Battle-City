@@ -51,7 +51,6 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     public void disparar() {
         if (puedeDisparar()) {
             balaActiva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
-            //tablero.colocarEntidaEnCelda(bala);
         }
     }
 

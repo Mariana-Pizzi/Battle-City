@@ -37,12 +37,9 @@ public class IAEstadoSimple implements ComportamientoIA {
         return ms * 1_000_000L;
     }
 
-    private void validarArgumentos(TanqueEnemigo enemigo, Reloj reloj, Tablero tablero) {
+    private void validarArgumentos(TanqueEnemigo enemigo, Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
-        }
-        if (tablero == null) {
-            throw new TableroNuloError();
         }
         if(enemigo == null) {
             throw new TanqueNuloError();
@@ -85,8 +82,8 @@ public class IAEstadoSimple implements ComportamientoIA {
     }
 
     @Override
-    public void actualizar (TanqueEnemigo enemigo, Reloj reloj, Tablero tablero) {
-        validarArgumentos(enemigo, reloj, tablero);
+    public void renovarComportamiento(TanqueEnemigo enemigo, Reloj reloj) {
+        validarArgumentos(enemigo, reloj);
 
         long ahora = reloj.tiempoActualNanos();
 

@@ -38,32 +38,4 @@ public class Reloj {
 
     public double milisDesdeUltimoAvance() { return ultimoDeltaMs; }
     public long tiempoActualNanos() { return System.nanoTime(); }
-
-    // Programa una acción para ejecutarse dentro de N milisegundos. Devuelve un id para cancelar.
-    public long programarDentroDeMs(Runnable accion, long demoraMs) {
-        long cuando = System.nanoTime() + Math.max(0, demoraMs) * 1_000_000L;
-        return programarParaNanos(accion, cuando);
-    }
-
-    // Programa una acción para un instante específico (nanos). Devuelve un id para cancelar. */
-    public long programarParaNanos(Runnable accion, long instanteNanos) {
-        long id = generadorIds.getAndIncrement();
-        tareasPorTiempo
-                .computeIfAbsent(instanteNanos, k -> new LinkedHashMap<>())
-                .put(id, accion);
-        idAInstante.put(id, instanteNanos);
-        return id;
-    }
-
-    // Cancela una acción previamente programada. Devuelve true si se canceló. */
-    public boolean cancelar(long idTarea) {
-        Long instante = idAInstante.remove(idTarea);
-        if (instante == null) return false;
-        Map<Long, Runnable> bucket = tareasPorTiempo.get(instante);
-        if (bucket == null) return false;
-        boolean ok = bucket.remove(idTarea) != null;
-        if (bucket.isEmpty()) tareasPorTiempo.remove(instante);
-        return ok;
-    }
-
 }

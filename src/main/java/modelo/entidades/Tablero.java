@@ -1,6 +1,7 @@
 package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
+import modelo.interfaces.Actualizable;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.Visitor;
 
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class Tablero implements Visitor {
+public class Tablero implements Visitor, Actualizable {
     private Grilla grilla;
     private List<Bloque> bloques;
     private List<TanqueEnemigo> enemigos;
@@ -58,14 +59,14 @@ public class Tablero implements Visitor {
     @Override public void visitarTanqueEnemigo(TanqueEnemigo te) { enemigos.add(te); }
     @Override public void visitarTanqueJugador(TanqueJugador t) { tanques.add(t); }
     @Override public void visitarBala(Bala b)   { balas.add(b); }
-
+    @Override
     public void actualizar(Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
         for (TanqueEnemigo e : enemigos) {
             if (e.estaActivo()) {
-                e.actualizarIa(reloj, this);
+                e.actualizar(reloj);
             }
         }
 

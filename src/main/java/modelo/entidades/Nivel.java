@@ -4,10 +4,11 @@ import modelo.excepciones.BloqueNuloError;
 import modelo.excepciones.JugadoresNuloError;
 import modelo.excepciones.RelojNuloError;
 import modelo.excepciones.TanqueNuloError;
+import modelo.interfaces.Actualizable;
 
 import java.util.List;
 
-public class Nivel {
+public class Nivel implements Actualizable {
 
     private int numero;
     private Tablero tablero;
@@ -48,27 +49,7 @@ public class Nivel {
         llenarTablero(bAcero, bAgua, bBosque, bLadrillo);
     }
 
-    public void iniciar(List<Jugador> jugadores) {
-        if (jugadores == null) {
-            throw new JugadoresNuloError();
-        }
-        for (int i = 0; i < jugadores.size(); i++) {
-            Jugador jugador = jugadores.get(i);
-            jugador.asignarTanque(tanques.get(i));
-            tablero.colocarEntidadEnCelda(tanques.get(i));
-        }
-        this.estado = Estado.CORRIENDO;
-    }
-
-    public void actualizar(Reloj reloj) {
-        if (reloj == null) {
-            throw new RelojNuloError();
-        }
-        tablero.actualizar(reloj);
-        //spawn y cosas con temporizadores corresponde que vayan aca ¿?
-    }
-
-    public void colocarBloque(List<? extends Bloque> bloques){
+    private void colocarBloque(List<? extends Bloque> bloques){
         if (bloques == null) {
             throw new BloqueNuloError();
         }
@@ -77,7 +58,7 @@ public class Nivel {
         }
     }
 
-    public void colocarTanque(List<? extends Tanque> tanques){
+    private void colocarTanque(List<? extends Tanque> tanques){
         if (tanques == null) {
             throw new TanqueNuloError();
         }
@@ -86,7 +67,7 @@ public class Nivel {
         }
     }
 
-    public void llenarTablero(List<BloqueAcero> bloquesAcero, List<BloqueAgua> bloquesAgua, List<BloqueBosque> bloquesBosque, List<BloqueLadrillo> bloquesLadrillo) {
+    private void llenarTablero(List<BloqueAcero> bloquesAcero, List<BloqueAgua> bloquesAgua, List<BloqueBosque> bloquesBosque, List<BloqueLadrillo> bloquesLadrillo) {
         if (bloquesAcero == null || bloquesAgua == null || bloquesBosque == null || bloquesLadrillo == null) {
             throw new BloqueNuloError();
         }
@@ -104,7 +85,7 @@ public class Nivel {
         tablero.colocarEntidadEnCelda(spawn);
     }
 
-    public boolean verificarEnemigosVivos() {
+    private boolean verificarEnemigosVivos() {
         for (TanqueBasico e : enemigosBasicos) if (e.estaActivo()) return true;
         for (TanqueRapido e : enemigosRapidos) if (e.estaActivo()) return true;
         for (TanqueBlindado e : enemigosBlindados) if (e.estaActivo()) return true;
@@ -115,6 +96,19 @@ public class Nivel {
     public boolean nivelSuperado() {
         return this.estado == Estado.VICTORIA;
     }
+
+    public void iniciar(List<Jugador> jugadores) {
+        if (jugadores == null) {
+            throw new JugadoresNuloError();
+        }
+        for (int i = 0; i < jugadores.size(); i++) {
+            Jugador jugador = jugadores.get(i);
+            jugador.asignarTanque(tanques.get(i));
+            tablero.colocarEntidadEnCelda(tanques.get(i));
+        }
+        this.estado = Estado.CORRIENDO;
+    }
+
 
     public Estado verificarEstadoNivel() {
         if (estado == Estado.CORRIENDO) {
@@ -127,4 +121,12 @@ public class Nivel {
         return estado;
     }
 
+    @Override
+    public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
+        tablero.actualizar(reloj);
+        //spawn y cosas con temporizadores corresponde que vayan aca ¿?
+    }
 }

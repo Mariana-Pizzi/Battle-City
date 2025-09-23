@@ -1,11 +1,12 @@
 package modelo.entidades;
 
 import modelo.excepciones.VisitorNuloError;
+import modelo.interfaces.Actualizable;
 import modelo.interfaces.ComportamientoIA;
 import modelo.interfaces.Posicionable;
 import modelo.interfaces.Visitor;
 
-public abstract class TanqueEnemigo extends Tanque implements Posicionable {
+public abstract class TanqueEnemigo extends Tanque implements Posicionable, Actualizable {
     protected long cooldownDisparoMs;
     protected ComportamientoIA ia;
 
@@ -16,9 +17,6 @@ public abstract class TanqueEnemigo extends Tanque implements Posicionable {
         this.ia = ia;
     }
 
-    public void actualizarIa(Reloj reloj, Tablero tablero) {
-        ia.actualizar(this, reloj, tablero);
-    }
 
     protected void setCooldownDisparoMs(long ms) { this.cooldownDisparoMs = Math.max(0, ms); }
     protected void setVelocidadPxPorFrame(int px) { this.velocidadPx = px; }
@@ -29,5 +27,10 @@ public abstract class TanqueEnemigo extends Tanque implements Posicionable {
             throw new VisitorNuloError();
         }
         visitor.visitarTanqueEnemigo(this);
+    }
+
+    @Override
+    public void actualizar(Reloj reloj) {
+        ia.renovarComportamiento(this,reloj);
     }
 }

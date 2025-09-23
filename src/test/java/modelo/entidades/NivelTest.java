@@ -86,7 +86,6 @@ class NivelTest {
         );
 
         assertEquals(Estado.CORRIENDO, nivel.verificarEstadoNivel());
-        assertTrue(nivel.verificarEnemigosVivos());
         assertFalse(nivel.nivelSuperado());
     }
 

@@ -3,7 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.*;
 import modelo.interfaces.*;
 
-public class Bala extends Actor implements Movible {
+public class Bala extends Actor implements Movible, Actualizable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
     private Direccion direccion;
@@ -19,12 +19,24 @@ public class Bala extends Actor implements Movible {
         this.activo = true;
     }
 
-    public void actualizar(Reloj reloj) {
-        if (reloj == null) {
-            throw new RelojNuloError();
+    public void herir(Tanque t) {
+        if (t == null) {
+            throw new TanqueNuloError();
         }
-        double dt = reloj.milisDesdeUltimoAvance() / 1000;
-        mover(dt);
+        t.recibirDano(dano);
+    }
+
+    public int getDano(){
+        return dano;
+    }
+
+
+    public void destruir() {
+        this.activo = false;
+    }
+
+    public boolean estaActivo() {
+        return activo;
     }
 
     public void mover(double dt) {
@@ -37,23 +49,13 @@ public class Bala extends Actor implements Movible {
         mover(1.0);
     }
 
-    public void herir(Tanque t) {
-        if (t == null) {
-            throw new TanqueNuloError();
+    @Override
+    public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
         }
-        t.recibirDano(dano);
-    }
-
-    public void destruir() {
-        this.activo = false;
-    }
-
-    public int getDano(){
-        return dano;
-    }
-
-    public boolean estaActivo() {
-        return activo;
+        double dt = reloj.milisDesdeUltimoAvance() / 1000;
+        mover(dt);
     }
 
     @Override

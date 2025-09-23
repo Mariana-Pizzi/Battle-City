@@ -19,6 +19,16 @@ public class Spawn implements Entidad {
         this.ventanaInicioNanos = 0;
     }
 
+    public void intentarSpawnear(Tablero tablero, Reloj reloj, Runnable crearYRegistrarEnemigo) {
+        long ahora = reloj.tiempoActualNanos();
+        if (ventanaInicioNanos == 0 || (ahora - ventanaInicioNanos) > 60_000_000_000L) {
+            ventanaInicioNanos = ahora; contVentana = 0;
+        }
+        if (contVentana >= 10) return;
+        crearYRegistrarEnemigo.run();
+        contVentana++;
+    }
+
     @Override
     public Coordenada getCoordenada() {
         return coordenada;
@@ -42,13 +52,4 @@ public class Spawn implements Entidad {
         visitor.visitarSpawn(this);
     }
 
-    public void intentarSpawnear(Tablero tablero, Reloj reloj, Runnable crearYRegistrarEnemigo) {
-        long ahora = reloj.tiempoActualNanos();
-        if (ventanaInicioNanos == 0 || (ahora - ventanaInicioNanos) > 60_000_000_000L) {
-            ventanaInicioNanos = ahora; contVentana = 0;
-        }
-        if (contVentana >= 10) return;
-        crearYRegistrarEnemigo.run();
-        contVentana++;
-    }
 }

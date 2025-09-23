@@ -40,16 +40,6 @@ public class YABC {
         nivel.iniciar(this.jugadores);
     }
 
-    public void iniciarJuego() {
-        this.niveles = cargador.getNivelesCargados();
-        for (Nivel nivel : niveles) {
-            iniciarNivel(indiceNivel);
-            if(nivel.nivelSuperado()) {
-                indiceNivel++;
-            }
-            actualizar(nivel);
-        }
-    }
 
     private void actualizar(Nivel nivel) {
         Estado e = nivel.verificarEstadoNivel();
@@ -60,4 +50,14 @@ public class YABC {
         }
     }
 
+    public void iniciarJuego() {
+        this.niveles = cargador.getNivelesCargados();
+        for (Nivel nivel : niveles) {
+            iniciarNivel(indiceNivel);
+            if(nivel.nivelSuperado()) {
+                indiceNivel++;
+            }
+            actualizar(nivel);
+        }
+    }
 }
