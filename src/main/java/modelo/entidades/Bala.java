@@ -1,7 +1,11 @@
 package modelo.entidades;
 
 import modelo.excepciones.*;
-import modelo.interfaces.*;
+import modelo.interfaces.Movible;
+import modelo.interfaces.Actualizable;
+import modelo.interfaces.Destructible;
+import modelo.interfaces.TerrenoStrategy;
+import modelo.interfaces.Visitor;
 
 public class Bala extends Actor implements Movible, Actualizable {
     public static final Tamano TAMANO = new Tamano(6, 6);
@@ -19,17 +23,13 @@ public class Bala extends Actor implements Movible, Actualizable {
         this.activo = true;
     }
 
-    public void herir(Tanque t) {
-        if (t == null) {
-            throw new TanqueNuloError();
-        }
-        t.recibirDano(dano);
+    public void herir(Destructible destructible) {
+       destructible.recibirDano(dano);
     }
 
     public int getDano(){
         return dano;
     }
-
 
     public void destruir() {
         this.activo = false;

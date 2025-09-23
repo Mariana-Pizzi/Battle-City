@@ -19,7 +19,7 @@ public class BloqueLadrillo extends Bloque implements Destructible {
         }
         resistencia -= dano;
         if(resistencia <= 0){
-            marcarDestruido();
+            destruir();
         }
     }
 
@@ -28,7 +28,7 @@ public class BloqueLadrillo extends Bloque implements Destructible {
         if (bala == null) {
             throw new BalaNulaError();
         }
-        recibirDano(bala.getDano());
+        bala.herir(this);
         if (estaDestruido()) {
             return new ImpactoBloque(true, true);
         }
