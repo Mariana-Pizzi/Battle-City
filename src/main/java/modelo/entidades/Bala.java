@@ -62,11 +62,11 @@ public class Bala extends Actor implements Movible {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        if (registro == null){
-            throw new RegistroNuloError();
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
         }
-        registro.registrar(this);
+        visitor.visitarBala(this);
     }
 
 }

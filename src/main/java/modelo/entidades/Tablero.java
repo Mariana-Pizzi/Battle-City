@@ -2,14 +2,13 @@ package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.Posicionable;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-public class Tablero implements RegistroTablero {
+public class Tablero implements Visitor {
     private Grilla grilla;
     private List<Bloque> bloques;
     private List<TanqueEnemigo> enemigos;
@@ -53,12 +52,12 @@ public class Tablero implements RegistroTablero {
         return base.estaDestruida();
     }
 
-    @Override public void registrar(Bloque b) { bloques.add(b); }
-    @Override public void registrar(Base b)   { this.base = b; }
-    @Override public void registrar(Spawn s)  { this.spawn = s; }
-    @Override public void registrar(TanqueEnemigo te) { enemigos.add(te); }
-    @Override public void registrar(TanqueJugador t) { tanques.add(t); }
-    @Override public void registrar(Bala b)   { balas.add(b); }
+    @Override public void visitarBloque(Bloque b) { bloques.add(b); }
+    @Override public void visitarBase(Base b)   { this.base = b; }
+    @Override public void visitarSpawn(Spawn s)  { this.spawn = s; }
+    @Override public void visitarTanqueEnemigo(TanqueEnemigo te) { enemigos.add(te); }
+    @Override public void visitarTanqueJugador(TanqueJugador t) { tanques.add(t); }
+    @Override public void visitarBala(Bala b)   { balas.add(b); }
 
     public void actualizar(Reloj reloj) {
         if (reloj == null) {

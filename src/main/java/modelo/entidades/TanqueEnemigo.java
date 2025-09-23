@@ -1,12 +1,9 @@
 package modelo.entidades;
 
-import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.TableroNuloError;
+import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.ComportamientoIA;
 import modelo.interfaces.Posicionable;
-import modelo.interfaces.RegistroTablero;
-
-import java.util.Random;
+import modelo.interfaces.Visitor;
 
 public abstract class TanqueEnemigo extends Tanque implements Posicionable {
     protected long cooldownDisparoMs;
@@ -27,7 +24,10 @@ public abstract class TanqueEnemigo extends Tanque implements Posicionable {
     protected void setVelocidadPxPorFrame(int px) { this.velocidadPx = px; }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        registro.registrar(this);
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
+        }
+        visitor.visitarTanqueEnemigo(this);
     }
 }

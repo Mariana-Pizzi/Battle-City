@@ -1,9 +1,9 @@
 package modelo.entidades;
 
 import modelo.excepciones.DanoNegativoError;
-import modelo.excepciones.RegistroNuloError;
+import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 import modelo.interfaces.Destructible;
 
 public class Base implements Destructible, Entidad {
@@ -50,10 +50,10 @@ public class Base implements Destructible, Entidad {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        if (registro == null) {
-            throw new RegistroNuloError();
+    public void aceptar(Visitor visitor) {
+        if (visitor == null) {
+            throw new VisitorNuloError();
         }
-        registro.registrar(this);
+        visitor.visitarBase(this);
     }
 }

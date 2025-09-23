@@ -5,7 +5,7 @@ import modelo.excepciones.DireccionNulaError;
 import modelo.excepciones.TanqueNoExiste;
 import modelo.interfaces.*;
 
-public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable {
+public abstract class Tanque extends Actor implements Movible, Disparable, Destructible, Direccionable, Visitable {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     protected Direccion direccion;
@@ -51,6 +51,7 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     public void disparar() {
         if (puedeDisparar()) {
             balaActiva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+            //tablero.colocarEntidaEnCelda(bala);
         }
     }
 
@@ -70,7 +71,7 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     }
 
     @Override
-    public abstract void aceptar(RegistroTablero r);
+    public abstract void aceptar(Visitor visitor);
 
     @Override
     public boolean permitePasoCon(TerrenoStrategy strategy) {

@@ -1,9 +1,8 @@
 package modelo.entidades;
 
+import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.Transitable;
-import modelo.interfaces.TerrenoStrategy;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 
 public class Spawn implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
@@ -36,8 +35,11 @@ public class Spawn implements Entidad {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        registro.registrar(this);
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
+        }
+        visitor.visitarSpawn(this);
     }
 
     public void intentarSpawnear(Tablero tablero, Reloj reloj, Runnable crearYRegistrarEnemigo) {

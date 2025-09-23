@@ -1,9 +1,10 @@
 package modelo.entidades;
 
 import modelo.excepciones.ActorNuloError;
+import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.TerrenoStrategy;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 
 public abstract class Bloque implements Entidad {
     public static final Tamano TAMANO = new Tamano(20,20);
@@ -53,7 +54,10 @@ public abstract class Bloque implements Entidad {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        registro.registrar(this);
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
+        }
+        visitor.visitarBloque(this);
     }
 }
