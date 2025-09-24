@@ -140,8 +140,8 @@ class InterseccionesTest {
         @DisplayName("Acero bloquea paso de tanque, no se destruye ninguno")
         void testTanqueVsAcero() {
             Bloque acero = new BloqueAcero(coordenada);
-            boolean bloquea = colision.resolver(acero, tanque);
-            assertTrue(bloquea);
+            boolean permite_paso = colision.resolver(acero, tanque);
+            assertFalse(permite_paso);
             assertTrue(tanque.estaActivo());
             assertFalse(acero.estaDestruido());
         }
@@ -150,8 +150,8 @@ class InterseccionesTest {
         @DisplayName("Bosque no bloquea paso de tanque, no se destruye ninguno")
         void testTanqueVsBosque() {
             Bloque bosque = new BloqueBosque(coordenada);
-            boolean bloquea = colision.resolver(bosque, tanque);
-            assertFalse(bloquea);
+            boolean permite_paso = colision.resolver(bosque, tanque);
+            assertTrue(permite_paso);
             assertTrue(tanque.estaActivo());
             assertFalse(bosque.estaDestruido());
         }

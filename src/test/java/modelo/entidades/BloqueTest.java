@@ -20,43 +20,43 @@ class BloqueTest {
     @Test
     void testAguaBloqueaPasoATanque() {
         BloqueAgua agua = new BloqueAgua(coordenada);
-        assertTrue(agua.permitePasoDe(tanque));
+        assertFalse(agua.permitePasoDe(tanque));
     }
 
     @Test
     void testAguaDejaPasaABala() {
         BloqueAgua agua = new BloqueAgua(coordenada);
-        assertFalse(agua.permitePasoDe(bala));
+        assertTrue(agua.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaABala() {
         BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.permitePasoDe(bala));
+        assertTrue(bosque.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaATanque() {
         BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.permitePasoDe(tanque));
+        assertTrue(bosque.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoATanque() {
         BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.permitePasoDe(tanque));
+        assertFalse(acero.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoABala() {
         BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.permitePasoDe(bala));
+        assertFalse(acero.permitePasoDe(bala));
     }
 
     @Test
     void testLadrilloBloqueaPasoATanque() {
         BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
-        assertTrue(ladrillo.permitePasoDe(tanque));
+        assertFalse(ladrillo.permitePasoDe(tanque));
     }
 
 }
