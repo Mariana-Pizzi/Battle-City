@@ -4,6 +4,7 @@ import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.TerrenoStrategy;
+import modelo.interfaces.Transitable;
 import modelo.interfaces.Visitor;
 
 public abstract class Bloque implements Entidad {
@@ -21,11 +22,11 @@ public abstract class Bloque implements Entidad {
         this.terreno = terreno;
     }
 
-    public boolean permitePasoDe(Actor actor) {
-        if (actor == null) {
+    public boolean permitePasoDe(Transitable transitable) {
+        if (transitable == null) {
             throw new ActorNuloError();
         }
-        return !actor.permitePasoCon(terreno);
+        return transitable.permitePasoCon(terreno);
     }
 
     public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
