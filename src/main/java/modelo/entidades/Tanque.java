@@ -73,8 +73,8 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     public abstract void aceptar(Visitor visitor);
 
     @Override
-    public boolean permitePasoCon(TerrenoStrategy strategy) {
-        return strategy.permitePasoDe(this);
+    public boolean permitePasoCon(TerrenoStrategy terreno) {
+        return terreno.permitePasoDe(this);
     }
 
 }

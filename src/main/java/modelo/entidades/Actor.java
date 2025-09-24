@@ -26,13 +26,6 @@ public abstract class Actor implements Entidad, Transitable {
 
     }
 
-    protected boolean colicionaCon(Actor otroActor){
-        if (otroActor == null){
-            throw new ActorNuloError();
-        }
-        return this.delimitador().intersecta(otroActor.delimitador());
-    }
-
     @Override
     public Coordenada getCoordenada() {
         return coordenada;
@@ -47,6 +40,6 @@ public abstract class Actor implements Entidad, Transitable {
     }
 
     @Override
-    public abstract boolean permitePasoCon(TerrenoStrategy strategy);
+    public abstract boolean permitePasoCon(TerrenoStrategy terreno);
 
 }

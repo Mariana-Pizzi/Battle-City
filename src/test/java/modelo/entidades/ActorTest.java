@@ -20,22 +20,4 @@ class ActorTest {
 
         @Override public void aceptar(Visitor visitor) {}
     }
-
-
-    @Nested
-    class Colisiones {
-        @Test
-        void testEntidadesNoColicionanDebeDevolverFalse(){
-            Actor actor = new ActorPrueba(new Coordenada(10.6, 4.5), new Tamano(20, 20));
-            Actor otraActor = new ActorPrueba(new Coordenada(40, 5), new Tamano(20, 20));
-            assertFalse(actor.colicionaCon(otraActor));
-        }
-
-        @Test
-        void testEntidadesColicionanDebeDevolverTrue(){
-            Actor actor = new ActorPrueba(new Coordenada(10.6, 4.5), new Tamano(20, 20));
-            Actor otraActor = new ActorPrueba(new Coordenada(10.6, 4.5), new Tamano(20, 20));
-            assertTrue(actor.colicionaCon(otraActor));
-        }
-    }
 }

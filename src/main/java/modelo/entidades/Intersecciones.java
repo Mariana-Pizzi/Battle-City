@@ -30,7 +30,7 @@ public class Intersecciones implements ResolucionColisiones {
             bala.destruir();
         }
         if(impacto.destruirBloque) {
-            bloque.marcarDestruido();
+            bloque.destruir();
         }
     }
 
@@ -42,7 +42,7 @@ public class Intersecciones implements ResolucionColisiones {
         if(tanque == null) {
             throw new TanqueNuloError();
         }
-        tanque.recibirDano(bala.getDano());
+        bala.herir(tanque);
         bala.destruir();
     }
 
@@ -54,7 +54,7 @@ public class Intersecciones implements ResolucionColisiones {
         if(base == null) {
             throw new BaseNulaError();
         }
-        base.recibirDano(bala.getDano());
+        bala.herir(base);
         bala.destruir();
     }
 

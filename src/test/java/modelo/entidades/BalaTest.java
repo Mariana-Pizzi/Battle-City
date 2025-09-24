@@ -4,6 +4,7 @@ import modelo.interfaces.Visitor;
 import modelo.interfaces.TerrenoStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import modelo.interfaces.Destructible;
 
 import static org.junit.jupiter.api.Assertions.*;
 

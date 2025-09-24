@@ -27,10 +27,6 @@ public class Bala extends Actor implements Movible, Actualizable {
        destructible.recibirDano(dano);
     }
 
-    public int getDano(){
-        return dano;
-    }
-
     public void destruir() {
         this.activo = false;
     }
@@ -59,8 +55,8 @@ public class Bala extends Actor implements Movible, Actualizable {
     }
 
     @Override
-    public boolean permitePasoCon(TerrenoStrategy strategy) {
-        return strategy.permitePasoDe(this);
+    public boolean permitePasoCon(TerrenoStrategy terreno) {
+        return terreno.permitePasoDe(this);
     }
 
     @Override

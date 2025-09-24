@@ -30,7 +30,7 @@ public abstract class Bloque implements Entidad {
 
     public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
 
-    public void marcarDestruido() {
+    public void destruir() {
         destruido = true;
     }
 

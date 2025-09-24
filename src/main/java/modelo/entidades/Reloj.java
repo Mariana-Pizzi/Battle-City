@@ -8,14 +8,12 @@ public class Reloj {
     private double ultimoDeltaMs;
     private NavigableMap<Long, Map<Long, Runnable>> tareasPorTiempo;
     private Map<Long, Long> idAInstante;
-    private AtomicLong generadorIds;
 
     public Reloj() {
         this.instanteAnteriorNanos = System.nanoTime();
         this.ultimoDeltaMs = 0;
         this.tareasPorTiempo = new TreeMap<>();
         this.idAInstante = new HashMap<>();
-        this.generadorIds = new AtomicLong(1);
     }
 
     public void avanzar() {

@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.excepciones.RectNullError;
+
 public class Rect {
     private double x;
     private double y;
@@ -20,7 +22,7 @@ public class Rect {
         return this.x < otroRect.x + otroRect.ancho &&
                 this.x + this.ancho > otroRect.x &&
                 this.y < otroRect.y + otroRect.largo &&
-                this.y + this.ancho > otroRect.y;
+                this.y + this.largo > otroRect.y;
     }
 
     public boolean estaDentroDe(Rect limite) {

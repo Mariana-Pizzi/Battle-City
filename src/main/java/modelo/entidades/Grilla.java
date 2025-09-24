@@ -26,15 +26,10 @@ public class Grilla {
         return rect.estaDentroDe(limites);
     }
 
-    public boolean dentroDeLimites(int fila, int columna) {
+    private boolean dentroDeLimites(int fila, int columna) {
         return fila >= 0 && columna >= 0 &&
                 fila < cantidadFilas && columna < cantidadColumnas;
     }
-
-    public boolean celdaDentroLimite(Celda celda) {
-        return celda != null && dentroDeLimites(celda.getFila(), celda.getColumna());
-    }
-
 
     //Devuelve un objeto Celda según la coordenada en la que se encuentre
     public Celda conversionCelda(double posicionX, double posicionY) {
