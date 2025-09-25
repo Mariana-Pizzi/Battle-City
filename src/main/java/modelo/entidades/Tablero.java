@@ -112,13 +112,27 @@ public class Tablero implements Visitor, Actualizable {
         }
     }
 
+    private void registrarNuevasBalas() {
+        for (TanqueEnemigo enemigo : enemigos) {
+            Bala bala = enemigo.consumirDisparoPendiente();
+            if (bala != null) {
+                colocar(bala);
+            }
+        }
+
+        for (TanqueJugador jugador : tanques) {
+            Bala bala = jugador.consumirDisparoPendiente();
+            if (bala != null) {
+                colocar(bala);
+            }
+        }
+    }
 
     @Override
     public void actualizar(Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
-
         resolverColisiones();
 
         for (TanqueEnemigo e : enemigos) {
@@ -126,6 +140,9 @@ public class Tablero implements Visitor, Actualizable {
                 e.actualizar(reloj);
             }
         }
+
+        registrarNuevasBalas();
+        resolverColisiones();
 
         for (Bala b : balas) {
             if (b.estaActivo()) {

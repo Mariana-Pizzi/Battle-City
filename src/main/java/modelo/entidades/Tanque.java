@@ -12,7 +12,7 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     protected int velocidadPx;
     protected int vida;
     protected Bala balaActiva;
-
+    protected Bala disparoPendiente;
     protected boolean activo;
     protected int fuerzaDisparo;
 
@@ -47,10 +47,24 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
     }
 
     @Override
-    public void disparar() {
-        if (puedeDisparar()) {
-            balaActiva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+    public Bala disparar() {
+        if (!puedeDisparar()) {
+            return null;
         }
+        Bala nueva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+        this.balaActiva = nueva;
+        this.disparoPendiente = nueva;
+        return nueva;
+    }
+
+    @Override
+    public Bala consumirDisparoPendiente() {
+        if (disparoPendiente == null) {
+            return null;
+        }
+        Bala bala = disparoPendiente;
+        disparoPendiente = null;
+        return bala;
     }
 
     @Override
