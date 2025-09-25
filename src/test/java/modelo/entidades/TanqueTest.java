@@ -24,6 +24,11 @@ class TanqueTest {
 
         @Override
         public void aceptar(Visitor visitor){}
+
+        @Override
+        public Bala crearBala() {
+            return null;
+        }
     }
 
     @BeforeEach
