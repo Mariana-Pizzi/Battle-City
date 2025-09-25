@@ -20,29 +20,29 @@ class TableroTest {
         Reloj reloj   = new TableroTest.RelojFijo(System.nanoTime());
 
         TanqueEnemigo enemigo = new TanqueBasico(new Coordenada(300, 300));
-        tablero.colocarEntidadEnCelda(enemigo);
+        tablero.colocar(enemigo);
 
         Bloque ladrillo = new BloqueLadrillo(new Coordenada(320, 300));
-        tablero.colocarEntidadEnCelda(ladrillo);
+        tablero.colocar(ladrillo);
 
         Base base = new Base(new Coordenada(340, 300));
-        tablero.colocarEntidadEnCelda(base);
+        tablero.colocar(base);
 
         Bala b1 = new Bala(new Coordenada(300, 300), Direccion.DERECHA, 1);
-        tablero.colocarEntidadEnCelda(b1);
+        tablero.colocar(b1);
         tablero.actualizar(reloj);
         assertFalse(b1.estaActivo());
         assertFalse(enemigo.estaActivo());
 
         for (int i = 0; i < 3; i++) {
             Bala b = new Bala(new Coordenada(320, 300), Direccion.DERECHA, 1);
-            tablero.colocarEntidadEnCelda(b);
+            tablero.colocar(b);
             tablero.actualizar(reloj);
         }
         assertTrue(ladrillo.estaDestruido());
 
         Bala b2 = new Bala(new Coordenada(340, 300), Direccion.IZQUIERDA, 1);
-        tablero.colocarEntidadEnCelda(b2);
+        tablero.colocar(b2);
         tablero.actualizar(reloj);
         assertTrue(base.estaDestruida());
     }

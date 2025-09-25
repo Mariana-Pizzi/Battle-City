@@ -2,6 +2,7 @@ package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Actualizable;
+import modelo.interfaces.Colocable;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.Visitor;
 
@@ -30,9 +31,9 @@ public class Tablero implements Visitor, Actualizable {
         this.colisiones = new Intersecciones();
     }
 
-    public void colocarEntidadEnCelda(Entidad entidad) {
-        grilla.conversionCelda(entidad.getCoordenada().getX(), entidad.getCoordenada().getY());
-        entidad.aceptar(this);
+    public void colocar(Colocable colocable) {
+        grilla.conversionCelda(colocable.getCoordenada().getX(), colocable.getCoordenada().getY());
+        colocable.colocarEn(this);
     }
 
     public boolean hayEnemigosVivos() {

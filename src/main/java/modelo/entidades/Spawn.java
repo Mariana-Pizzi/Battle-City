@@ -1,10 +1,11 @@
 package modelo.entidades;
 
 import modelo.excepciones.VisitorNuloError;
+import modelo.interfaces.Colocable;
 import modelo.interfaces.Entidad;
 import modelo.interfaces.Visitor;
 
-public class Spawn implements Entidad {
+public class Spawn implements Entidad, Colocable {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     private Coordenada coordenada;
@@ -50,6 +51,11 @@ public class Spawn implements Entidad {
             throw new VisitorNuloError();
         }
         visitor.visitarSpawn(this);
+    }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
     }
 
 }

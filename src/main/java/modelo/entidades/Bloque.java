@@ -2,12 +2,9 @@ package modelo.entidades;
 
 import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.VisitorNuloError;
-import modelo.interfaces.Entidad;
-import modelo.interfaces.TerrenoStrategy;
-import modelo.interfaces.Transitable;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.*;
 
-public abstract class Bloque implements Entidad {
+public abstract class Bloque implements Entidad, Colocable {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     private Coordenada coordenada;
@@ -60,5 +57,10 @@ public abstract class Bloque implements Entidad {
             throw new VisitorNuloError();
         }
         visitor.visitarBloque(this);
+    }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
     }
 }

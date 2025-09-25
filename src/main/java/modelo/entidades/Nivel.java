@@ -1,9 +1,7 @@
 package modelo.entidades;
 
-import modelo.excepciones.BloqueNuloError;
 import modelo.excepciones.JugadoresNuloError;
 import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.Actualizable;
 
 import java.util.List;
@@ -35,15 +33,15 @@ public class Nivel implements Actualizable {
 
     private void llenarTablero() {
         for (Bloque bloque : bloques) {
-            tablero.colocarEntidadEnCelda(bloque);
+            tablero.colocar(bloque);
         }
 
         for (TanqueEnemigo enemigo : enemigos) {
-            tablero.colocarEntidadEnCelda(enemigo);
+            tablero.colocar(enemigo);
         }
 
-        tablero.colocarEntidadEnCelda(base);
-        tablero.colocarEntidadEnCelda(spawn);
+        tablero.colocar(base);
+        tablero.colocar(spawn);
     }
 
     private boolean verificarEnemigosVivos() {
@@ -66,18 +64,17 @@ public class Nivel implements Actualizable {
         for (int i = 0; i < jugadores.size(); i++) {
             Jugador jugador = jugadores.get(i);
             jugador.asignarTanque(tanques.get(i));
-            tablero.colocarEntidadEnCelda(tanques.get(i));
+            tablero.colocar(tanques.get(i));
         }
         this.estado = Estado.CORRIENDO;
     }
 
-
     public Estado verificarEstadoNivel() {
         if (estado == Estado.CORRIENDO) {
-            if (!verificarEnemigosVivos()) {
-                estado = Estado.VICTORIA;
-            } else if (base.estaDestruida()) {
+            if (base.estaDestruida()) {
                 estado = Estado.DERROTA;
+            } else if (!verificarEnemigosVivos()) {
+                estado = Estado.VICTORIA;
             }
         }
         return estado;

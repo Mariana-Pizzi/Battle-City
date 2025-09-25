@@ -1,13 +1,9 @@
 package modelo.entidades;
 
 import modelo.excepciones.*;
-import modelo.interfaces.Movible;
-import modelo.interfaces.Actualizable;
-import modelo.interfaces.Destructible;
-import modelo.interfaces.TerrenoStrategy;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.*;
 
-public class Bala extends Actor implements Movible, Actualizable {
+public class Bala extends Actor implements Movible, Actualizable, Colocable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
     private Direccion direccion;
@@ -67,4 +63,8 @@ public class Bala extends Actor implements Movible, Actualizable {
         visitor.visitarBala(this);
     }
 
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
+    }
 }
