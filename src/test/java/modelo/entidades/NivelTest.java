@@ -27,7 +27,6 @@ class NivelTest {
     void setUp() {
         cBaseSpawn = new Coordenada(390, 590);
         base  = new Base(cBaseSpawn);
-        spawn = new Spawn(new Coordenada(390, 30));
         basico = new TanqueBasico(new Coordenada(100, 100));
         bloques = new ArrayList<>();
         enemigos = new ArrayList<>();
@@ -49,7 +48,7 @@ class NivelTest {
     @DisplayName("Sin enemigos vivos → verificarEstadoNivel() devuelve VICTORIA")
     void sinEnemigosVivosDevuelveVictoria() {
 
-        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
+        Nivel nivel = new Nivel(tanquesJugadores, base, bloques, enemigos);
 
         assertEquals(Estado.VICTORIA, nivel.verificarEstadoNivel());
         assertTrue(nivel.nivelSuperado());
@@ -61,7 +60,7 @@ class NivelTest {
 
         enemigos.add(basico);
 
-        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
+        Nivel nivel = new Nivel(tanquesJugadores, base, bloques, enemigos);
 
         assertEquals(Estado.CORRIENDO, nivel.verificarEstadoNivel());
         assertFalse(nivel.nivelSuperado());
@@ -72,7 +71,7 @@ class NivelTest {
     void baseDestruidaDevuelveDerrota() {
         enemigos.add(basico);
 
-        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
+        Nivel nivel = new Nivel(tanquesJugadores, base, bloques, enemigos);
 
         base.recibirDano(1);
         assertEquals(Estado.DERROTA, nivel.verificarEstadoNivel());

@@ -18,10 +18,10 @@ public class Nivel implements Actualizable {
     private List<Bloque> bloques;
     private List<TanqueEnemigo> enemigos;
 
-    public Nivel(List<TanqueJugador> tanques, Base base, Spawn spawn, List<Bloque> bloques, List<TanqueEnemigo> enemigos) {
+    public Nivel(List<TanqueJugador> tanques, Base base, List<Bloque> bloques, List<TanqueEnemigo> enemigos) {
         this.tanques = tanques;
         this.base = base;
-        this.spawn = spawn;
+        this.spawn = new Spawn();
         this.bloques = bloques;
         this.enemigos = enemigos;
 
@@ -85,7 +85,8 @@ public class Nivel implements Actualizable {
         if (reloj == null) {
             throw new RelojNuloError();
         }
+        spawn.tick(reloj, tablero);
         tablero.actualizar(reloj);
-        //spawn y cosas con temporizadores corresponde que vayan aca ¿?
+        verificarEstadoNivel();
     }
 }

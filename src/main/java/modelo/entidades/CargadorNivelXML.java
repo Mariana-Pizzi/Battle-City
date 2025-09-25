@@ -86,7 +86,6 @@ public class CargadorNivelXML {
             List<TanqueJugador> tanquesJugadores = parsearTanquesJugadores(level);
             EnemigosParseados enemigos = parsearEnemigos(level);
             BloquesParseados bloques = parsearObjetosEstaticos(level);
-            Spawn spawn = new Spawn(new Coordenada(width / 2.0, 0));
 
             List<Bloque> bloquesUnificados = new ArrayList<>();
             bloquesUnificados.addAll(bloques.bAgua);
@@ -100,7 +99,7 @@ public class CargadorNivelXML {
             enemigosUnificados.addAll(enemigos.eBlindado);
             enemigosUnificados.addAll(enemigos.ePotente);
 
-            return new Nivel(tanquesJugadores, bloques.base, spawn, bloquesUnificados, enemigosUnificados);
+            return new Nivel(tanquesJugadores, bloques.base, bloquesUnificados, enemigosUnificados);
 
         } catch (ValidacionXMLException e) {
             throw e;
