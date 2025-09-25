@@ -60,23 +60,8 @@ public class Tablero implements Visitor, Actualizable {
     @Override public void visitarTanqueEnemigo(TanqueEnemigo te) { enemigos.add(te); }
     @Override public void visitarTanqueJugador(TanqueJugador t) { tanques.add(t); }
     @Override public void visitarBala(Bala b)   { balas.add(b); }
-    @Override
-    public void actualizar(Reloj reloj) {
-        if (reloj == null) {
-            throw new RelojNuloError();
-        }
-        for (TanqueEnemigo e : enemigos) {
-            if (e.estaActivo()) {
-                e.actualizar(reloj);
-            }
-        }
 
-        for (Bala b : balas) {
-            if (b.estaActivo()) {
-                b.actualizar(reloj);
-            }
-        }
-
+    private void resolverColisiones() {
         for (int i = 0; i < balas.size(); i++) {
             Bala bala = balas.get(i);
             if(!bala.estaActivo()) { continue;}
@@ -125,5 +110,29 @@ public class Tablero implements Visitor, Actualizable {
                 balaIt.remove();
             }
         }
+    }
+
+
+    @Override
+    public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
+
+        resolverColisiones();
+
+        for (TanqueEnemigo e : enemigos) {
+            if (e.estaActivo()) {
+                e.actualizar(reloj);
+            }
+        }
+
+        for (Bala b : balas) {
+            if (b.estaActivo()) {
+                b.actualizar(reloj);
+            }
+        }
+
+        resolverColisiones();
     }
 }
