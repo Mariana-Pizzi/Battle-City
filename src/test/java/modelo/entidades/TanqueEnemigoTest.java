@@ -35,8 +35,10 @@ class TanqueEnemigoTest {
         @DisplayName("Por defecto el tanque basico se mueve a 2px")
         void testTanqueBasicoSeMueveAVelocidadPorDefecto() {
             basico.cambiarDireccion(Direccion.ARRIBA);
+            basico.mover();
             assertEquals(8, basico.getCoordenada().getY());
             basico.cambiarDireccion(Direccion.DERECHA);
+            basico.mover();
             assertEquals(12, basico.getCoordenada().getX());
         }
 
@@ -63,8 +65,10 @@ class TanqueEnemigoTest {
         @DisplayName("Por defecto el tanque blindado se mueve a 2px")
         void testTanqueBlindadoSeMueveAVelocidadPorDefecto() {
             blindado.cambiarDireccion(Direccion.ARRIBA);
+            blindado.mover();
             assertEquals(8, blindado.getCoordenada().getY());
             blindado.cambiarDireccion(Direccion.DERECHA);
+            blindado.mover();
             assertEquals(12, blindado.getCoordenada().getX());
         }
 
@@ -87,8 +91,10 @@ class TanqueEnemigoTest {
         @DisplayName("Por defecto el tanque potente se mueve a 2px")
         void testTanquePotenteSeMueveAVelocidadPorDefecto() {
             potente.cambiarDireccion(Direccion.ARRIBA);
+            potente.mover();
             assertEquals(8, potente.getCoordenada().getY());
             potente.cambiarDireccion(Direccion.DERECHA);
+            potente.mover();
             assertEquals(12, potente.getCoordenada().getX());
         }
 
@@ -111,8 +117,10 @@ class TanqueEnemigoTest {
         @DisplayName("Se mueve el doble de rapido que por defecto, 4")
         void testTanqueRapidoSeMueveAVelocidadPorDefecto() {
             rapido.cambiarDireccion(Direccion.ARRIBA);
+            rapido.mover();
             assertEquals(6, rapido.getCoordenada().getY());
             rapido.cambiarDireccion(Direccion.DERECHA);
+            rapido.mover();
             assertEquals(14, rapido.getCoordenada().getX());
         }
 

@@ -18,27 +18,12 @@ public class Coordenada {
         return this.x == otraCoordenada.x && this.y == otraCoordenada.y;
     }
 
-    public void trasladar(Coordenada otraCoordenada, int velocidadPx) {
-        if (otraCoordenada == null) {
-            throw new CoordenadaNulaError();
-        }
+    public void trasladar(int x, int y, double velocidadPx) {
         if (velocidadPx < 0) {
             throw new VelocidadNegativaError();
         }
-        this.x += otraCoordenada.x * velocidadPx;
-        this.y += otraCoordenada.y * velocidadPx;
-    }
-
-    public void trasladar(Coordenada otraCoordenada, double velocidadPx) {
-        //refactor
-        if (otraCoordenada == null) {
-            throw new CoordenadaNulaError();
-        }
-        if (velocidadPx < 0) {
-            throw new VelocidadNegativaError();
-        }
-        this.x += otraCoordenada.x * velocidadPx;
-        this.y += otraCoordenada.y * velocidadPx;
+        this.x += x * velocidadPx;
+        this.y += y * velocidadPx;
     }
 
     public double getX() {

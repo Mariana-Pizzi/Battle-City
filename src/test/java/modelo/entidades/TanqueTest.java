@@ -34,6 +34,7 @@ class TanqueTest {
     @Test
     void testTanqueSeMueveHaciaArriba() {
         tanque.cambiarDireccion(Direccion.ARRIBA);
+        tanque.mover();
         Coordenada c = tanque.getCoordenada();
         assertTrue(c.estaEnMismoLugar(new Coordenada(10, 3)));
     }

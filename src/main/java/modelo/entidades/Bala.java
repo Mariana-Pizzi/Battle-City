@@ -33,7 +33,7 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
 
     public void mover(double dt) {
         if (dt < 0) throw new NumeroInvalidoError("El tiempo no puede ser negativo");
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx * dt);
+        direccion.mover(getCoordenada(), velocidadPx);
     }
 
     @Override

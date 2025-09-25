@@ -14,7 +14,7 @@ public enum Direccion {
         this.valorEnY = valorEnY;
     }
 
-    public Coordenada obtenerCoordenadaDeDireccion() {
-        return new Coordenada(valorEnX, valorEnY);
+    public void mover(Coordenada coordenada, double velocidadPx) {
+        coordenada.trasladar(valorEnX, valorEnY, velocidadPx);
     }
 }

@@ -34,12 +34,11 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
             throw new TanqueNoExiste("Tanque muerto");
         }
         this.direccion = direccion;
-        mover();
     }
 
     @Override
     public void mover() {
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx);
+        direccion.mover(getCoordenada(), velocidadPx);
     }
 
     @Override
