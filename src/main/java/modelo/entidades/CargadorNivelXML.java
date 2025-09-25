@@ -88,11 +88,19 @@ public class CargadorNivelXML {
             BloquesParseados bloques = parsearObjetosEstaticos(level);
             Spawn spawn = new Spawn(new Coordenada(width / 2.0, 0));
 
-            return new Nivel(
-                    tanquesJugadores, bloques.base, spawn,
-                    bloques.bAgua, bloques.bAcero, bloques.bBosque, bloques.bLadrillo,
-                    enemigos.eRapido, enemigos.eBasico, enemigos.eBlindado, enemigos.ePotente
-            );
+            List<Bloque> bloquesUnificados = new ArrayList<>();
+            bloquesUnificados.addAll(bloques.bAgua);
+            bloquesUnificados.addAll(bloques.bAcero);
+            bloquesUnificados.addAll(bloques.bBosque);
+            bloquesUnificados.addAll(bloques.bLadrillo);
+
+            List<TanqueEnemigo> enemigosUnificados = new ArrayList<>();
+            enemigosUnificados.addAll(enemigos.eRapido);
+            enemigosUnificados.addAll(enemigos.eBasico);
+            enemigosUnificados.addAll(enemigos.eBlindado);
+            enemigosUnificados.addAll(enemigos.ePotente);
+
+            return new Nivel(tanquesJugadores, bloques.base, spawn, bloquesUnificados, enemigosUnificados);
 
         } catch (ValidacionXMLException e) {
             throw e;

@@ -14,15 +14,9 @@ class NivelTest {
     private Base base;
     private Spawn spawn;
 
-    private List<BloqueAgua> aguas;
-    private List<BloqueAcero> aceros;
-    private List<BloqueBosque> bosques;
-    private List<BloqueLadrillo> ladrillos;
+    private List<Bloque> bloques;
 
-    private List<TanqueBasico> basicos;
-    private List<TanqueRapido> rapidos;
-    private List<TanqueBlindado> blindados;
-    private List<TanquePotente> potentes;
+    private List<TanqueEnemigo> enemigos;
 
     private TanqueBasico basico;
 
@@ -34,17 +28,9 @@ class NivelTest {
         cBaseSpawn = new Coordenada(390, 590);
         base  = new Base(cBaseSpawn);
         spawn = new Spawn(new Coordenada(390, 30));
-
-        aguas = new ArrayList<>();
-        aceros = new ArrayList<>();
-        bosques = new ArrayList<>();
-        ladrillos = new ArrayList<>();
-
-        basicos = new ArrayList<>();
         basico = new TanqueBasico(new Coordenada(100, 100));
-        rapidos = new ArrayList<>();
-        blindados = new ArrayList<>();
-        potentes = new ArrayList<>();
+        bloques = new ArrayList<>();
+        enemigos = new ArrayList<>();
 
         tanquesJugadores = new ArrayList<>();
         TanqueJugador tj1 = new TanqueJugador(new Coordenada(290, 590));
@@ -63,11 +49,7 @@ class NivelTest {
     @DisplayName("Sin enemigos vivos → verificarEstadoNivel() devuelve VICTORIA")
     void sinEnemigosVivosDevuelveVictoria() {
 
-        Nivel nivel = new Nivel(
-                tanquesJugadores, base, spawn,
-                aguas, aceros, bosques, ladrillos,
-                rapidos, basicos, blindados, potentes
-        );
+        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
 
         assertEquals(Estado.VICTORIA, nivel.verificarEstadoNivel());
         assertTrue(nivel.nivelSuperado());
@@ -77,13 +59,9 @@ class NivelTest {
     @DisplayName("Con al menos un enemigo vivo y base intacta → estado CORRIENDO")
     void conEnemigoVivoBaseIntactaCorriendo() {
 
-        basicos.add(basico);
+        enemigos.add(basico);
 
-        Nivel nivel = new Nivel(
-                tanquesJugadores, base, spawn,
-                aguas, aceros, bosques, ladrillos,
-                rapidos, basicos, blindados, potentes
-        );
+        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
 
         assertEquals(Estado.CORRIENDO, nivel.verificarEstadoNivel());
         assertFalse(nivel.nivelSuperado());
@@ -92,13 +70,9 @@ class NivelTest {
     @Test
     @DisplayName("Base destruida (aunque haya enemigos) → estado DERROTA")
     void baseDestruidaDevuelveDerrota() {
-        basicos.add(basico);
+        enemigos.add(basico);
 
-        Nivel nivel = new Nivel(
-                tanquesJugadores, base, spawn,
-                aguas, aceros, bosques, ladrillos,
-                rapidos, basicos, blindados, potentes
-        );
+        Nivel nivel = new Nivel(tanquesJugadores, base, spawn, bloques, enemigos);
 
         base.recibirDano(1);
         assertEquals(Estado.DERROTA, nivel.verificarEstadoNivel());
