@@ -1,14 +1,12 @@
 package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.TableroNuloError;
 import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.ComportamientoIA;
 
 import java.util.Random;
 
 public class IAEstadoSimple implements ComportamientoIA {
-    private static final double EPS_ATASCO = 0.5;
     private static final long ATASCO_MAX_NS = 2_000_000_000L; //2s
 
     private Random numeroAleatorio;
@@ -62,9 +60,7 @@ public class IAEstadoSimple implements ComportamientoIA {
     }
 
     private boolean seMovio(TanqueEnemigo enemigo) {
-        double dx = Math.abs(enemigo.getCoordenada().getX() - ultimaPos.getX());
-        double dy = Math.abs(enemigo.getCoordenada().getY() - ultimaPos.getY());
-        return (dx + dy) >= EPS_ATASCO;
+        return !enemigo.getCoordenada().estaEnMismoLugar(ultimaPos);
     }
 
     private void actualizarMarcadorDeMovimiento(TanqueEnemigo enemigo, long ahora) {
