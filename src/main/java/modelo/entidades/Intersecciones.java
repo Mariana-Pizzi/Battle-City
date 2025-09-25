@@ -93,7 +93,7 @@ public class Intersecciones implements ResolucionColisiones {
     }
 
     public boolean intersecta(Delimitable a, Delimitable b) {
-        return a.delimitador().intersecta(b.delimitador());
+        return a.delimitar().intersecta(b.delimitar());
     }
 
 }

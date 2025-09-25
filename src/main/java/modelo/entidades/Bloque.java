@@ -47,7 +47,7 @@ public abstract class Bloque implements Entidad, Colocable {
     }
 
     @Override
-    public Rect delimitador(){
+    public Rect delimitar(){
         return new Rect(coordenada, tamano);
     }
 

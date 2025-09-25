@@ -46,7 +46,7 @@ public class Base implements Destructible, Entidad, Colocable {
     }
 
     @Override
-    public Rect delimitador() {
+    public Rect delimitar() {
         return new Rect(coordenada, tamano);
     }
 

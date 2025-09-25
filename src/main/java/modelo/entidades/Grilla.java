@@ -21,7 +21,7 @@ public class Grilla {
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
     public boolean entidadDentroDeLimites(Delimitable e) {
-        Rect rect = e.delimitador();
+        Rect rect = e.delimitar();
         Rect limites = new Rect(COORDENADA, tamano);
         return rect.estaDentroDe(limites);
     }

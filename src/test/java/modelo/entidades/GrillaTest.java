@@ -39,7 +39,7 @@ class GrillaTest {
         public void aceptar(Visitor visitor) {}
 
         @Override
-        public Rect delimitador(){
+        public Rect delimitar(){
             return new Rect(coordenada, tamano);
         }
     }

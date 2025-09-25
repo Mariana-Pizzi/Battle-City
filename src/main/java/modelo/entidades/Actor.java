@@ -35,7 +35,7 @@ public abstract class Actor implements Entidad, Transitable {
     public Tamano getTamano() {return tamano;}
 
     @Override
-    public Rect delimitador() {
+    public Rect delimitar() {
         return new Rect(coordenada, tamano);
     }
 
