@@ -1,1 +1,18 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Sn8wv7lZ)
+# YABC — Yet Another Battle City
+
+## Datos de la Universidad
+- **Universidad:** Universidad de Buenos Aires
+- **Facultad:** Facultad de Ingeniería
+- **Materia:** Paradigmas de Programación
+
+## Docentes
+- **Profesor:** Diego Essaya 
+- **Jefe de Trabajos Prácticos:** Santiago Maraggi
+- **Corrector:**
+
+## Integrantes
+- Mariana Lilen Pizzi
+- Macarena
+
+## Nombre del grupo
+- Artilleras
