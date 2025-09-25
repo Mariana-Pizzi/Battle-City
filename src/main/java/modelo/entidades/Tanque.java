@@ -25,6 +25,8 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         this.fuerzaDisparo = 1;
     }
 
+    protected abstract Bala crearBala();
+
     @Override
     public void cambiarDireccion(Direccion direccion) {
         if (direccion == null) {
@@ -51,7 +53,7 @@ public abstract class Tanque extends Actor implements Movible, Disparable, Destr
         if (!puedeDisparar()) {
             return null;
         }
-        Bala nueva = new Bala(getCoordenada(), direccion, fuerzaDisparo);
+        Bala nueva = crearBala();
         this.balaActiva = nueva;
         this.disparoPendiente = nueva;
         return nueva;

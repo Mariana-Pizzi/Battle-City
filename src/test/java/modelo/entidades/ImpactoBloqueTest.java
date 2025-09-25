@@ -15,7 +15,7 @@ class ImpactoBloqueTest {
     @BeforeEach
     void setUp() {
         coordenada = new Coordenada(0, 0);
-        bala = new Bala(coordenada, Direccion.ARRIBA, 1);
+        bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
         ladrillo = new BloqueLadrillo(coordenada);
     }
 

@@ -8,6 +8,12 @@ import modelo.interfaces.Delimitable;
 import modelo.interfaces.ResolucionColisiones;
 
 public class Intersecciones implements ResolucionColisiones {
+    private Reloj relojActual;
+
+    public void prepararTick(Reloj reloj) {
+        this.relojActual = reloj;
+    }
+
     @Override
     public void resolver(Bala unaBala, Bala otraBala) {
         if (unaBala == null || otraBala == null) {
@@ -35,14 +41,31 @@ public class Intersecciones implements ResolucionColisiones {
     }
 
     @Override
-    public void resolver(Bala bala, Tanque tanque) {
+    public void resolver(Bala bala, TanqueEnemigo enemigo) {
+        if (bala == null) {
+            throw new BalaNulaError();
+        }
+        if(enemigo == null) {
+            throw new TanqueNuloError();
+        }
+        bala.herir(enemigo);
+        bala.destruir();
+    }
+
+    @Override
+    public void resolver(Bala bala, TanqueJugador tanque) {
         if (bala == null) {
             throw new BalaNulaError();
         }
         if(tanque == null) {
             throw new TanqueNuloError();
         }
-        bala.herir(tanque);
+        if (bala.esJugador()) {
+            tanque.congelar(relojActual);
+            tanque.prepararTick(relojActual);
+        } else {
+            bala.herir(tanque);
+        }
         bala.destruir();
     }
 

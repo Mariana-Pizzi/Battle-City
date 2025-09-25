@@ -133,6 +133,10 @@ public class Tablero implements Visitor, Actualizable {
         if (reloj == null) {
             throw new RelojNuloError();
         }
+        for (TanqueJugador tj : tanques) {
+            tj.prepararTick(reloj);
+        }
+
         resolverColisiones();
 
         for (TanqueEnemigo e : enemigos) {
@@ -142,6 +146,7 @@ public class Tablero implements Visitor, Actualizable {
         }
 
         registrarNuevasBalas();
+        colisiones.prepararTick(reloj);
         resolverColisiones();
 
         for (Bala b : balas) {

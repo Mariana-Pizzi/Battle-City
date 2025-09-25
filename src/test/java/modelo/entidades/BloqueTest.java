@@ -14,7 +14,7 @@ class BloqueTest {
     void setUp() {
         coordenada = new Coordenada(10, 20);
         tanque = new TanqueTest.TanquePrueba(coordenada, 1);
-        bala = new Bala(coordenada, Direccion.ARRIBA, 1);
+        bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
     }
 
     @Test

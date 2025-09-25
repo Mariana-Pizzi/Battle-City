@@ -19,9 +19,9 @@ class InterseccionesTest {
     void setUp() {
         colision = new Intersecciones();
         coordenada = new Coordenada(10, 10);
-        bala1 = new Bala(coordenada,Direccion.DERECHA,1);
-        bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1);
-        bala3 = new Bala(coordenada,Direccion.DERECHA,1);
+        bala1 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
+        bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1, OrigenBala.ENEMIGO);
+        bala3 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
         tanque = new TanqueJugador(coordenada);
 
     }

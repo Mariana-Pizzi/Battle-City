@@ -22,6 +22,11 @@ public abstract class TanqueEnemigo extends Tanque implements Posicionable, Actu
     protected void setVelocidadPxPorFrame(int px) { this.velocidadPx = px; }
 
     @Override
+    protected Bala crearBala() {
+        return new Bala(getCoordenada(), direccion, fuerzaDisparo, OrigenBala.ENEMIGO);
+    }
+
+    @Override
     public void aceptar(Visitor visitor) {
         if (visitor == null){
             throw new VisitorNuloError();

@@ -10,13 +10,19 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
     private int dano;
     private int velocidadPx;
     private boolean activo;
+    private OrigenBala origen;
 
-    public Bala(Coordenada coordenada, Direccion direccion, int dano) {
+    public Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen) {
         super(coordenada, TAMANO);
         this.direccion = direccion;
         this.dano = dano;
         this.velocidadPx = 5;
         this.activo = true;
+        this.origen = origen;
+    }
+
+    public boolean esJugador() {
+        return origen == OrigenBala.JUGADOR;
     }
 
     public void herir(Destructible destructible) {

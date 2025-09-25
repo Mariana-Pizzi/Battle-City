@@ -24,13 +24,16 @@ class BalaTest {
 
         @Override
         public void aceptar(Visitor visitor) {}
+
+        @Override
+        public Bala crearBala(){ return null; }
     }
 
     @BeforeEach
     void setUp() {
         coordenada = new Coordenada(10, 2);
-        balaY = new Bala(coordenada, Direccion.ARRIBA, 1);
-        balaX = new Bala(coordenada, Direccion.DERECHA, 2);
+        balaY = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
+        balaX = new Bala(coordenada, Direccion.DERECHA, 2, OrigenBala.ENEMIGO);
         reloj = new Reloj();
     }
 
