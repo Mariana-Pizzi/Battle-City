@@ -8,10 +8,9 @@ public class Coordenada {
     private double x;
     private double y;
 
-    public static Coordenada aleatoriaEnTablero(Random rand) {
-        int x = rand.nextInt(781);
-        int y = rand.nextInt(581);
-        return new Coordenada(x,y);
+    public Coordenada(Random rand) {
+        this.x = rand.nextInt(781);
+        this.y = rand.nextInt(581);
     }
 
     public Coordenada(double x, double y) {

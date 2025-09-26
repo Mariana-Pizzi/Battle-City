@@ -15,7 +15,11 @@ public class YABC {
     private int indiceNivel;
 
     public YABC(ModoJuego modo) {
-        this.cargador = AppConfig.crearCargadorNiveles(new NivelesConfig());
+        BloquesModulo bloques = new BloquesModulo();
+        PowerUpsModulo powerUps = new PowerUpsModulo();
+        NivelesConfig nivelesConfig = new NivelesConfig();
+        AppConfig app = new AppConfig(bloques, powerUps, nivelesConfig);
+        this.cargador = app.crearCargadorNiveles();
         this.estado = Estado.CORRIENDO;
         this.indiceNivel = 0;
         this.modo = modo;
