@@ -71,7 +71,7 @@ class PowerUpTest {
         assertTrue(e1.estaActivo());
         assertTrue(e2.estaActivo());
 
-        setPowerUp(tablero, new PowerUpGranada(c));
+        setPowerUp(tablero, new PowerUp(c, new EfectoGranada()));
 
         j.prepararTick(reloj);
         tablero.actualizar(reloj);
@@ -83,7 +83,7 @@ class PowerUpTest {
     @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
     void tesCascoInvulnerabilidadTemporalNoHieren() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUpCasco(c));
+        setPowerUp(tablero, new PowerUp(c, new EfectoCasco()));
         j.prepararTick(reloj);
         tablero.actualizar(reloj);
 
@@ -100,7 +100,7 @@ class PowerUpTest {
     @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
     void tesCascoInvulnerabilidadTemporalHierenLuegoDePasar10s() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUpCasco(c));
+        setPowerUp(tablero, new PowerUp(c, new EfectoCasco()));
         j.prepararTick(reloj);
         tablero.actualizar(reloj);
 
@@ -126,7 +126,7 @@ class PowerUpTest {
     @DisplayName("Estrella: el disparo del jugador mata de un tiro a un blindado")
     void testEstrellaMejoraDisparoMataBlindadoDe1Disparo() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUpEstrella(c));
+        setPowerUp(tablero, new PowerUp(c, new EfectoEstrella()));
         j.prepararTick(reloj);
 
         tablero.actualizar(reloj);

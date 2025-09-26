@@ -1,5 +1,10 @@
 package modelo.entidades;
 
+import modelo.interfaces.PowerUpFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class SistemaPowerUps {
@@ -7,19 +12,19 @@ public class SistemaPowerUps {
 
     private PowerUp powerUpActual;
     private Random random;
+    private Map<String, PowerUpFactory> registro;
+    private List<PowerUp> activos = new ArrayList<>();
 
     public SistemaPowerUps() {
         this.random = new Random();
         this.powerUpActual = null;
     }
 
-    private PowerUp crearPowerUpAleatorio(Coordenada coordenada) {
-        int aleatorio = random.nextInt(3);
-        return switch (aleatorio) {
-            case 0 -> new PowerUpGranada(coordenada);
-            case 1 -> new PowerUpCasco(coordenada);
-            default -> new PowerUpEstrella(coordenada);
-        };
+    private PowerUp crearPowerUpAleatorio() {
+        Coordenada coordenada = new Coordenada(random);
+        List<String> keys = new ArrayList<>(registro.keySet());
+        String k = keys.get(random.nextInt(keys.size()));
+        return registro.get(k).crear(coordenada);
     }
 
     public void resolverPowerUpVsJugador(Intersecciones intersecciones, Tablero tablero, Reloj reloj) {
@@ -35,7 +40,7 @@ public class SistemaPowerUps {
 
     public void intentarDropearPowerUp() {
         if (powerUpActual == null && random.nextDouble() < PROBABILIDAD_APARICION) {
-            powerUpActual = crearPowerUpAleatorio(Coordenada.aleatoriaEnTablero(random));
+            powerUpActual = crearPowerUpAleatorio();
         }
     }
 
