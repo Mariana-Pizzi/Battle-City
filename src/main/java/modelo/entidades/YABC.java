@@ -21,11 +21,11 @@ public class YABC {
         this.indiceNivel = 0;
         this.modo = modo;
         this.jugadores = new ArrayList<Jugador>(2);
-        cargarJugadore(modo);
+        cargarJugadores(modo);
         cargador.cargarNivelesDesdeXML();
     }
 
-    private void cargarJugadore(ModoJuego modo) {
+    private void cargarJugadores(ModoJuego modo) {
         for(int i = 1; i <= modo.getCantJugadores(); i++){
             Jugador j = new Jugador(i);
             jugadores.add(j);

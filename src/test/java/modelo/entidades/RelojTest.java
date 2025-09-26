@@ -11,6 +11,6 @@ class RelojTest {
     void testAvanzarDebeActualizarDeltaEnMilisegundosPositivo() {
         Reloj reloj = new Reloj();
         reloj.avanzar();
-        assertTrue(reloj.milisDesdeUltimoAvance() >= 0);
+        assertTrue(reloj.milisDesdeUltimoAvance() > 0);
     }
 }
