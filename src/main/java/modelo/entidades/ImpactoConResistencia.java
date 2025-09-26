@@ -1,0 +1,14 @@
+package modelo.entidades;
+
+import modelo.interfaces.ImpactoStrategy;
+
+public class ImpactoConResistencia implements ImpactoStrategy {
+    @Override
+    public ImpactoBloque resolverImpacto(Bloque bloque, Bala bala) {
+        bala.herir(bloque);
+        if (bloque.estaDestruido()) {
+            return new ImpactoBloque(true, true);
+        }
+        return new ImpactoBloque(true, false);
+    }
+}

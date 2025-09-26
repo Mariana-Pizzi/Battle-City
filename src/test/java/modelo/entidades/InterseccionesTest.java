@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -14,6 +15,16 @@ class InterseccionesTest {
     private Bala bala3;
     private Coordenada coordenada;
     private TanqueJugador tanque;
+    private ConstructorDeBloques constructor;
+    private BloqueFactory fabricaLadrillo;
+    private BloqueFactory fabricaAcero;
+    private BloqueFactory fabricaAgua;
+    private BloqueFactory fabricaBosque;
+    private Bloque ladrillo;
+    private Bloque acero;
+    private Bloque agua;
+    private Bloque bosque;
+
 
     @BeforeEach
     void setUp() {
@@ -23,6 +34,15 @@ class InterseccionesTest {
         bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1, OrigenBala.ENEMIGO);
         bala3 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
         tanque = new TanqueJugador(coordenada);
+        constructor = new ConstructorDeBloques();
+        fabricaLadrillo = new BloqueLadrilloFactory();
+        fabricaAcero = new BloqueAceroFactory();
+        fabricaAgua = new BloqueAguaFactory();
+        fabricaBosque = new BloqueBosqueFactory();
+        ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
+        acero = constructor.crearBloque(coordenada, fabricaAcero);
+        agua = constructor.crearBloque(coordenada, fabricaAgua);
+        bosque = constructor.crearBloque(coordenada, fabricaBosque);
 
     }
 
@@ -42,21 +62,18 @@ class InterseccionesTest {
     @Nested class BalaVsBloque {
         @Test
         void testBalaVsAceroDebeDestruirBalaConservarBloque() {
-            BloqueAcero acero = new BloqueAcero(coordenada);
             colision.resolver(bala1, acero);
             assertFalse(bala1.estaActivo() || acero.estaDestruido());
         }
 
         @Test
         void testBalavsAguaNoDebeDestruirseNinguna() {
-            BloqueAgua agua = new BloqueAgua(coordenada);
             colision.resolver(bala1, agua);
             assertTrue(bala1.estaActivo() && !agua.estaDestruido());
         }
 
         @Test
         void testBalaVsBosqueNoDebeDestruirseNinguna() {
-            BloqueBosque bosque = new BloqueBosque(coordenada);
             colision.resolver(bala1, bosque);
             assertTrue(bala1.estaActivo() && !bosque.estaDestruido());
         }
@@ -64,7 +81,6 @@ class InterseccionesTest {
         @Test
         @DisplayName("Ladrillo debe desactivarse luego del tercer impacto")
         void testBalaVsLadrillo() {
-            BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
             colision.resolver(bala1, ladrillo);
             assertFalse(bala1.estaActivo());
             assertFalse(ladrillo.estaDestruido());
@@ -139,7 +155,6 @@ class InterseccionesTest {
         @Test
         @DisplayName("Acero bloquea paso de tanque, no se destruye ninguno")
         void testTanqueVsAcero() {
-            Bloque acero = new BloqueAcero(coordenada);
             boolean permite_paso = colision.resolver(acero, tanque);
             assertFalse(permite_paso);
             assertTrue(tanque.estaActivo());
@@ -149,7 +164,6 @@ class InterseccionesTest {
         @Test
         @DisplayName("Bosque no bloquea paso de tanque, no se destruye ninguno")
         void testTanqueVsBosque() {
-            Bloque bosque = new BloqueBosque(coordenada);
             boolean permite_paso = colision.resolver(bosque, tanque);
             assertTrue(permite_paso);
             assertTrue(tanque.estaActivo());

@@ -3,14 +3,14 @@ package modelo.entidades;
 import java.util.Random;
 
 public class SistemaPowerUps {
+    public static final double PROBABILIDAD_APARICION = 0.2;
+
     private PowerUp powerUpActual;
     private Random random;
-    private Coordenada coordenada;
 
     public SistemaPowerUps() {
         this.random = new Random();
         this.powerUpActual = null;
-        this.coordenada = null;
     }
 
     private PowerUp crearPowerUpAleatorio(Coordenada coordenada) {
@@ -34,7 +34,7 @@ public class SistemaPowerUps {
     }
 
     public void intentarDropearPowerUp() {
-        if (powerUpActual == null && random.nextDouble() < 0.2) {
+        if (powerUpActual == null && random.nextDouble() < PROBABILIDAD_APARICION) {
             powerUpActual = crearPowerUpAleatorio(Coordenada.aleatoriaEnTablero(random));
         }
     }

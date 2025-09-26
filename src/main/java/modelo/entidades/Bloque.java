@@ -4,19 +4,24 @@ import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
 
-public abstract class Bloque implements Entidad, Colocable {
+public class Bloque implements Entidad, Colocable, Destructible {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     private Coordenada coordenada;
     private Tamano tamano;
     private boolean destruido;
-    private TerrenoStrategy terreno;
 
-    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno) {
+    private TerrenoStrategy terreno;
+    private ResistenciaStrategy resistencia;
+    private ImpactoStrategy impacto;
+
+    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.destruido = false;
         this.terreno = terreno;
+        this.resistencia = resistencia;
+        this.impacto = impacto;
     }
 
     public boolean permitePasoDe(Transitable transitable) {
@@ -26,14 +31,21 @@ public abstract class Bloque implements Entidad, Colocable {
         return transitable.permitePasoCon(terreno);
     }
 
-    public abstract ImpactoBloque reaccionarAlImpacto(Bala bala);
+    public ImpactoBloque reaccionarAlImpacto(Bala bala) {
+        return impacto.resolverImpacto(this, bala);
+    }
 
     public void destruir() {
-        destruido = true;
+        this.destruido = true;
     }
 
     public boolean estaDestruido() {
-        return destruido;
+        return resistencia.estaDestruido();
+    }
+
+    @Override
+    public void recibirDano(int dano) {
+        resistencia.recibirDano(this, dano);
     }
 
     @Override

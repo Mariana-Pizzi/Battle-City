@@ -1,11 +1,18 @@
 package modelo.entidades;
 
+import modelo.interfaces.BloqueFactory;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TableroTest {
+    private ConstructorDeBloques constructor;
+    private BloqueFactory fabricaLadrillo;
+    private Bloque ladrillo;
+    private Coordenada coordenada;
+
     static class RelojFijo extends Reloj {
         private final long now;
         RelojFijo(long now) { this.now = now; }
@@ -19,6 +26,14 @@ class TableroTest {
         @Override public long tiempoActualNanos() { return fijo; }
     }
 
+    @BeforeEach
+    void setUp() {
+        constructor = new ConstructorDeBloques();
+        fabricaLadrillo = new BloqueLadrilloFactory();
+        coordenada = new Coordenada(100, 100);
+        ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
+    }
+
     @Test
     @DisplayName("Integración Tablero completo — bala vs tanque, bala vs bloque, bala vs base")
     void tableroColisionesIntegrado() {
@@ -28,8 +43,8 @@ class TableroTest {
         TanqueEnemigo enemigo = new TanqueBasico(new Coordenada(300, 300));
         tablero.colocar(enemigo);
 
-        Bloque ladrillo = new BloqueLadrillo(new Coordenada(320, 300));
-        tablero.colocar(ladrillo);
+        Bloque ladrillo2 = constructor.crearBloque(new Coordenada(320, 300), fabricaLadrillo);
+        tablero.colocar(ladrillo2);
 
         Base base = new Base(new Coordenada(340, 300));
         tablero.colocar(base);
@@ -45,7 +60,7 @@ class TableroTest {
             tablero.colocar(b);
             tablero.actualizar(reloj);
         }
-        assertTrue(ladrillo.estaDestruido());
+        assertTrue(ladrillo2.estaDestruido());
 
         Bala b2 = new Bala(new Coordenada(340, 300), Direccion.IZQUIERDA, 1, OrigenBala.ENEMIGO);
         tablero.colocar(b2);
@@ -62,7 +77,6 @@ class TableroTest {
         TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
-        Bloque ladrillo = new BloqueLadrillo(new Coordenada(100, 100));
         tablero.colocar(ladrillo);
 
         Bala creada = jugador.disparar();
@@ -87,7 +101,6 @@ class TableroTest {
         TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
-        Bloque ladrillo = new BloqueLadrillo(new Coordenada(100, 100));
         tablero.colocar(ladrillo);
 
         Bala bala = jugador.disparar();
@@ -111,7 +124,6 @@ class TableroTest {
         TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
-        BloqueLadrillo ladrillo = new BloqueLadrillo(new Coordenada(100, 100));
         tablero.colocar(ladrillo);
         for (int i = 1; i <= 3; i++) {
             Bala bala = jugador.disparar();
