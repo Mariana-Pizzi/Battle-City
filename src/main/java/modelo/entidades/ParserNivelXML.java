@@ -1,15 +1,31 @@
 package modelo.entidades;
 
 import modelo.excepciones.CargarArchivoError;
+import modelo.interfaces.BloqueFactory;
 import modelo.interfaces.ParseableXML;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ParserNivelXML implements ParseableXML {
+    private final Map<String, BloqueFactory> fabricaPorTipo;
+    private final ConstructorDeBloques constructor;
+
+    public ParserNivelXML(Map<String, BloqueFactory> fabricaPorTipo) {
+        this.fabricaPorTipo = new HashMap<>(fabricaPorTipo);
+        this.constructor = new ConstructorDeBloques();
+    }
+
+    private Bloque crearBloque(String tipoBloque, Coordenada coordenada) {
+        BloqueFactory fabrica = this.fabricaPorTipo.get(tipoBloque);
+        return constructor.crearBloque(coordenada, fabrica);
+    }
+
     @Override
     public Nivel parse(InputStream xmlBytes) {
         try {
@@ -27,11 +43,7 @@ public class ParserNivelXML implements ParseableXML {
             EnemigosParseados enemigos = parsearEnemigos(level);
             BloquesParseados bloquesYBase = parsearBloques(level);
 
-            List<Bloque> bloquesUnificados = new ArrayList<Bloque>();
-            bloquesUnificados.addAll(bloquesYBase.bAgua);
-            bloquesUnificados.addAll(bloquesYBase.bAcero);
-            bloquesUnificados.addAll(bloquesYBase.bBosque);
-            bloquesUnificados.addAll(bloquesYBase.bLadrillo);
+            List<Bloque> bloquesUnificados = bloquesYBase.bloques;
 
             List<TanqueEnemigo> enemigosUnificados = new ArrayList<TanqueEnemigo>();
             enemigosUnificados.addAll(enemigos.eRapido);
@@ -76,7 +88,7 @@ public class ParserNivelXML implements ParseableXML {
         return out;
     }
 
-    private static final class EnemigosParseados {
+    private class EnemigosParseados {
         final List<TanqueBasico> eBasico = new ArrayList<>();
         final List<TanqueRapido> eRapido = new ArrayList<>();
         final List<TanqueBlindado> eBlindado = new ArrayList<>();
@@ -106,11 +118,8 @@ public class ParserNivelXML implements ParseableXML {
         return out;
     }
 
-    private static final class BloquesParseados {
-        final List<BloqueAgua> bAgua = new ArrayList<>();
-        final List<BloqueAcero> bAcero = new ArrayList<>();
-        final List<BloqueBosque> bBosque = new ArrayList<>();
-        final List<BloqueLadrillo> bLadrillo = new ArrayList<>();
+    private class BloquesParseados {
+        List<Bloque> bloques = new ArrayList<>();
         Base base;
     }
 
@@ -126,13 +135,10 @@ public class ParserNivelXML implements ParseableXML {
             int y = attrInt(s, "y");
             String type = s.getAttribute("type");
 
-            switch (type) {
-                case "brickBlock"  -> out.bLadrillo.add(new BloqueLadrillo(new Coordenada(x, y)));
-                case "steelBlock"  -> out.bAcero.add(new BloqueAcero(new Coordenada(x, y)));
-                case "waterBlock"  -> out.bAgua.add(new BloqueAgua(new Coordenada(x, y)));
-                case "forestBlock" -> out.bBosque.add(new BloqueBosque(new Coordenada(x, y)));
-                case "baseBlock"   -> out.base = new Base(new Coordenada(x, y));
-                default -> throw new CargarArchivoError("StaticObject no soportado: " + type);
+            if ("baseBlock".equals(type)) {
+                out.base = new Base(new Coordenada(x, y));
+            } else {
+                out.bloques.add(crearBloque(type, new Coordenada(x, y)));
             }
         }
         return out;

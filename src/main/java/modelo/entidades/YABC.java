@@ -8,21 +8,20 @@ import java.util.List;
 public class YABC {
 
     private CargadorNivelXML cargador;
-    private List<Jugador> jugadores;
     private List<Nivel> niveles;
+    private List<Jugador> jugadores;
     private Estado estado;
     private ModoJuego modo;
     private int indiceNivel;
 
     public YABC(ModoJuego modo) {
-        this.cargador = new CargadorNivelXML();
-        this.niveles = new ArrayList<Nivel>();
+        this.cargador = AppConfig.crearCargadorNiveles(new NivelesConfig());
         this.estado = Estado.CORRIENDO;
         this.indiceNivel = 0;
         this.modo = modo;
         this.jugadores = new ArrayList<Jugador>(2);
         cargarJugadores(modo);
-        cargador.cargarNivelesDesdeXML();
+        this.niveles = cargador.cargarNivelesDesdeXML();
     }
 
     private void cargarJugadores(ModoJuego modo) {
@@ -51,7 +50,6 @@ public class YABC {
     }
 
     public void iniciarJuego() {
-        this.niveles = cargador.getNivelesCargados();
         for (Nivel nivel : niveles) {
             iniciarNivel(indiceNivel);
             if(nivel.nivelSuperado()) {

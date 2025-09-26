@@ -12,48 +12,43 @@ import java.io.ByteArrayInputStream;
 
 
 public class CargadorNivelXML {
-    private static final String XSD_RESOURCE = "/xml/levelConfig.xsd";
-    private static final String[] XML_NIVELES = {
-            "/xml/niveles/nivel1.xml",
-            "/xml/niveles/nivel2.xml",
-            "/xml/niveles/nivel3.xml"
-    };
 
     private final ValidadorXML validador;
     private final ParserNivelXML parser;
+    private String rutaXSD;
+    private List<String> rutasXml;
     private List<Nivel> nivelesCargados;
 
-    public CargadorNivelXML() {
-        this.validador = new ValidadorXML();
-        this.parser = new ParserNivelXML();
+    public CargadorNivelXML(ValidadorXML validador, ParserNivelXML parser, String rutaXSD, List<String> rutaNivelesXML) {
+        this.validador = validador;
+        this.parser = parser;
+        this.rutaXSD = rutaXSD;
+        this.rutasXml = rutaNivelesXML;
         this.nivelesCargados = new ArrayList<>();
     }
 
-    public void cargarNivelesDesdeXML() {
-        cargarNivelesDesdeXML(XML_NIVELES);
-    }
-
-    public void cargarNivelesDesdeXML(String... rutasXml) {
+    public List<Nivel> cargarNivelesDesdeXML() {
         nivelesCargados.clear();
 
-        if (rutasXml == null || rutasXml.length == 0) {
+        if (rutasXml == null || rutasXml.size() == 0) {
             throw new CargarArchivoError("No se especificaron rutas de niveles XML.");
         }
 
         for (String rutaXml : rutasXml) {
             nivelesCargados.add(cargarUnNivel(rutaXml));
         }
+        return nivelesCargados;
     }
 
     private Nivel cargarUnNivel(String rutaXml) {
         try (InputStream xmlIn = getClass().getResourceAsStream(rutaXml);
-             InputStream xsdIn = getClass().getResourceAsStream(XSD_RESOURCE)) {
+             InputStream xsdIn = getClass().getResourceAsStream(rutaXSD)) {
 
             if (xmlIn == null) {
                 throw new ArchivoNoEncontradoError("No se encontró: " + rutaXml);
             }
             if (xsdIn == null) {
-                throw new ArchivoNoEncontradoError("No se encontró: " + XSD_RESOURCE);
+                throw new ArchivoNoEncontradoError("No se encontró: " + rutaXSD);
             }
 
             byte[] xmlBytes = xmlIn.readAllBytes();
@@ -72,9 +67,4 @@ public class CargadorNivelXML {
             throw new CargarArchivoError("Error cargando " + rutaXml + ": " + e.getMessage(), e);
         }
     }
-
-    public List<Nivel> getNivelesCargados() {
-        return Collections.unmodifiableList(nivelesCargados);
-    }
-
 }
