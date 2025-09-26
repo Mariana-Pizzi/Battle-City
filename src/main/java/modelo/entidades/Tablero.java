@@ -9,6 +9,7 @@ import modelo.interfaces.Visitor;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
 
 public class Tablero implements Visitor, Actualizable {
     private Grilla grilla;
@@ -20,6 +21,8 @@ public class Tablero implements Visitor, Actualizable {
     private Base base;
     private Spawn spawn;
     private Intersecciones colisiones;
+    private PowerUp powerUpActual;
+    private Random random;
 
     public Tablero() {
         this.grilla = new Grilla();
@@ -29,6 +32,8 @@ public class Tablero implements Visitor, Actualizable {
         this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
         this.colisiones = new Intersecciones();
+        this.powerUpActual = null;
+        this.random = new Random();
     }
 
     public void colocar(Colocable colocable) {
@@ -61,44 +66,76 @@ public class Tablero implements Visitor, Actualizable {
     @Override public void visitarTanqueJugador(TanqueJugador t) { tanques.add(t); }
     @Override public void visitarBala(Bala b)   { balas.add(b); }
 
-    private void resolverColisiones() {
+    private void colisionBalaVsBala() {
         for (int i = 0; i < balas.size(); i++) {
             Bala bala = balas.get(i);
-            if(!bala.estaActivo()) { continue;}
-            for (int j = i + 1; j < balas.size(); j++) {
-                Bala bala2 = balas.get(j);
-                if(!bala2.estaActivo()) { continue;}
-                if(colisiones.intersecta(bala, bala2)){
-                    colisiones.resolver(bala, bala2);
+            if (bala.estaActivo()) {
+                for (int j = i + 1; j < balas.size(); j++) {
+                    Bala bala2 = balas.get(j);
+                    if(bala2.estaActivo() && colisiones.intersecta(bala, bala2)) {
+                        colisiones.resolver(bala, bala2);
+                    }
                 }
             }
         }
+    }
 
+    private void colisionBalaVsBloque() {
         for (Bala bala : balas) {
-            if(!bala.estaActivo()) { continue;}
-            for (Bloque bloque : bloques) {
-                if (colisiones.intersecta(bala, bloque)) {
-                    colisiones.resolver(bala, bloque);
+            if(bala.estaActivo()) {
+                for (Bloque bloque : bloques) {
+                    if (bala.estaActivo() && colisiones.intersecta(bala, bloque)) {
+                        colisiones.resolver(bala, bloque);
+                    }
                 }
             }
         }
+    }
 
+    private void colisionBalaVsEnemigo() {
         for (Bala bala : balas) {
-            if(!bala.estaActivo()) { continue;}
-            for (TanqueEnemigo e : enemigos) {
-                if (e.estaActivo() && colisiones.intersecta(bala, e)) {
-                    colisiones.resolver(bala, e);
+            if (bala.estaActivo()) {
+                for (TanqueEnemigo e : enemigos) {
+                    if (bala.estaActivo() && e.estaActivo() && colisiones.intersecta(bala, e)) {
+                        boolean estabaActivo = e.estaActivo();
+                        colisiones.resolver(bala, e);
+                        if (estabaActivo && !e.estaActivo()) {
+                            intentarDropearPowerUp(e, true);
+                        }
+                    }
                 }
             }
-
-            for (TanqueJugador tanque : tanques) {
-                if (tanque.estaActivo() && colisiones.intersecta(bala, tanque)) {
-                    colisiones.resolver(bala, tanque);
-                }
-            }
-
-            if (base != null && colisiones.intersecta(bala, base)) colisiones.resolver(bala, base);
         }
+    }
+
+    private void colisionBalaVsJugador() {
+        for (Bala bala : balas) {
+            if (bala.estaActivo()) {
+                for (TanqueJugador tanque : tanques) {
+                    if (bala.estaActivo() && tanque.estaActivo() && colisiones.intersecta(bala, tanque)) {
+                        colisiones.resolver(bala, tanque);
+                    }
+                }
+            }
+        }
+    }
+
+    private void colisionBalaVsBase() {
+        for (Bala bala : balas) {
+            if (bala.estaActivo()) {
+                if (base != null && colisiones.intersecta(bala, base)) {
+                    colisiones.resolver(bala, base);
+                }
+            }
+        }
+    }
+
+    private void resolverColisiones () {
+        colisionBalaVsBala();
+        colisionBalaVsBloque();
+        colisionBalaVsEnemigo();
+        colisionBalaVsJugador();
+        colisionBalaVsBase();
     }
 
     public void eliminarBalaFuera() {
@@ -107,7 +144,6 @@ public class Tablero implements Visitor, Actualizable {
             Bala b = balaIt.next();
             if (!grilla.entidadDentroDeLimites(b)) {
                 b.destruir();
-                balaIt.remove();
             }
         }
     }
@@ -133,11 +169,14 @@ public class Tablero implements Visitor, Actualizable {
         if (reloj == null) {
             throw new RelojNuloError();
         }
+
+        registrarNuevasBalas();
+        colisiones.prepararTick(reloj);
+        resolverColisiones();
+
         for (TanqueJugador tj : tanques) {
             tj.prepararTick(reloj);
         }
-
-        resolverColisiones();
 
         for (TanqueEnemigo e : enemigos) {
             if (e.estaActivo()) {
@@ -145,16 +184,53 @@ public class Tablero implements Visitor, Actualizable {
             }
         }
 
-        registrarNuevasBalas();
-        colisiones.prepararTick(reloj);
-        resolverColisiones();
-
         for (Bala b : balas) {
             if (b.estaActivo()) {
                 b.actualizar(reloj);
             }
         }
 
-        resolverColisiones();
+        resolverColisionJugadorConPowerUp(reloj);
+        eliminarBalaFuera();
+    }
+
+    public void destruirEnemigos() {
+        for (TanqueEnemigo enemigo : enemigos) {
+            if(enemigo.estaActivo()){
+                enemigo.recibirDano(99);
+            }
+        }
+    }
+
+    private PowerUp crearPowerUpAleatorio() {
+        Coordenada c = new Coordenada(2, 2);
+
+        int aleatorio = random.nextInt(3);
+        return switch (aleatorio) {
+            case 0 -> new PowerUpGranada(c);
+            case 1 -> new PowerUpCasco(c);
+            default -> new PowerUpEstrella(c);
+        };
+    }
+
+    private void intentarDropearPowerUp(TanqueEnemigo enemigo, boolean estabaActivo) {
+        if (powerUpActual == null) {
+            if(estabaActivo && !enemigo.estaActivo() && random.nextDouble() < 0.2) {
+                powerUpActual = crearPowerUpAleatorio();
+            }
+        }
+    }
+
+    private void resolverColisionJugadorConPowerUp(Reloj reloj) {
+        if (powerUpActual != null && powerUpActual.estaActivo()) {
+            for (TanqueJugador jugador : tanques) {
+                if (jugador.estaActivo()) {
+                    if (colisiones.intersecta(powerUpActual, jugador)) {
+                        powerUpActual.aplicar(jugador, this, reloj);
+                        powerUpActual = null;
+                    }
+                }
+            }
+        }
     }
 }
