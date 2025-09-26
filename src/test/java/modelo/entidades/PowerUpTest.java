@@ -20,9 +20,17 @@ class PowerUpTest {
 
     private static void setPowerUp(Tablero tablero, PowerUp pu) {
         try {
-            Field f = Tablero.class.getDeclaredField("powerUpActual");
-            f.setAccessible(true);
-            f.set(tablero, pu);
+            Field fCol = Tablero.class.getDeclaredField("sistemaColisiones");
+            fCol.setAccessible(true);
+            Object sistemaColisiones = fCol.get(tablero);
+
+            Field fSys = sistemaColisiones.getClass().getDeclaredField("powerUps");
+            fSys.setAccessible(true);
+            Object sistemaPowerUps = fSys.get(sistemaColisiones);
+
+            Field fList = sistemaPowerUps.getClass().getDeclaredField("powerUpActual");
+            fList.setAccessible(true);
+            fList.set(sistemaPowerUps, pu);
         } catch (Exception e) {
             throw new RuntimeException("No se pudo setear powerUpActual", e);
         }
@@ -56,7 +64,6 @@ class PowerUpTest {
     @Test
     @DisplayName("Granada al pisarla, destruye todos los enemigos en tablero")
     void testGranadaDestruyeTodosLosEnemigos() {
-
         tablero.colocar(e1);
         tablero.colocar(e2);
         tablero.colocar(j);
