@@ -62,7 +62,6 @@ public class Intersecciones implements ResolucionColisiones {
         }
         if (bala.esJugador()) {
             tanque.congelar(relojActual);
-            tanque.prepararTick(relojActual);
         } else {
             bala.herir(tanque);
         }

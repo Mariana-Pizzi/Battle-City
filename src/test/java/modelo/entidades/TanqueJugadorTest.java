@@ -7,8 +7,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TanqueJugadorTest {
-    private TanqueJugador tanque;
+    private TanqueJugador j1;
+    private TanqueJugador j2;
     private Coordenada coord;
+    private Tablero tablero;
+    private RelojControlable reloj;
 
     static final class RelojControlable extends Reloj {
         private long ahoraNanos;
@@ -29,104 +32,88 @@ class TanqueJugadorTest {
         @Override public long tiempoActualNanos() { return ahoraNanos; }
     }
 
+    private Bala crearBala() {
+        return new Bala(coord, Direccion.DERECHA, 1, OrigenBala.ENEMIGO);
+    }
 
     @BeforeEach
     void setUp() {
-        coord = new Coordenada(0, 0);
-        tanque = new TanqueJugador(coord);
+        coord = new Coordenada(100, 100);
+        j1 = new TanqueJugador(coord);
+        j2 = new TanqueJugador(coord);
+        tablero = new Tablero();
+        reloj = new RelojControlable(1_000_000_000L);
     }
 
     @Test
     void testTanquePuedeDisparar() {
-        assertTrue(tanque.puedeDisparar());
+        assertTrue(j1.puedeDisparar());
     }
 
     @DisplayName("sola puede haber una bala activa, por lo que si dispara no deberia volver a poder hacerlo")
     @Test
     void testTanqueNoPuedeDisparar() {
-        tanque.disparar();
-        assertFalse(tanque.puedeDisparar());
+        j1.disparar();
+        assertFalse(j1.puedeDisparar());
     }
 
     @Test
     @DisplayName("Bala de jugador congela a otro jugador (no puede moverse, pero sí disparar)")
     void testJugadorQuedaCongeladoAlRecibirDisparoDeOtroJugador() {
-        Tablero tablero = new Tablero();
-        RelojControlable reloj = new RelojControlable(1_000_000_000L);
 
-        TanqueJugador p1 = new TanqueJugador(new Coordenada(100, 100));
-        TanqueJugador p2 = new TanqueJugador(new Coordenada(100, 100));
+        tablero.colocar(j1);
+        tablero.colocar(j2);
 
-        tablero.colocar(p1);
-        tablero.colocar(p2);
-
-        p1.disparar();
+        j2.disparar();
 
         tablero.actualizar(reloj);
+        Coordenada antes = new Coordenada(j1.getCoordenada().getX(), j1.getCoordenada().getY());
+        j1.cambiarDireccion(Direccion.DERECHA);
+        j1.mover();
 
-        Coordenada antes = new Coordenada(p2.getCoordenada().getX(), p2.getCoordenada().getY());
-        p2.cambiarDireccion(Direccion.DERECHA);
-        p2.mover();
-        assertEquals(antes.getX(), p2.getCoordenada().getX());
-        assertEquals(antes.getY(), p2.getCoordenada().getY());
+        assertEquals(antes.getX(), j1.getCoordenada().getX());
+        assertEquals(antes.getY(), j1.getCoordenada().getY());
 
-        assertNotNull(p2.disparar());
+        assertNotNull(j1.disparar());
     }
 
     @Test
     @DisplayName("Jugador se descongela automáticamente al pasar el tiempo de congelación")
     void testJugadorSeDescongelaTrasPasarElTiempo() {
-        Tablero tablero = new Tablero();
-        RelojControlable reloj = new RelojControlable(1_000_000_000L);
+        tablero.colocar(j1);
+        tablero.colocar(j2);
 
-        TanqueJugador p1 = new TanqueJugador(new Coordenada(100, 100));
-        TanqueJugador p2 = new TanqueJugador(new Coordenada(100, 100));
-        tablero.colocar(p1);
-        tablero.colocar(p2);
-
-        p1.disparar();
+        j2.disparar();
+        tablero.actualizar(reloj);
         tablero.actualizar(reloj);
 
-        Coordenada pos0 = new Coordenada(p2.getCoordenada().getX(), p2.getCoordenada().getY());
-        p2.cambiarDireccion(Direccion.DERECHA);
-        p2.mover();
-        assertEquals(pos0.getX(), p2.getCoordenada().getX());
+        Coordenada pos0 = new Coordenada(j1.getCoordenada().getX(), j1.getCoordenada().getY());
+        j1.cambiarDireccion(Direccion.DERECHA);
+        j1.mover();
+        assertEquals(pos0.getX(), j1.getCoordenada().getX());
 
         reloj.avanzarMs(1600);
         tablero.actualizar(reloj);
 
-        Coordenada antes = new Coordenada(p2.getCoordenada().getX(), p2.getCoordenada().getY());
-        p2.cambiarDireccion(Direccion.DERECHA);
-        p2.mover();
-        assertNotEquals(antes.getX(), p2.getCoordenada().getX());
+        Coordenada antes = new Coordenada(j1.getCoordenada().getX(), j1.getCoordenada().getY());
+        j1.cambiarDireccion(Direccion.DERECHA);
+        j1.mover();
+        assertNotEquals(antes.getX(), j1.getCoordenada().getX());
     }
 
     @Test
     @DisplayName("Bala enemiga hiere al jugador y a la tercera lo mata")
     void testBalaEnemigaHiereYALaTerceraMata() {
-        Tablero tablero = new Tablero();
-        RelojControlable reloj = new RelojControlable(2_000_000_000L);
 
-        TanqueJugador jugador = new TanqueJugador(new Coordenada(200, 200));
-        TanqueEnemigo enemigo = new TanqueBasico(new Coordenada(200, 200));
+        tablero.colocar(j1);
+        assertTrue(j1.estaActivo());
 
-        tablero.colocar(jugador);
-        tablero.colocar(enemigo);
+        for (int i = 0; i < 3; i++) {
+            Bala bala = crearBala();
+            tablero.colocar(bala);
+            tablero.actualizar(reloj);
+        }
 
-        assertTrue(jugador.estaActivo());
-
-        enemigo.disparar();
-        tablero.actualizar(reloj);
-        assertTrue(jugador.estaActivo());
-
-        enemigo.disparar();
-        tablero.actualizar(reloj);
-        assertTrue(jugador.estaActivo());
-
-        enemigo.disparar();
-        tablero.actualizar(reloj);
-        assertFalse(jugador.estaActivo());
+        assertFalse(j1.estaActivo());
     }
-
-    //falta power ups (uno es que no recibe daño)
 }

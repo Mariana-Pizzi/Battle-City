@@ -11,19 +11,39 @@ public class TanqueJugador extends Tanque implements Posicionable {
     private static final long CONGELACION_MS = 1500;
 
     private long invulnerableHastaNanos;
+    private boolean invulnerableEnTick;
     private long congeladoHastaNanos;
     private boolean congeladoEnTick;
 
     public TanqueJugador(Coordenada coordenada) {
         super(coordenada, 3);
         this.congeladoEnTick = false;
+        this.congeladoHastaNanos = 0;
+        this.invulnerableEnTick = false;
+        this.invulnerableHastaNanos = 0;
     }
 
     public void prepararTick(Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
+        long ahora = reloj.tiempoActualNanos();
         this.congeladoEnTick = estaCongelado(reloj);
+        this.invulnerableEnTick = estaInvulnerable(reloj);
+    }
+
+    public boolean estaCongelado(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
+        return reloj.tiempoActualNanos() < congeladoHastaNanos;
+    }
+
+    public boolean estaInvulnerable(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
+        }
+        return reloj.tiempoActualNanos() < invulnerableHastaNanos;
     }
 
     public void congelar(Reloj reloj) {
@@ -36,11 +56,18 @@ public class TanqueJugador extends Tanque implements Posicionable {
         }
     }
 
-    private boolean estaCongelado(Reloj reloj) {
+    public void hacerInvulnerable(long ms, Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
-        return reloj.tiempoActualNanos() < congeladoHastaNanos;
+        long hasta = reloj.tiempoActualNanos() + ms * 1_000_000L;
+        if (hasta > invulnerableHastaNanos) {
+            invulnerableHastaNanos = hasta;
+        }
+    }
+
+    public void mejorarDisparo(int mejoraFuerza) {
+        this.fuerzaDisparo = mejoraFuerza;
     }
 
     @Override
@@ -57,13 +84,14 @@ public class TanqueJugador extends Tanque implements Posicionable {
 
     @Override
     public void recibirDano(int dano){
-        //si tiene proteccion no hiere
         if (dano < 0) {
             throw new DanoNegativoError();
         }
-        vida -= dano;
-        if (vida <= 0) {
-            activo = false;
+        if(!invulnerableEnTick){
+            vida -= dano;
+            if (vida <= 0) {
+                activo = false;
+            }
         }
     }
 
