@@ -89,10 +89,10 @@ public class ParserNivelXML implements ParseableXML {
     }
 
     private class EnemigosParseados {
-        final List<TanqueBasico> eBasico = new ArrayList<>();
-        final List<TanqueRapido> eRapido = new ArrayList<>();
-        final List<TanqueBlindado> eBlindado = new ArrayList<>();
-        final List<TanquePotente> ePotente = new ArrayList<>();
+        List<TanqueBasico> eBasico = new ArrayList<>();
+        List<TanqueRapido> eRapido = new ArrayList<>();
+        List<TanqueBlindado> eBlindado = new ArrayList<>();
+        List<TanquePotente> ePotente = new ArrayList<>();
     }
 
     private EnemigosParseados parsearEnemigos(Element level) {
@@ -138,7 +138,8 @@ public class ParserNivelXML implements ParseableXML {
             if ("baseBlock".equals(type)) {
                 out.base = new Base(new Coordenada(x, y));
             } else {
-                out.bloques.add(crearBloque(type, new Coordenada(x, y)));
+                BloqueFactory fabrica =fabricaPorTipo.get(type);
+                out.bloques.add(constructor.crearBloque(new Coordenada(x, y), fabrica));
             }
         }
         return out;
