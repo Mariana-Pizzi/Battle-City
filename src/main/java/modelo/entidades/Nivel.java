@@ -12,14 +12,14 @@ public class Nivel implements Actualizable {
     private Tablero tablero;
     private Estado estado;
     private List<Jugador> jugadores;
-    private List<TanqueJugador> tanques;
+    private List<TanqueBridge> tjugadores;
     private Base base;
     private Spawn spawn;
     private List<Bloque> bloques;
-    private List<TanqueEnemigo> enemigos;
+    private List<TanqueBridge> enemigos;
 
-    public Nivel(List<TanqueJugador> tanques, Base base, List<Bloque> bloques, List<TanqueEnemigo> enemigos) {
-        this.tanques = tanques;
+    public Nivel(List<TanqueBridge> tanques, Base base, List<Bloque> bloques, List<TanqueBridge> enemigos) {
+        this.tjugadores = tanques;
         this.base = base;
         this.spawn = new Spawn();
         this.bloques = bloques;
@@ -36,7 +36,7 @@ public class Nivel implements Actualizable {
             tablero.colocar(bloque);
         }
 
-        for (TanqueEnemigo enemigo : enemigos) {
+        for (TanqueBridge enemigo : enemigos) {
             tablero.colocar(enemigo);
         }
 
@@ -45,7 +45,7 @@ public class Nivel implements Actualizable {
     }
 
     private boolean verificarEnemigosVivos() {
-        for (TanqueEnemigo enemigo : enemigos) {
+        for (TanqueBridge enemigo : enemigos) {
             if (enemigo.estaActivo()) {
                 return true;
             }
@@ -63,8 +63,8 @@ public class Nivel implements Actualizable {
         }
         for (int i = 0; i < jugadores.size(); i++) {
             Jugador jugador = jugadores.get(i);
-            jugador.asignarTanque(tanques.get(i));
-            tablero.colocar(tanques.get(i));
+            jugador.asignarTanque(tjugadores.get(i));
+            tablero.colocar(tjugadores.get(i));
         }
         this.estado = Estado.CORRIENDO;
     }
