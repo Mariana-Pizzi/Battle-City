@@ -53,19 +53,20 @@ public class Spawn implements Entidad, Colocable {
         return (ahora - ventanaInicioNanos) <= DURACION_MS;
     }
 
-    private Supplier<TanqueEnemigo> elegirEnemigo(Coordenada spawnCoord) {
+    private Supplier<TanqueBridge> elegirEnemigo(Coordenada spawnCoord) {
         int pick = random.nextInt(4);
+        Coordenada coord = new Coordenada(spawnCoord.getX(), spawnCoord.getY());
         return switch (pick) {
-            case 0 -> () -> new TanqueBasico(new Coordenada(spawnCoord.getX(), spawnCoord.getY()));
-            case 1 -> () -> new TanqueRapido(new Coordenada(spawnCoord.getX(), spawnCoord.getY()));
-            case 2 -> () -> new TanquePotente(new Coordenada(spawnCoord.getX(), spawnCoord.getY()));
-            default -> () -> new TanqueBlindado(new Coordenada(spawnCoord.getX(), spawnCoord.getY()));
+            case 0 -> () -> new TanqueBasicoFactory().crear(coord);
+            case 1 -> () -> new TanqueRapidoFactory().crear(coord);
+            case 2 -> () -> new TanquePotenteFactory().crear(coord);
+            default -> () -> new TanqueBlindadoFactory().crear(coord);
         };
     }
 
     private Coordenada coordEnBordeSuperior() {
         int anchoMapa = 800;
-        int anchoTanque = Tanque.TAMANO.getAncho();
+        int anchoTanque = TanqueBridge.TAMANO.getAncho();
         int borde = anchoMapa - anchoTanque;
         int x = random.nextInt(borde + 1);
         int y = 0;
@@ -76,8 +77,8 @@ public class Spawn implements Entidad, Colocable {
         long ahora = reloj.tiempoActualNanos();
         if(ventanaActiva(ahora) && generadoTotal < totalPendientes && tienePendientes()) {
             Coordenada coord = coordEnBordeSuperior();
-            Supplier<TanqueEnemigo> enemigo = elegirEnemigo(coord);
-            TanqueEnemigo tanque = enemigo.get();
+            Supplier<TanqueBridge> enemigo = elegirEnemigo(coord);
+            TanqueBridge tanque = enemigo.get();
 
             tablero.colocar(tanque);
             generadoTotal++;

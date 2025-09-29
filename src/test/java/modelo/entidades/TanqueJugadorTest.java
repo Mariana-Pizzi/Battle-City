@@ -7,8 +7,8 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TanqueJugadorTest {
-    private TanqueJugador j1;
-    private TanqueJugador j2;
+    private TanqueBridge j1;
+    private TanqueBridge j2;
     private Coordenada coord;
     private Tablero tablero;
     private RelojControlable reloj;
@@ -39,8 +39,8 @@ class TanqueJugadorTest {
     @BeforeEach
     void setUp() {
         coord = new Coordenada(100, 100);
-        j1 = new TanqueJugador(coord);
-        j2 = new TanqueJugador(coord);
+        j1 = new TanqueJugadorFactory().crear(coord);
+        j2 = new TanqueJugadorFactory().crear(coord);
         tablero = new Tablero();
         reloj = new RelojControlable(1_000_000_000L);
     }

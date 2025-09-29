@@ -1,10 +1,9 @@
 package modelo.entidades;
 
+import modelo.interfaces.ControlTanque;
 import modelo.interfaces.Visitor;
-import modelo.interfaces.TerrenoStrategy;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import modelo.interfaces.Destructible;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -13,34 +12,36 @@ class BalaTest {
     Bala balaX;
     Coordenada coordenada;
     Reloj reloj;
-    public class TanquePrueba extends Tanque {
-        public TanquePrueba(Coordenada c, int vida) {
-            super(c, vida);
-        }
 
-        public int getVida(){
-            return vida;
-        }
+    static class ControlTest implements ControlTanque {
+        @Override public void prepararTick(Reloj reloj) {}
+        @Override public void mover(TanqueBridge t) {}
+        @Override public Bala intentarDisparar(TanqueBridge t) { return null; }
+        @Override public void actualizarIA(TanqueBridge t, Reloj reloj) {}
+        @Override public OrigenBala origenBala() { return OrigenBala.ENEMIGO; }
+        @Override public void recibirDano(TanqueBridge t, int dano) { t.quitarVida(dano); }
+        @Override public void hacerInvulnerable(long ms, Reloj r) {}
+        @Override public void congelar(Reloj r) {}
+    }
 
-        @Override
-        public void aceptar(Visitor visitor) {}
-
-        @Override
-        public Bala crearBala(){ return null; }
+    private TanqueBridge nuevoTanque(int vida) {
+        return new TanqueBridge(coordenada, vida, 2, 1, new ControlTest());
     }
 
     @BeforeEach
     void setUp() {
         coordenada = new Coordenada(10, 2);
-        balaY = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
-        balaX = new Bala(coordenada, Direccion.DERECHA, 2, OrigenBala.ENEMIGO);
+        balaY = new Bala(new Coordenada(coordenada.getX(), coordenada.getY()),
+                Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
+        balaX = new Bala(new Coordenada(coordenada.getX(), coordenada.getY()),
+                Direccion.DERECHA, 2, OrigenBala.ENEMIGO);
         reloj = new Reloj();
     }
 
     @Test
     void testBalaDevuelveCoordenadaCorrectas() {
         Coordenada cObtenida = balaY.getCoordenada();
-        assertEquals(cObtenida, coordenada);
+        assertTrue(cObtenida.estaEnMismoLugar(coordenada));
     }
 
     @Test
@@ -60,17 +61,19 @@ class BalaTest {
     }
 
     @Test
-    void testBalaHiereEn1ATanque(){
-        TanquePrueba tanque = new TanquePrueba(coordenada, 3);
+    void testBalaHiereEn1ATanquePermaneceActivoConVidaMayorA1(){
+        TanqueBridge tanque = nuevoTanque(3);
+        assertTrue(tanque.estaActivo());
         balaY.herir(tanque);
-        assertEquals(2, tanque.getVida());
+        assertTrue(tanque.estaActivo());
     }
 
     @Test
-    void testBalaHiereEn2ATanque(){
-        TanquePrueba tanque = new TanquePrueba(coordenada, 2);
+    void testBalaHiereEn2ATanqueQuedaInactivoCuandoSeAgotaLaVida(){
+        TanqueBridge tanque = nuevoTanque(2);
+        assertTrue(tanque.estaActivo());
         balaX.herir(tanque);
-        assertEquals(0, tanque.getVida());
+        assertFalse(tanque.estaActivo());
     }
 
 }

@@ -1,9 +1,8 @@
 package modelo.interfaces;
 
 import modelo.entidades.Reloj;
-import modelo.entidades.Tablero;
-import modelo.entidades.TanqueEnemigo;
+import modelo.entidades.TanqueBridge;
 
 public interface ComportamientoIA {
-    void renovarComportamiento(TanqueEnemigo tanque, Reloj reloj);
+    void renovarComportamiento(TanqueBridge tanque, Reloj reloj);
 }

@@ -30,22 +30,13 @@ class SpawnTest {
         @Override public long tiempoActualNanos() { return ahoraNanos; }
     }
 
-    static class TableroTest extends Tablero {
-        final List<TanqueEnemigo> enemigosColocados = new ArrayList<>();
-
-        @Override public void visitarTanqueEnemigo(TanqueEnemigo te) {
-            super.visitarTanqueEnemigo(te);
-            enemigosColocados.add(te);
-        }
-    }
-
     private RelojControlable reloj;
-    private TableroTest tablero;
+    private Tablero tablero;
 
     @BeforeEach
     void setUp() {
         reloj = new RelojControlable(1_000_000_000L); // t=1s
-        tablero = new TableroTest();
+        tablero = new Tablero();
     }
 
     @Test
@@ -54,14 +45,15 @@ class SpawnTest {
         Spawn spawn = new Spawn(5);
 
         for (int i = 0; i < 5; i++) {
+            reloj.avanzarMs(100);
             spawn.tick(reloj, tablero);
         }
 
-        assertEquals(5, tablero.enemigosColocados.size());
+        assertEquals(5, tablero.getEnemigos().size());
 
-        int xMax = 800 - Tanque.TAMANO.getAncho(); // 780
+        int xMax = 800 - TanqueBridge.TAMANO.getAncho(); // 780
 
-        for (TanqueEnemigo e : tablero.enemigosColocados) {
+        for (TanqueBridge e : tablero.getEnemigos()) {
             double x = e.getCoordenada().getX();
             double y = e.getCoordenada().getY();
             assertEquals(0.0, y, "Todo enemigo spawneado debe spwanear en borde superior");
@@ -79,7 +71,7 @@ class SpawnTest {
             reloj.avanzarMs(100);
         }
 
-        assertEquals(10, tablero.enemigosColocados.size());
+        assertEquals(10, tablero.getEnemigos().size());
         assertFalse(spawn.tienePendientes());
     }
 
@@ -89,7 +81,7 @@ class SpawnTest {
         Spawn spawn = new Spawn(4);
 
         for (int i = 0; i < 10; i++) spawn.tick(reloj, tablero);
-        assertEquals(4, tablero.enemigosColocados.size());
+        assertEquals(4, tablero.getEnemigos().size());
         assertFalse(spawn.tienePendientes());
     }
 }

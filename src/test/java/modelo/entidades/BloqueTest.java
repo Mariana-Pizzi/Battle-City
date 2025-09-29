@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BloqueTest {
     private Coordenada coordenada;
-    private Tanque tanque;
+    private TanqueBridge tanque;
     private Bala bala;
     private ConstructorDeBloques constructor;
     private BloqueFactory fabricaLadrillo;
@@ -20,20 +20,24 @@ class BloqueTest {
     private Bloque agua;
     private Bloque bosque;
 
+    private TanqueBridge nuevoTanque(Coordenada c, int vida) {
+        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest());
+    }
+
     @BeforeEach
     void setUp() {
-        coordenada = new Coordenada(10, 20);
-        tanque = new TanqueTest.TanquePrueba(coordenada, 1);
+        coordenada = new Coordenada(10, 2);
+        tanque = nuevoTanque(coordenada, 1);
         bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
         constructor = new ConstructorDeBloques();
         fabricaLadrillo = new BloqueLadrilloFactory();
-        fabricaAcero = new BloqueAceroFactory();
-        fabricaAgua = new BloqueAguaFactory();
-        fabricaBosque = new BloqueBosqueFactory();
+        fabricaAcero   = new BloqueAceroFactory();
+        fabricaAgua    = new BloqueAguaFactory();
+        fabricaBosque  = new BloqueBosqueFactory();
         ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
-        acero = constructor.crearBloque(coordenada, fabricaAcero);
-        agua = constructor.crearBloque(coordenada, fabricaAgua);
-        bosque = constructor.crearBloque(coordenada, fabricaBosque);
+        acero    = constructor.crearBloque(coordenada, fabricaAcero);
+        agua     = constructor.crearBloque(coordenada, fabricaAgua);
+        bosque   = constructor.crearBloque(coordenada, fabricaBosque);
     }
 
     @Test

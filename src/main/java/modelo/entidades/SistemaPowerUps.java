@@ -28,7 +28,7 @@ public class SistemaPowerUps {
     }
 
     public void resolverPowerUpVsJugador(Intersecciones intersecciones, Tablero tablero, Reloj reloj) {
-        for (TanqueJugador jugador : tablero.getTanquesJugadores()) {
+        for (TanqueBridge jugador : tablero.getTanquesJugadores()) {
             if (jugador.estaActivo() && powerUpActual != null) {
                 if (intersecciones.intersecta(powerUpActual, jugador)) {
                     powerUpActual.aplicar(jugador, tablero, reloj);

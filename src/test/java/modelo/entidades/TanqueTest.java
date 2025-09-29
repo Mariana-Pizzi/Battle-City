@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.interfaces.Visitor;
+import modelo.interfaces.ControlTanque;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -8,32 +8,49 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TanqueTest {
 
-    TanquePrueba tanque;
+    TanqueBridge tanque;
 
-    public static class TanquePrueba extends Tanque{
-        public TanquePrueba(Coordenada c, int vida) {
-            super(c, vida);
-        }
-
-        public boolean getActivo(){
-            return activo;
-        }
-        public int getVida(){
-            return vida;
+    static class ControlPrueba implements ControlTanque {
+        @Override
+        public void prepararTick(Reloj reloj) {
         }
 
         @Override
-        public void aceptar(Visitor visitor){}
+        public void mover(TanqueBridge t) {
+            t.getDireccion().mover(t.getCoordenada(), t.getVelocidadPx());
+        }
 
         @Override
-        public Bala crearBala() {
+        public Bala intentarDisparar(TanqueBridge t) {
             return null;
+        }
+
+        @Override
+        public void actualizarIA(TanqueBridge t, Reloj reloj) {
+        }
+
+        @Override
+        public OrigenBala origenBala() {
+            return OrigenBala.ENEMIGO;
+        }
+
+        @Override
+        public void recibirDano(TanqueBridge t, int dano) {
+            t.quitarVida(dano);
+        }
+
+        @Override
+        public void hacerInvulnerable(long ms, Reloj r) {
+        }
+
+        @Override
+        public void congelar(Reloj r) {
         }
     }
 
     @BeforeEach
     void setUp() {
-        tanque = new TanquePrueba(new Coordenada(10, 5), 3);
+        tanque = new TanqueBridge(new Coordenada(10, 5), 3, 2, 1, new ControlPrueba());
     }
 
     @Test
@@ -55,13 +72,13 @@ class TanqueTest {
     @Test
     void testTanqueRecibeDanoPeroNoMuere(){
         tanque.recibirDano(2);
-        assertTrue(tanque.getActivo());
+        assertTrue(tanque.estaActivo());
     }
 
     @Test
     void testTanqueRecibeDanoYQuedaInactivo(){
         tanque.recibirDano(3);
-        assertFalse(tanque.getActivo());
+        assertFalse(tanque.estaActivo());
     }
 
 }

@@ -1,21 +1,21 @@
 package modelo.entidades;
 
-import modelo.excepciones.DanoNegativoError;
-import modelo.excepciones.NumeroInvalidoError;
-import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.VisitorNuloError;
-import modelo.interfaces.Posicionable;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.TanqueFactory;
 
-public class TanqueJugador extends Tanque implements Posicionable {
+public class TanqueJugadorFactory implements TanqueFactory {
     private static final long CONGELACION_MS = 1500;
+    private static final long COOLDOWN_MS = 0;
+    private static final int VIDA = 3;
+    private static final int VELOCIDAD = 2;
+    private static final int FUERZA_DISPARO = 1;
 
-    private long invulnerableHastaNanos;
-    private boolean invulnerableEnTick;
-    private long congeladoHastaNanos;
-    private boolean congeladoEnTick;
-
-    public TanqueJugador(Coordenada coordenada) {
+    @Override
+    public TanqueBridge crear(Coordenada coordenada) {
+        ControlJugador control = new ControlJugador( new Movimiento(), new Disparo(COOLDOWN_MS), new DefensaJugador());
+        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control);
+    }
+    /*
+    public TanqueJugadorFactory(Coordenada coordenada) {
         super(coordenada, 3);
         this.congeladoEnTick = false;
         this.congeladoHastaNanos = 0;
@@ -102,4 +102,6 @@ public class TanqueJugador extends Tanque implements Posicionable {
         }
         visitor.visitarTanqueJugador(this);
     }
+
+     */
 }

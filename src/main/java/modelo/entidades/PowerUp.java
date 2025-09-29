@@ -27,7 +27,7 @@ public class PowerUp implements Posicionable, Delimitable{
         activo = false;
     }
 
-    public void aplicar(TanqueJugador jugador, Tablero tablero, Reloj reloj) {
+    public void aplicar(TanqueBridge jugador, Tablero tablero, Reloj reloj) {
         if (estaActivo()) {
             efecto.aplicar(jugador, tablero, reloj);
             consumir();

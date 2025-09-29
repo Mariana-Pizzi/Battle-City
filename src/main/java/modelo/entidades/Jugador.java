@@ -4,7 +4,7 @@ import modelo.excepciones.TanqueNuloError;
 
 public class Jugador {
 
-    private TanqueJugador tanque;
+    private TanqueBridge tanque;
 
     public Jugador(int id) {
         if (id < 0) {
@@ -12,7 +12,7 @@ public class Jugador {
         }
     }
 
-    public void asignarTanque(TanqueJugador tanque) {
+    public void asignarTanque(TanqueBridge tanque) {
         if (tanque == null) {
             throw new TanqueNuloError();
         }

@@ -18,43 +18,25 @@ class PowerUpTest {
         @Override public double milisDesdeUltimoAvance() { return 0.0; }
     }
 
-    private static void setPowerUp(Tablero tablero, PowerUp pu) {
-        try {
-            Field fCol = Tablero.class.getDeclaredField("sistemaColisiones");
-            fCol.setAccessible(true);
-            Object sistemaColisiones = fCol.get(tablero);
-
-            Field fSys = sistemaColisiones.getClass().getDeclaredField("powerUps");
-            fSys.setAccessible(true);
-            Object sistemaPowerUps = fSys.get(sistemaColisiones);
-
-            Field fList = sistemaPowerUps.getClass().getDeclaredField("powerUpActual");
-            fList.setAccessible(true);
-            fList.set(sistemaPowerUps, pu);
-        } catch (Exception e) {
-            throw new RuntimeException("No se pudo setear powerUpActual", e);
-        }
-    }
-
     private Tablero tablero;
     private RelojControlable reloj;
-    private TanqueEnemigo e1;
-    private TanqueEnemigo e2;
-    private TanqueJugador j;
+    private TanqueBridge e1;
+    private TanqueBridge e2;
+    private TanqueBridge j;
     private Coordenada c;
     private Coordenada c2;
-    private TanqueBlindado blindado;
+    private TanqueBridge blindado;
 
     @BeforeEach
     void setUp() {
         tablero = new Tablero();
         reloj = new RelojControlable(System.nanoTime());
-        e1 = new TanqueBasico(new Coordenada(200, 200));
-        e2 = new TanqueBlindado(new Coordenada(220, 200));
+        e1 = new TanqueBasicoFactory().crear(new Coordenada(200, 200));
+        e2 = new TanqueBlindadoFactory().crear(new Coordenada(220, 200));
         c = new Coordenada(100, 100);
-        j = new TanqueJugador(c);
+        j = new TanqueJugadorFactory().crear(c);
         c2 = new Coordenada(120, 100);
-        blindado = new TanqueBlindado(c2);
+        blindado = new TanqueBlindadoFactory().crear(c2);
     }
 
     private Bala crearBala() {
@@ -71,9 +53,9 @@ class PowerUpTest {
         assertTrue(e1.estaActivo());
         assertTrue(e2.estaActivo());
 
-        setPowerUp(tablero, new PowerUp(c, new EfectoGranada()));
+        EfectoGranada powerUp = new EfectoGranada();
+        powerUp.aplicar(j, tablero, reloj);
 
-        j.prepararTick(reloj);
         tablero.actualizar(reloj);
         assertFalse(e1.estaActivo());
         assertFalse(e2.estaActivo());
@@ -83,14 +65,15 @@ class PowerUpTest {
     @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
     void tesCascoInvulnerabilidadTemporalNoHieren() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUp(c, new EfectoCasco()));
-        j.prepararTick(reloj);
+
+        EfectoCasco powerUp = new EfectoCasco();
+        powerUp.aplicar(j, tablero, reloj);
+
         tablero.actualizar(reloj);
 
         for (int i = 0; i < 3; i++) {
             Bala bala = crearBala();
             tablero.colocar(bala);
-            j.prepararTick(reloj);
             tablero.actualizar(reloj);
         }
         assertTrue(j.estaActivo());
@@ -100,23 +83,24 @@ class PowerUpTest {
     @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
     void tesCascoInvulnerabilidadTemporalHierenLuegoDePasar10s() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUp(c, new EfectoCasco()));
-        j.prepararTick(reloj);
+
+        EfectoCasco powerUp = new EfectoCasco();
+        powerUp.aplicar(j, tablero, reloj);
+
         tablero.actualizar(reloj);
 
         for (int i = 0; i < 3; i++) {
             Bala bala = crearBala();
             tablero.colocar(bala);
-            j.prepararTick(reloj);
             tablero.actualizar(reloj);
         }
 
         reloj.avanzarMs(11_000);
+        tablero.actualizar(reloj);
 
         for (int i = 0; i < 3; i++) {
             Bala bala = crearBala();
             tablero.colocar(bala);
-            j.prepararTick(reloj);
             tablero.actualizar(reloj);
         }
         assertFalse(j.estaActivo());
@@ -126,16 +110,15 @@ class PowerUpTest {
     @DisplayName("Estrella: el disparo del jugador mata de un tiro a un blindado")
     void testEstrellaMejoraDisparoMataBlindadoDe1Disparo() {
         tablero.colocar(j);
-        setPowerUp(tablero, new PowerUp(c, new EfectoEstrella()));
-        j.prepararTick(reloj);
+        EfectoEstrella powerUp = new EfectoEstrella();
+        powerUp.aplicar(j, tablero, reloj);
 
         tablero.actualizar(reloj);
         tablero.colocar(blindado);
         assertTrue(blindado.estaActivo());
 
-        Bala balaJ = new Bala(c2, Direccion.ARRIBA, j.fuerzaDisparo, OrigenBala.JUGADOR);
+        Bala balaJ = new Bala(c2, Direccion.ARRIBA, j.getFuerzaDisparo(), OrigenBala.JUGADOR);
         tablero.colocar(balaJ);
-        j.prepararTick(reloj);
         tablero.actualizar(reloj);
         assertFalse(blindado.estaActivo());
     }

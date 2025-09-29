@@ -12,8 +12,8 @@ import java.util.List;
 public class Tablero implements Visitor, Actualizable {
     private Grilla grilla;
     private List<Bloque> bloques;
-    private List<TanqueEnemigo> enemigos;
-    private List<TanqueJugador> tanques;
+    private List<TanqueBridge> enemigos;
+    private List<TanqueBridge> jugadores;
     private List<Bala> balas;
     private Base base;
     private Spawn spawn;
@@ -24,7 +24,7 @@ public class Tablero implements Visitor, Actualizable {
         this.grilla = new Grilla();
         this.bloques = new ArrayList<>();
         this.enemigos = new ArrayList<>();
-        this.tanques = new ArrayList<>();
+        this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
         this.sistemaColisiones = new SistemaColisiones();
         this.sistemaPowerUps = new SistemaPowerUps();
@@ -55,8 +55,8 @@ public class Tablero implements Visitor, Actualizable {
     @Override public void visitarBloque(Bloque b) { bloques.add(b); }
     @Override public void visitarBase(Base b)   { this.base = b; }
     @Override public void visitarSpawn(Spawn s)  { this.spawn = s; }
-    @Override public void visitarTanqueEnemigo(TanqueEnemigo te) { enemigos.add(te); }
-    @Override public void visitarTanqueJugador(TanqueJugador t) { tanques.add(t); }
+    @Override public void visitarTanqueEnemigo(TanqueBridge te) { enemigos.add(te); }
+    @Override public void visitarTanqueJugador(TanqueBridge tj) { jugadores.add(tj); }
     @Override public void visitarBala(Bala b)   { balas.add(b); }
 
 
@@ -71,14 +71,14 @@ public class Tablero implements Visitor, Actualizable {
     }
 
     private void registrarNuevasBalas() {
-        for (TanqueEnemigo enemigo : enemigos) {
+        for (TanqueBridge enemigo : enemigos) {
             Bala bala = enemigo.consumirDisparoPendiente();
             if (bala != null) {
                 colocar(bala);
             }
         }
 
-        for (TanqueJugador jugador : tanques) {
+        for (TanqueBridge jugador : jugadores) {
             Bala bala = jugador.consumirDisparoPendiente();
             if (bala != null) {
                 colocar(bala);
@@ -96,11 +96,14 @@ public class Tablero implements Visitor, Actualizable {
         sistemaColisiones.prepararTick(reloj);
         sistemaColisiones.resolverColisiones(this, reloj);
 
-        for (TanqueJugador tj : tanques) {
-            tj.prepararTick(reloj);
+        for (TanqueBridge tj : jugadores) {
+            if (tj.estaActivo()) {
+                tj.actualizar(reloj);
+            }
+            //tj.prepararTick(reloj);
         }
 
-        for (TanqueEnemigo e : enemigos) {
+        for (TanqueBridge e : enemigos) {
             if (e.estaActivo()) {
                 e.actualizar(reloj);
             }
@@ -115,14 +118,12 @@ public class Tablero implements Visitor, Actualizable {
     }
 
     public void destruirEnemigos() {
-        for (TanqueEnemigo enemigo : enemigos) {
+        for (TanqueBridge enemigo : enemigos) {
             if(enemigo.estaActivo()){
                 enemigo.recibirDano(99);
             }
         }
     }
-
-
 
     public List<Bala> getBalas() {
         return balas;
@@ -132,12 +133,12 @@ public class Tablero implements Visitor, Actualizable {
         return bloques;
     }
 
-    public List<TanqueEnemigo> getEnemigos() {
+    public List<TanqueBridge> getEnemigos() {
         return enemigos;
     }
 
-    public List<TanqueJugador> getTanquesJugadores() {
-        return tanques;
+    public List<TanqueBridge> getTanquesJugadores() {
+        return jugadores;
     }
 
     public Base getBase() {

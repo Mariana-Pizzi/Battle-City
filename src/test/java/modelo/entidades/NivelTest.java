@@ -16,25 +16,25 @@ class NivelTest {
 
     private List<Bloque> bloques;
 
-    private List<TanqueEnemigo> enemigos;
+    private List<TanqueBridge> enemigos;
 
-    private TanqueBasico basico;
+    private TanqueBridge basico;
 
     private List<Jugador> jugadores;
-    private List<TanqueJugador> tanquesJugadores;
+    private List<TanqueBridge> tanquesJugadores;
 
     @BeforeEach
     void setUp() {
         cBaseSpawn = new Coordenada(390, 590);
         base  = new Base(cBaseSpawn);
-        basico = new TanqueBasico(new Coordenada(100, 100));
+        basico = new TanqueBasicoFactory().crear(new Coordenada(100, 100));
         bloques = new ArrayList<>();
         enemigos = new ArrayList<>();
 
         tanquesJugadores = new ArrayList<>();
-        TanqueJugador tj1 = new TanqueJugador(new Coordenada(290, 590));
+        TanqueBridge tj1 = new TanqueJugadorFactory().crear(new Coordenada(290, 590));
         tanquesJugadores.add(tj1);
-        TanqueJugador tj2 = new TanqueJugador(new Coordenada(510, 590));
+        TanqueBridge tj2 = new TanqueJugadorFactory().crear(new Coordenada(510, 590));
         tanquesJugadores.add(tj2);
 
         jugadores = new ArrayList<>();

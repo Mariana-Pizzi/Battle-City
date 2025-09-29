@@ -47,7 +47,7 @@ public class SistemaColisiones {
     private void resolverBalaVsEnemigo(Tablero tablero) {
         for (Bala bala : balas) {
             if (bala.estaActivo()) {
-                for (TanqueEnemigo e : tablero.getEnemigos()) {
+                for (TanqueBridge e : tablero.getEnemigos()) {
                     if (bala.estaActivo() && e.estaActivo() && intersecciones.intersecta(bala, e)) {
                         boolean estabaActivo = e.estaActivo();
                         intersecciones.resolver(bala, e);
@@ -63,7 +63,7 @@ public class SistemaColisiones {
     private void resolverBalaVsJugador(Tablero tablero) {
         for (Bala bala : balas) {
             if (bala.estaActivo()) {
-                for (TanqueJugador tanque : tablero.getTanquesJugadores()) {
+                for (TanqueBridge tanque : tablero.getTanquesJugadores()) {
                     if (bala.estaActivo() && tanque.estaActivo() && intersecciones.intersecta(bala, tanque)) {
                         intersecciones.resolver(bala, tanque);
                     }

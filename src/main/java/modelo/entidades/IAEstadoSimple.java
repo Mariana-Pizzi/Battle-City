@@ -35,7 +35,7 @@ public class IAEstadoSimple implements ComportamientoIA {
         return ms * 1_000_000L;
     }
 
-    private void validarArgumentos(TanqueEnemigo enemigo, Reloj reloj) {
+    private void validarArgumentos(TanqueBridge enemigo, Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
@@ -44,7 +44,7 @@ public class IAEstadoSimple implements ComportamientoIA {
         }
     }
 
-    private void inicializarPosicion(TanqueEnemigo enemigo, long ahora) {
+    private void inicializarPosicion(TanqueBridge enemigo, long ahora) {
         if (ultimaPos == null) {
             ultimaPos = enemigo.getCoordenada();
             ultimoChequeoAtasco = ahora;
@@ -52,23 +52,23 @@ public class IAEstadoSimple implements ComportamientoIA {
         }
     }
 
-    private void procesarCambioConducta(TanqueEnemigo enemigo, long ahora) {
+    private void procesarCambioConducta(TanqueBridge enemigo, long ahora) {
         if(ahora >= proximoCambioConducta) {
             enemigo.cambiarDireccion(siguienteDireccionAleatoria());
             proximoCambioConducta = ahora + sortearTiempoConducta();
         }
     }
 
-    private boolean seMovio(TanqueEnemigo enemigo) {
+    private boolean seMovio(TanqueBridge enemigo) {
         return !enemigo.getCoordenada().estaEnMismoLugar(ultimaPos);
     }
 
-    private void actualizarMarcadorDeMovimiento(TanqueEnemigo enemigo, long ahora) {
+    private void actualizarMarcadorDeMovimiento(TanqueBridge enemigo, long ahora) {
         ultimoChequeoAtasco = ahora;
         ultimaPos = enemigo.getCoordenada();
     }
 
-    private void resolverAtasco(TanqueEnemigo enemigo, long ahora) {
+    private void resolverAtasco(TanqueBridge enemigo, long ahora) {
         if (!seMovio(enemigo) && (ahora - ultimoChequeoAtasco) >= ATASCO_MAX_NS) {
             enemigo.cambiarDireccion(siguienteDireccionAleatoria());
             actualizarMarcadorDeMovimiento(enemigo, ahora);
@@ -78,7 +78,7 @@ public class IAEstadoSimple implements ComportamientoIA {
     }
 
     @Override
-    public void renovarComportamiento(TanqueEnemigo enemigo, Reloj reloj) {
+    public void renovarComportamiento(TanqueBridge enemigo, Reloj reloj) {
         validarArgumentos(enemigo, reloj);
 
         long ahora = reloj.tiempoActualNanos();

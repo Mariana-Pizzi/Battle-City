@@ -39,9 +39,9 @@ public class Intersecciones implements ResolucionColisiones {
             bloque.destruir();
         }
     }
-
+    /*
     @Override
-    public void resolver(Bala bala, TanqueEnemigo enemigo) {
+    public void resolver(Bala bala, TanqueBridge enemigo) {
         if (bala == null) {
             throw new BalaNulaError();
         }
@@ -52,15 +52,17 @@ public class Intersecciones implements ResolucionColisiones {
         bala.destruir();
     }
 
+     */
+
     @Override
-    public void resolver(Bala bala, TanqueJugador tanque) {
+    public void resolver(Bala bala, TanqueBridge tanque) {
         if (bala == null) {
             throw new BalaNulaError();
         }
         if(tanque == null) {
             throw new TanqueNuloError();
         }
-        if (bala.esJugador()) {
+        if (bala.esJugador() && tanque.getOrigenBala() == OrigenBala.JUGADOR) {
             tanque.congelar(relojActual);
         } else {
             bala.herir(tanque);
@@ -81,7 +83,7 @@ public class Intersecciones implements ResolucionColisiones {
     }
 
     @Override
-    public boolean resolver(Bloque bloque, Tanque tanque) {
+    public boolean resolver(Bloque bloque, TanqueBridge tanque) {
         if (bloque == null) {
             throw new BloqueNuloError();
         }

@@ -14,7 +14,7 @@ class InterseccionesTest {
     private Bala bala2;
     private Bala bala3;
     private Coordenada coordenada;
-    private TanqueJugador tanque;
+    private TanqueBridge tanque;
     private ConstructorDeBloques constructor;
     private BloqueFactory fabricaLadrillo;
     private BloqueFactory fabricaAcero;
@@ -30,15 +30,19 @@ class InterseccionesTest {
     void setUp() {
         colision = new Intersecciones();
         coordenada = new Coordenada(10, 10);
+
         bala1 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
         bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1, OrigenBala.ENEMIGO);
         bala3 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
-        tanque = new TanqueJugador(coordenada);
+
+        tanque = new TanqueJugadorFactory().crear(coordenada);
+
         constructor = new ConstructorDeBloques();
         fabricaLadrillo = new BloqueLadrilloFactory();
         fabricaAcero = new BloqueAceroFactory();
         fabricaAgua = new BloqueAguaFactory();
         fabricaBosque = new BloqueBosqueFactory();
+
         ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
         acero = constructor.crearBloque(coordenada, fabricaAcero);
         agua = constructor.crearBloque(coordenada, fabricaAgua);
@@ -116,7 +120,7 @@ class InterseccionesTest {
         @Test
         @DisplayName("EnemigoBasico debe desactivarse luego de 1 impacto")
         void testBalaVsTanqueEnemigoBasico() {
-            TanqueEnemigo basico = new TanqueBasico(coordenada);
+            TanqueBridge basico = new TanqueBasicoFactory().crear(coordenada);
             colision.resolver(bala1, basico);
             assertFalse(bala1.estaActivo());
             assertFalse(basico.estaActivo());
@@ -125,7 +129,7 @@ class InterseccionesTest {
         @Test
         @DisplayName("EnemigoBlindado debe desactivarse luego de 3 impactos")
         void testBalaVsTanqueEnemigoBlindado() {
-            TanqueEnemigo blindado = new TanqueBlindado(coordenada);
+            TanqueBridge blindado = new TanqueBlindadoFactory().crear(coordenada);
             colision.resolver(bala1, blindado);
             assertFalse(bala1.estaActivo());
             assertTrue(blindado.estaActivo());

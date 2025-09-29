@@ -12,6 +12,7 @@ class TableroTest {
     private BloqueFactory fabricaLadrillo;
     private Bloque ladrillo;
     private Coordenada coordenada;
+    private TanqueBridge jugador;
 
     static class RelojFijo extends Reloj {
         private final long now;
@@ -32,15 +33,16 @@ class TableroTest {
         fabricaLadrillo = new BloqueLadrilloFactory();
         coordenada = new Coordenada(100, 100);
         ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
+        jugador = new TanqueJugadorFactory().crear(new Coordenada(100, 100));
     }
 
     @Test
     @DisplayName("Integración Tablero completo — bala vs tanque, bala vs bloque, bala vs base")
     void tableroColisionesIntegrado() {
         Tablero tablero = new Tablero();
-        Reloj reloj   = new TableroTest.RelojFijo(System.nanoTime());
+        Reloj reloj   = new RelojFijo(System.nanoTime());
 
-        TanqueEnemigo enemigo = new TanqueBasico(new Coordenada(300, 300));
+        TanqueBridge enemigo = new TanqueBasicoFactory().crear(new Coordenada(300, 300));
         tablero.colocar(enemigo);
 
         Bloque ladrillo2 = constructor.crearBloque(new Coordenada(320, 300), fabricaLadrillo);
@@ -74,7 +76,6 @@ class TableroTest {
         Tablero tablero = new Tablero();
         Reloj reloj = new RelojFijo(System.nanoTime());
 
-        TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
         tablero.colocar(ladrillo);
@@ -98,7 +99,6 @@ class TableroTest {
         Tablero tablero = new Tablero();
         Reloj reloj = new RelojFijo(System.nanoTime());
 
-        TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
         tablero.colocar(ladrillo);
@@ -121,7 +121,6 @@ class TableroTest {
         Tablero tablero = new Tablero();
         Reloj reloj = new RelojDtCero2();
 
-        TanqueJugador jugador = new TanqueJugador(new Coordenada(100, 100));
         tablero.colocar(jugador);
 
         tablero.colocar(ladrillo);
