@@ -12,7 +12,7 @@
 
 ## Integrantes
 - Mariana Lilen Pizzi
-- Macarena
+- Macarena Amigo 
 
 ## Nombre del grupo
 - Artilleras
