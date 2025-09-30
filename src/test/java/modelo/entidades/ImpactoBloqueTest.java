@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -10,13 +11,23 @@ import static org.junit.jupiter.api.Assertions.*;
 class ImpactoBloqueTest {
     private Coordenada coordenada;
     private Bala bala;
-    private BloqueLadrillo ladrillo;
+    private ConstructorDeBloques constructor;
+    private BloqueFactory fabricaLadrillo;
+    private BloqueFactory fabricaAcero;
+    private BloqueFactory fabricaAgua;
+    private BloqueFactory fabricaBosque;
+    private Bloque ladrillo;
 
     @BeforeEach
     void setUp() {
         coordenada = new Coordenada(0, 0);
-        bala = new Bala(coordenada, Direccion.ARRIBA, 1);
-        ladrillo = new BloqueLadrillo(coordenada);
+        bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
+        constructor = new ConstructorDeBloques();
+        fabricaLadrillo = new BloqueLadrilloFactory();
+        fabricaAcero = new BloqueAceroFactory();
+        fabricaAgua = new BloqueAguaFactory();
+        fabricaBosque = new BloqueBosqueFactory();
+        ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
     }
 
     @Test
@@ -29,7 +40,7 @@ class ImpactoBloqueTest {
     @Test
     @DisplayName("BloqueAcero: al impactar, debe destruir la bala y conservar el bloque")
     void testBloqueAceroImpactaConBala() {
-        BloqueAcero acero = new BloqueAcero(coordenada);
+        Bloque acero = constructor.crearBloque(coordenada, fabricaAcero);
         ImpactoBloque impacto = acero.reaccionarAlImpacto(bala);
         assertTrue(impacto.destruirBala);
         assertFalse(impacto.destruirBloque);
@@ -38,8 +49,17 @@ class ImpactoBloqueTest {
     @Test
     @DisplayName("BloqueAgua: al impactar, no debe destruir ni bala ni bloque")
     void testBloqueAguaImpactaConBala() {
-        BloqueAgua agua = new BloqueAgua(coordenada);
+        Bloque agua = constructor.crearBloque(coordenada, fabricaAgua);
         ImpactoBloque impacto = agua.reaccionarAlImpacto(bala);
+        assertFalse(impacto.destruirBala);
+        assertFalse(impacto.destruirBloque);
+    }
+
+    @Test
+    @DisplayName("BloqueBosque: al impactar, no debe destruir ni bala ni bloque")
+    void testBloqueBosuqeImpactaConBala() {
+        Bloque bosque = constructor.crearBloque(coordenada, fabricaBosque);
+        ImpactoBloque impacto = bosque.reaccionarAlImpacto(bala);
         assertFalse(impacto.destruirBala);
         assertFalse(impacto.destruirBloque);
     }

@@ -1,107 +1,76 @@
 package modelo.entidades;
 
-import modelo.excepciones.RegistroNuloError;
-import modelo.excepciones.RelojNuloError;
-import modelo.excepciones.TableroNuloError;
-import modelo.excepciones.TanqueNuloError;
-import modelo.interfaces.Movible;
-import modelo.interfaces.RegistroTablero;
+import modelo.excepciones.*;
+import modelo.interfaces.*;
 
-public class Bala extends Actor implements Movible {
+public class Bala extends Actor implements Movible, Actualizable, Colocable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
     private Direccion direccion;
     private int dano;
     private int velocidadPx;
-    private int velocidadXSeg;
-    private boolean detenidoEnAgua;
-    private boolean detenidoEnAcero;
-    private boolean detenidoEnLadrillo;
     private boolean activo;
-    private double dt;
+    private OrigenBala origen;
 
-    public Bala(Coordenada coordenada, Direccion direccion, int dano) {
+    public Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen) {
         super(coordenada, TAMANO);
         this.direccion = direccion;
         this.dano = dano;
         this.velocidadPx = 5;
-        this.velocidadXSeg = 380;
-        this.detenidoEnAgua = false;
-        this.detenidoEnAcero = true;
-        this.detenidoEnLadrillo = true;
         this.activo = true;
-        this.dt = 0;
+        this.origen = origen;
     }
 
-    public void actualizar(Tablero tablero, Reloj reloj) {
-        if (tablero == null) {
-            throw new TableroNuloError();
-        }
-        if (reloj == null) {
-            throw new RelojNuloError();
-        }
-        dt = reloj.milisDesdeUltimoAvance() / 1000;
-        mover();
-        //chequear colisiones y limites usando tablero/grilla
+    public boolean esJugador() {
+        return origen == OrigenBala.JUGADOR;
     }
 
-    @Override
-    public void mover() {
-        getCoordenada().trasladar(direccion.obtenerCoordenadaDeDireccion(), velocidadPx * dt);
-    }
-
-    public void herir(Tanque t) {
-        if (t == null) {
-            throw new TanqueNuloError();
-        }
-        t.recibirDano(dano);
+    public void herir(Destructible destructible) {
+       destructible.recibirDano(dano);
     }
 
     public void destruir() {
         this.activo = false;
     }
 
-    public int getDano(){
-        return dano;
-    }
-
-    public boolean getDetenidoEnAgua(){
-        return detenidoEnAgua;
-    }
-
-    public boolean getDetenidoEnAcero(){
-        return detenidoEnAcero;
-    }
-
-    public boolean getDetenidoEnLadrillo(){
-        return detenidoEnLadrillo;
-    }
-
     public boolean estaActivo() {
         return activo;
     }
 
-    @Override
-    public boolean bloqueadoPorAgua(){
-        return false;
+    public void mover(double dt) {
+        if (dt < 0) throw new NumeroInvalidoError("El tiempo no puede ser negativo");
+        direccion.mover(getCoordenada(), velocidadPx);
     }
 
     @Override
-    public boolean bloqueadoPorAcero(){
-        return true;
+    public void mover() {
+        mover(1.0);
     }
 
     @Override
-    public boolean bloqueadoPorLadrillo(){
-        return true;
-    }
-
-    @Override
-    public void aceptar(RegistroTablero registro) {
-        if (registro == null){
-            throw new RegistroNuloError();
+    public void actualizar(Reloj reloj) {
+        if (reloj == null) {
+            throw new RelojNuloError();
         }
-        registro.registrar(this);
+        double dt = reloj.milisDesdeUltimoAvance() / 1000;
+        mover(dt);
     }
 
+    @Override
+    public boolean permitePasoCon(TerrenoStrategy terreno) {
+        return terreno.permitePasoDe(this);
+    }
+
+    @Override
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
+        }
+        visitor.visitarBala(this);
+    }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
+    }
 }

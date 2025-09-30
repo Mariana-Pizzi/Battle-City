@@ -1,37 +1,35 @@
 package modelo.entidades;
 
-import modelo.excepciones.CeldaFueraRangoError;
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
-import modelo.interfaces.Entidad;
+import modelo.interfaces.Delimitable;
+
 
 public class Grilla {
+    public static final Coordenada COORDENADA = new Coordenada(0, 0);
+
     private int cantidadColumnas;
     private int cantidadFilas;
     private int tamanoCeldaPixeles;
+    private Tamano tamano;
 
     public Grilla() {
         this.cantidadColumnas = 40;
         this.cantidadFilas = 30;
         this.tamanoCeldaPixeles = 20;
+        this.tamano = new Tamano(cantidadColumnas * tamanoCeldaPixeles, cantidadFilas * tamanoCeldaPixeles);
     }
     // Devuelve true si la entidad esta completamente dentro de la grilla
-    public boolean entidadDentroDeLimites(Entidad e) {
-        return e.getCoordenada().getX() >= 0 &&
-                e.getCoordenada().getY() >= 0 &&
-                e.getCoordenada().getX() + e.getTamano().getAncho() <= cantidadColumnas * (double) tamanoCeldaPixeles &&
-                e.getCoordenada().getY() + e.getTamano().getLargo() <= cantidadFilas * (double) tamanoCeldaPixeles;
+    public boolean entidadDentroDeLimites(Delimitable e) {
+        Rect rect = e.delimitar();
+        Rect limites = new Rect(COORDENADA, tamano);
+        return rect.estaDentroDe(limites);
     }
 
-    public boolean dentroDeLimites(int fila, int columna) {
+    private boolean dentroDeLimites(int fila, int columna) {
         return fila >= 0 && columna >= 0 &&
                 fila < cantidadFilas && columna < cantidadColumnas;
     }
-
-    public boolean celdaDentroLimite(Celda celda) {
-        return celda != null && dentroDeLimites(celda.getFila(), celda.getColumna());
-    }
-
 
     //Devuelve un objeto Celda según la coordenada en la que se encuentre
     public Celda conversionCelda(double posicionX, double posicionY) {
@@ -44,24 +42,6 @@ public class Grilla {
             throw new CoordenadasFueraGrillaError("Coordenadas fuera de grilla");
         }
         return new Celda(fila, columna);
-    }
-
-    private void validarCelda(Celda celda) {
-        if(!celdaDentroLimite(celda)){
-            throw new CeldaFueraRangoError("Celda fuera de rango" + celda);
-        }
-    }
-
-    public int getTamanoCeldaPixeles(){
-        return tamanoCeldaPixeles;
-    }
-
-    public int getCantidadColumnas(){
-        return cantidadColumnas;
-    }
-
-    public int getCantidadFilas() {
-        return cantidadFilas;
     }
 
 }

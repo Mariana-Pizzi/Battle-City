@@ -8,24 +8,27 @@ import java.util.List;
 public class YABC {
 
     private CargadorNivelXML cargador;
-    private List<Jugador> jugadores;
     private List<Nivel> niveles;
+    private List<Jugador> jugadores;
     private Estado estado;
     private ModoJuego modo;
     private int indiceNivel;
 
     public YABC(ModoJuego modo) {
-        this.cargador = new CargadorNivelXML();
-        this.niveles = new ArrayList<Nivel>();
+        BloquesModulo bloques = new BloquesModulo();
+        PowerUpsModulo powerUps = new PowerUpsModulo();
+        NivelesConfig nivelesConfig = new NivelesConfig();
+        AppConfig app = new AppConfig(bloques, powerUps, nivelesConfig);
+        this.cargador = app.crearCargadorNiveles();
         this.estado = Estado.CORRIENDO;
         this.indiceNivel = 0;
         this.modo = modo;
         this.jugadores = new ArrayList<Jugador>(2);
-        cargarJugadore(modo);
-        cargador.cargarNivelesDesdeXML();
+        cargarJugadores(modo);
+        this.niveles = cargador.cargarNivelesDesdeXML();
     }
 
-    private void cargarJugadore(ModoJuego modo) {
+    private void cargarJugadores(ModoJuego modo) {
         for(int i = 1; i <= modo.getCantJugadores(); i++){
             Jugador j = new Jugador(i);
             jugadores.add(j);
@@ -40,16 +43,6 @@ public class YABC {
         nivel.iniciar(this.jugadores);
     }
 
-    public void iniciarJuego() {
-        this.niveles = cargador.getNivelesCargados();
-        for (Nivel nivel : niveles) {
-            iniciarNivel(indiceNivel);
-            if(nivel.nivelSuperado()) {
-                indiceNivel++;
-            }
-            actualizar(nivel);
-        }
-    }
 
     private void actualizar(Nivel nivel) {
         Estado e = nivel.verificarEstadoNivel();
@@ -60,4 +53,13 @@ public class YABC {
         }
     }
 
+    public void iniciarJuego() {
+        for (Nivel nivel : niveles) {
+            iniciarNivel(indiceNivel);
+            if(nivel.nivelSuperado()) {
+                indiceNivel++;
+            }
+            actualizar(nivel);
+        }
+    }
 }

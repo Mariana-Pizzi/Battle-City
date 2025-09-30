@@ -1,12 +1,13 @@
 package modelo.entidades;
 
 import modelo.excepciones.DanoNegativoError;
-import modelo.excepciones.RegistroNuloError;
+import modelo.excepciones.VisitorNuloError;
+import modelo.interfaces.Colocable;
 import modelo.interfaces.Destructible;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 
-public class Base implements Destructible, Entidad {
+public class Base implements Destructible, Entidad, Colocable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     private Coordenada coordenada;
@@ -45,10 +46,20 @@ public class Base implements Destructible, Entidad {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        if (registro == null) {
-            throw new RegistroNuloError();
+    public Rect delimitar() {
+        return new Rect(coordenada, tamano);
+    }
+
+    @Override
+    public void aceptar(Visitor visitor) {
+        if (visitor == null) {
+            throw new VisitorNuloError();
         }
-        registro.registrar(this);
+        visitor.visitarBase(this);
+    }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
     }
 }

@@ -1,21 +1,88 @@
 package modelo.entidades;
 
+import modelo.excepciones.VisitorNuloError;
+import modelo.interfaces.Colocable;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 
-public class Spawn implements Entidad {
-    public static final Tamano TAMANO = new Tamano(20,20);
+import java.util.Random;
+import java.util.function.Supplier;
 
-    private Coordenada coordenada;
-    private Tamano tamano;
-    private int contVentana;
+public class Spawn implements Entidad, Colocable {
+    private static final long DURACION_MS = 60_000_000_000L; // 60s = 1m
+    private static final int  LIMITE_TOTAL = 10;
+
+    private Random random;
+    private int totalPendientes;
+    private int generadoTotal;
     private long ventanaInicioNanos;
 
-    public Spawn(Coordenada coordenada) {
-        this.coordenada = coordenada;
+    public static final Tamano TAMANO = new Tamano(20,20);
+    private Coordenada coordenada;
+    private Tamano tamano;
+
+    public Spawn() {
+        this.coordenada = new Coordenada(0,0);
         this.tamano = TAMANO;
-        this.contVentana = 0;
-        this.ventanaInicioNanos = 0;
+        this.ventanaInicioNanos = 0L;
+        this.random = new Random();
+        this.totalPendientes = LIMITE_TOTAL;
+    }
+
+    public Spawn(int totalPendientes) {
+        this.coordenada = new Coordenada(0,0);
+        this.tamano = TAMANO;
+        this.ventanaInicioNanos = 0L;
+        this.random = new Random();
+        if(totalPendientes > LIMITE_TOTAL) {
+            this.totalPendientes = LIMITE_TOTAL;
+        } else {
+            this.totalPendientes = totalPendientes;
+        }
+    }
+
+    public boolean tienePendientes() {
+        return generadoTotal < totalPendientes;
+    }
+
+    public boolean ventanaActiva(long ahora) {
+        if (ventanaInicioNanos == 0L) {
+            ventanaInicioNanos = ahora;
+            return true;
+        }
+        return (ahora - ventanaInicioNanos) <= DURACION_MS;
+    }
+
+    private Supplier<TanqueBridge> elegirEnemigo(Coordenada spawnCoord) {
+        int pick = random.nextInt(4);
+        Coordenada coord = new Coordenada(spawnCoord.getX(), spawnCoord.getY());
+        return switch (pick) {
+            case 0 -> () -> new TanqueBasicoFactory().crear(coord);
+            case 1 -> () -> new TanqueRapidoFactory().crear(coord);
+            case 2 -> () -> new TanquePotenteFactory().crear(coord);
+            default -> () -> new TanqueBlindadoFactory().crear(coord);
+        };
+    }
+
+    private Coordenada coordEnBordeSuperior() {
+        int anchoMapa = 800;
+        int anchoTanque = TanqueBridge.TAMANO.getAncho();
+        int borde = anchoMapa - anchoTanque;
+        int x = random.nextInt(borde + 1);
+        int y = 0;
+        return new Coordenada(x, y);
+    }
+
+    public void tick(Reloj reloj, Tablero tablero) {
+        long ahora = reloj.tiempoActualNanos();
+        if(ventanaActiva(ahora) && generadoTotal < totalPendientes && tienePendientes()) {
+            Coordenada coord = coordEnBordeSuperior();
+            Supplier<TanqueBridge> enemigo = elegirEnemigo(coord);
+            TanqueBridge tanque = enemigo.get();
+
+            tablero.colocar(tanque);
+            generadoTotal++;
+        }
     }
 
     @Override
@@ -29,17 +96,21 @@ public class Spawn implements Entidad {
     }
 
     @Override
-    public void aceptar(RegistroTablero registro) {
-        registro.registrar(this);
+    public Rect delimitar() {
+        return new Rect(coordenada, tamano);
     }
 
-    public void intentarSpawnear(Tablero tablero, Reloj reloj, Runnable crearYRegistrarEnemigo) {
-        long ahora = reloj.tiempoActualNanos();
-        if (ventanaInicioNanos == 0 || (ahora - ventanaInicioNanos) > 60_000_000_000L) {
-            ventanaInicioNanos = ahora; contVentana = 0;
+    @Override
+    public void aceptar(Visitor visitor) {
+        if (visitor == null){
+            throw new VisitorNuloError();
         }
-        if (contVentana >= 10) return;
-        crearYRegistrarEnemigo.run();
-        contVentana++;
+        visitor.visitarSpawn(this);
     }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        aceptar(tablero);
+    }
+
 }

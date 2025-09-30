@@ -1,0 +1,47 @@
+package modelo.entidades;
+
+import modelo.interfaces.PowerUpFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+public class SistemaPowerUps {
+    public static final double PROBABILIDAD_APARICION = 0.2;
+
+    private PowerUp powerUpActual;
+    private Random random;
+    private Map<String, PowerUpFactory> registro;
+    private List<PowerUp> activos = new ArrayList<>();
+
+    public SistemaPowerUps() {
+        this.random = new Random();
+        this.powerUpActual = null;
+    }
+
+    private PowerUp crearPowerUpAleatorio() {
+        Coordenada coordenada = new Coordenada(random);
+        List<String> keys = new ArrayList<>(registro.keySet());
+        String k = keys.get(random.nextInt(keys.size()));
+        return registro.get(k).crear(coordenada);
+    }
+
+    public void resolverPowerUpVsJugador(Intersecciones intersecciones, Tablero tablero, Reloj reloj) {
+        for (TanqueBridge jugador : tablero.getTanquesJugadores()) {
+            if (jugador.estaActivo() && powerUpActual != null) {
+                if (intersecciones.intersecta(powerUpActual, jugador)) {
+                    powerUpActual.aplicar(jugador, tablero, reloj);
+                    powerUpActual = null; //esto porque no se si es uno por nivel o pueden ser varios por nivel ¿?
+                }
+            }
+        }
+    }
+
+    public void intentarDropearPowerUp() {
+        if (powerUpActual == null && random.nextDouble() < PROBABILIDAD_APARICION) {
+            powerUpActual = crearPowerUpAleatorio();
+        }
+    }
+
+}

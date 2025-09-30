@@ -3,7 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
 import modelo.interfaces.Entidad;
-import modelo.interfaces.RegistroTablero;
+import modelo.interfaces.Visitor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -36,7 +36,12 @@ class GrillaTest {
         }
 
         @Override
-        public void aceptar(RegistroTablero registro) {}
+        public void aceptar(Visitor visitor) {}
+
+        @Override
+        public Rect delimitar(){
+            return new Rect(coordenada, tamano);
+        }
     }
 
     @BeforeEach
@@ -118,61 +123,5 @@ class GrillaTest {
             assertThrows(CoordenadasFueraGrillaError.class, () -> grilla.conversionCelda(0, FILAS * TAMANO));
         }
 
-    }
-
-    @Nested
-    class CeldaDentroDeLimite {
-        @Test
-        void testCeldaDentroLimiteDebeSerTrueEnBordesValidos() {
-            assertTrue(grilla.celdaDentroLimite(new Celda(0, 0)));
-        }
-
-        @Test
-        void testCeldaBordeDentroLimiteDebeSerTrueEnBordesValidos() {
-            assertTrue(grilla.celdaDentroLimite(new Celda(FILAS - 1, COLS - 1)));
-        }
-
-        @Test
-        void testCeldaFueraPorDerechaDebeSerFalse() {
-            assertFalse(grilla.celdaDentroLimite(new Celda(0, COLS)));
-        }
-
-        @Test
-        void testCeldaFueraPorAbajoDebeSerFalse() {
-            assertFalse(grilla.celdaDentroLimite(new Celda(FILAS, 0)));
-        }
-    }
-
-    @Nested
-    class DentroDeLimitesIndices {
-        @Test
-        void testDentroLimiteDebeSerTrue() {
-            assertTrue(grilla.dentroDeLimites(0, 0));
-        }
-
-        @Test
-        void testBordeDentroLimiteDebeSerTrue() {
-            assertTrue(grilla.dentroDeLimites(FILAS - 1, COLS - 1));
-        }
-
-        @Test
-        void testFilaNegativaDebeSerFalse() {
-            assertFalse(grilla.dentroDeLimites(-1, 0));
-        }
-
-        @Test
-        void testColumnaNegativaDebeSerFalse() {
-            assertFalse(grilla.dentroDeLimites(1, -2));
-        }
-
-        @Test
-        void testLimiteSePasaPorAbajoDebeSerFalse() {
-            assertFalse(grilla.dentroDeLimites(FILAS, 0));
-        }
-
-        @Test
-        void testLimiteSePasaPorDerechaDebeSerFalse() {
-            assertFalse(grilla.dentroDeLimites(0, COLS));
-        }
     }
 }

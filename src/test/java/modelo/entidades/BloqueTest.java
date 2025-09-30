@@ -1,70 +1,78 @@
 package modelo.entidades;
 
+import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import modelo.entidades.TanqueTest;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class BloqueTest {
     private Coordenada coordenada;
-    private Tanque tanque;
+    private TanqueBridge tanque;
     private Bala bala;
+    private ConstructorDeBloques constructor;
+    private BloqueFactory fabricaLadrillo;
+    private BloqueFactory fabricaAcero;
+    private BloqueFactory fabricaAgua;
+    private BloqueFactory fabricaBosque;
+    private Bloque ladrillo;
+    private Bloque acero;
+    private Bloque agua;
+    private Bloque bosque;
+
+    private TanqueBridge nuevoTanque(Coordenada c, int vida) {
+        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest());
+    }
 
     @BeforeEach
     void setUp() {
-        coordenada = new Coordenada(10, 20);
-        tanque = new TanqueTest.TanquePrueba(coordenada, 1);
-        bala = new Bala(coordenada, Direccion.ARRIBA, 1);
+        coordenada = new Coordenada(10, 2);
+        tanque = nuevoTanque(coordenada, 1);
+        bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
+        constructor = new ConstructorDeBloques();
+        fabricaLadrillo = new BloqueLadrilloFactory();
+        fabricaAcero   = new BloqueAceroFactory();
+        fabricaAgua    = new BloqueAguaFactory();
+        fabricaBosque  = new BloqueBosqueFactory();
+        ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
+        acero    = constructor.crearBloque(coordenada, fabricaAcero);
+        agua     = constructor.crearBloque(coordenada, fabricaAgua);
+        bosque   = constructor.crearBloque(coordenada, fabricaBosque);
     }
 
     @Test
     void testAguaBloqueaPasoATanque() {
-        BloqueAgua agua = new BloqueAgua(coordenada);
-        assertTrue(agua.bloqueaPasoDe(tanque));
+        assertFalse(agua.permitePasoDe(tanque));
     }
 
     @Test
     void testAguaDejaPasaABala() {
-        BloqueAgua agua = new BloqueAgua(coordenada);
-        assertFalse(agua.bloqueaPasoDe(bala));
+        assertTrue(agua.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaABala() {
-        BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.bloqueaPasoDe(bala));
+        assertTrue(bosque.permitePasoDe(bala));
     }
 
     @Test
     void testBosqueDejaPasaATanque() {
-        BloqueBosque bosque = new BloqueBosque(coordenada);
-        assertFalse(bosque.bloqueaPasoDe(tanque));
+        assertTrue(bosque.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoATanque() {
-        BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.bloqueaPasoDe(tanque));
+        assertFalse(acero.permitePasoDe(tanque));
     }
 
     @Test
     void testAceroBloqueaPasoABala() {
-        BloqueAcero acero = new BloqueAcero(coordenada);
-        assertTrue(acero.bloqueaPasoDe(bala));
+        assertFalse(acero.permitePasoDe(bala));
     }
 
     @Test
     void testLadrilloBloqueaPasoATanque() {
-        BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
-        assertTrue(ladrillo.bloqueaPasoDe(tanque));
-    }
-
-    @Test
-    void testLadrilloDejaPasarATanqueLuegoDeDestruirse() {
-        BloqueLadrillo ladrillo = new BloqueLadrillo(coordenada);
-        ladrillo.recibirDano(3);
-        assertFalse(ladrillo.bloqueaPasoDe(tanque));
+        assertFalse(ladrillo.permitePasoDe(tanque));
     }
 
 }
