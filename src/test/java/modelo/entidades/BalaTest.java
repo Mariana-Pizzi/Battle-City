@@ -25,7 +25,7 @@ class BalaTest {
     }
 
     private TanqueBridge nuevoTanque(int vida) {
-        return new TanqueBridge(coordenada, vida, 2, 1, new ControlTest());
+        return new TanqueBridge(coordenada, vida, 2, 1, new ControlTest(), "prueba");
     }
 
     @BeforeEach

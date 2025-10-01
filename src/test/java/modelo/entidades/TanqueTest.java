@@ -50,7 +50,7 @@ class TanqueTest {
 
     @BeforeEach
     void setUp() {
-        tanque = new TanqueBridge(new Coordenada(10, 5), 3, 2, 1, new ControlPrueba());
+        tanque = new TanqueBridge(new Coordenada(10, 5), 3, 2, 1, new ControlPrueba(), "test");
     }
 
     @Test

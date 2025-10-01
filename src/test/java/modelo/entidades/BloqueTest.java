@@ -21,7 +21,7 @@ class BloqueTest {
     private Bloque bosque;
 
     private TanqueBridge nuevoTanque(Coordenada c, int vida) {
-        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest());
+        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest(), "test");
     }
 
     @BeforeEach

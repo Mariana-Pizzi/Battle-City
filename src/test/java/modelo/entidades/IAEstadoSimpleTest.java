@@ -37,7 +37,7 @@ class IAEstadoSimpleTest {
 
     private TanqueBridge enemigoCon(int vida, int vel, int fuerza, long cooldownMs) {
         ControlEnemigo control = new ControlEnemigo(new Movimiento(), new Disparo(cooldownMs), ia);
-        return new TanqueBridge(new Coordenada(100, 100), vida, vel, fuerza, control);
+        return new TanqueBridge(new Coordenada(100, 100), vida, vel, fuerza, control, "enemigo");
     }
 
     @Test
