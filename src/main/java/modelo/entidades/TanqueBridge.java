@@ -11,13 +11,14 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     private int fuerzaDisparo;
     private int vida;
     private boolean activo;
+    private String spriteKey;
 
     private Bala balaActiva;
     private Bala disparoPendiente;
 
     private final ControlTanque control;
 
-    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control) {
+    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey) {
         super(coord, TAMANO);
         this.vida = vida;
         this.control = control;
@@ -26,6 +27,7 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
         this.fuerzaDisparo = fuerzaDisparo;
         this.activo = true;
         this.balaActiva = null;
+        this.spriteKey = spriteKey;
     }
 
     public Direccion getDireccion() { return direccion; }
@@ -41,6 +43,10 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
 
     void mejorarDisparo(int fuerza) {
         this.fuerzaDisparo = fuerza;
+    }
+
+    public String getSpriteKey() {
+        return spriteKey;
     }
 
     @Override
