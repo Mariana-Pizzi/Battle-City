@@ -2,8 +2,8 @@
 <levelConfig gameName="BattleCity" version="1.0" levelIndex="1" name="Level 1">
     <level width="800" height="600" cols="40" rows="30">
         <players>
-            <player id="player1" x="370" y="30"/>
-            <player id="player2" x="370" y="570"/>
+            <player id="player1" x="370" y="50"/>
+            <player id="player2" x="370" y="550"/>
         </players>
         <enemies>
             <enemy id="enemy0_0" type="fastEnemy" x="10" y="10"/>
@@ -26,9 +26,10 @@
             <enemy id="enemy29_39" type="fastEnemy" x="790" y="590"/>
         </enemies>
         <staticObjects>
-            <staticObject type="steelBlock" x="330" y="10"/>
-            <staticObject type="steelBlock" x="410" y="10"/>
             <staticObject type="steelBlock" x="330" y="30"/>
+            <staticObject type="steelBlock" x="350" y="30"/>
+            <staticObject type="steelBlock" x="370" y="30"/>
+            <staticObject type="steelBlock" x="390" y="30"/>
             <staticObject type="steelBlock" x="410" y="30"/>
             <staticObject type="forestBlock" x="610" y="30"/>
             <staticObject type="forestBlock" x="630" y="30"/>
@@ -101,11 +102,11 @@
             <staticObject type="forestBlock" x="130" y="130"/>
             <staticObject type="forestBlock" x="290" y="130"/>
             <staticObject type="forestBlock" x="310" y="130"/>
-            <staticObject type="steelBlock" x="330" y="130"/>
+            <staticObject type="forestBlock" x="330" y="130"/>
             <staticObject type="forestBlock" x="350" y="130"/>
             <staticObject type="forestBlock" x="370" y="130"/>
             <staticObject type="forestBlock" x="390" y="130"/>
-            <staticObject type="steelBlock" x="410" y="130"/>
+            <staticObject type="forestBlock" x="410" y="130"/>
             <staticObject type="forestBlock" x="430" y="130"/>
             <staticObject type="forestBlock" x="450" y="130"/>
             <staticObject type="forestBlock" x="570" y="130"/>
@@ -310,11 +311,11 @@
             <staticObject type="forestBlock" x="190" y="470"/>
             <staticObject type="forestBlock" x="290" y="470"/>
             <staticObject type="forestBlock" x="310" y="470"/>
-            <staticObject type="steelBlock" x="330" y="470"/>
+            <staticObject type="forestBlock" x="330" y="470"/>
             <staticObject type="forestBlock" x="350" y="470"/>
             <staticObject type="forestBlock" x="370" y="470"/>
             <staticObject type="forestBlock" x="390" y="470"/>
-            <staticObject type="steelBlock" x="410" y="470"/>
+            <staticObject type="forestBlock" x="410" y="470"/>
             <staticObject type="forestBlock" x="430" y="470"/>
             <staticObject type="forestBlock" x="450" y="470"/>
             <staticObject type="forestBlock" x="550" y="470"/>
@@ -386,9 +387,10 @@
             <staticObject type="waterBlock" x="410" y="550"/>
             <staticObject type="forestBlock" x="670" y="550"/>
             <staticObject type="steelBlock" x="330" y="570"/>
+            <staticObject type="steelBlock" x="350" y="570"/>
+            <staticObject type="steelBlock" x="370" y="570"/>
+            <staticObject type="steelBlock" x="390" y="570"/>
             <staticObject type="steelBlock" x="410" y="570"/>
-            <staticObject type="steelBlock" x="330" y="590"/>
-            <staticObject type="steelBlock" x="410" y="590"/>
         </staticObjects>
     </level>
 </levelConfig>
