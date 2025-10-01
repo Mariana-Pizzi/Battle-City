@@ -25,7 +25,7 @@ public class ControlJugador implements ControlTanque {
     @Override
     public void mover(TanqueBridge tanque){
         if (defensa.puedeMoverse()) {
-            movimiento.mover(tanque.getCoordenada(), tanque.getDireccion(), tanque.getVelocidadPx());
+            movimiento.mover(tanque);
         }
     }
 

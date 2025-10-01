@@ -12,6 +12,7 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     private int vida;
     private boolean activo;
     private String spriteKey;
+    private Coordenada coordenadaFutura;
 
     private Bala balaActiva;
     private Bala disparoPendiente;
@@ -47,6 +48,21 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
 
     public String getSpriteKey() {
         return spriteKey;
+    }
+
+    public void solicitarMovimiento(Coordenada coordenadaFutura) {
+        if (!estaActivo()) return;
+        this.coordenadaFutura = coordenadaFutura;
+    }
+
+    public void solicitarMovimiento() {
+        solicitarMovimiento(direccion.comoVectorUnitario());
+    }
+
+    public Coordenada consumirMovimientoPendiente() {
+        Coordenada c = coordenadaFutura;
+        coordenadaFutura = null;
+        return c;
     }
 
     @Override

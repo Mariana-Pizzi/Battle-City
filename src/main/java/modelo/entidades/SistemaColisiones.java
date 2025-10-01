@@ -82,7 +82,44 @@ public class SistemaColisiones {
         }
     }
 
+    private void aplicarMovimientosPendientes(Tablero tablero) {
+        List<TanqueBridge> tanquesTotales = new ArrayList<>();
+        List<TanqueBridge> te = tablero.getEnemigos();
+        List<TanqueBridge> tj = tablero.getTanquesJugadores();
+        tanquesTotales.addAll(te);
+        tanquesTotales.addAll(tj);
+        for (TanqueBridge t : tanquesTotales) {
+            if (!t.estaActivo()) continue;
+            Coordenada d = t.consumirMovimientoPendiente();
+            if (d != null) moverSiSePuede(tablero, t, d);
+        }
 
+    }
+
+    private void moverSiSePuede(Tablero tablero, TanqueBridge t, Coordenada d) {
+        double vel = t.getVelocidadPx();
+
+        if (puedeAvanzar(tablero, t, d)) {
+            t.getCoordenada().trasladar((int) d.getX(), (int) d.getY(), vel);
+            return;
+        }
+    }
+
+    private boolean puedeAvanzar(Tablero tablero, TanqueBridge t, Coordenada d) {
+        if (d == null) return true;
+
+        double vel = t.getVelocidadPx();
+        double nx = t.getCoordenada().getX() + d.getX() * vel;
+        double ny = t.getCoordenada().getY() + d.getY() * vel;
+
+        Rect rectFuturo = new Rect(new Coordenada(nx, ny), t.getTamano());
+
+        for (Bloque b : tablero.getBloques()) {
+            if (!rectFuturo.intersecta(b.delimitar())) continue;
+            if (!intersecciones.resolver(b, t)) return false;
+        }
+        return true;
+    }
 
     public void resolverColisiones(Tablero tablero, Reloj reloj) {
         balas = tablero.getBalas();
@@ -92,6 +129,7 @@ public class SistemaColisiones {
         resolverBalaVsJugador(tablero);
         resolverBalaVsBase(tablero);
 
+        aplicarMovimientosPendientes(tablero);
         powerUps.resolverPowerUpVsJugador(intersecciones, tablero, reloj);
     }
 }

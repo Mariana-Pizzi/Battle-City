@@ -39,20 +39,6 @@ public class Intersecciones implements ResolucionColisiones {
             bloque.destruir();
         }
     }
-    /*
-    @Override
-    public void resolver(Bala bala, TanqueBridge enemigo) {
-        if (bala == null) {
-            throw new BalaNulaError();
-        }
-        if(enemigo == null) {
-            throw new TanqueNuloError();
-        }
-        bala.herir(enemigo);
-        bala.destruir();
-    }
-
-     */
 
     @Override
     public void resolver(Bala bala, TanqueBridge tanque) {

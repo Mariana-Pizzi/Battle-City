@@ -1,8 +1,7 @@
 package modelo.interfaces;
 
-import modelo.entidades.Coordenada;
-import modelo.entidades.Direccion;
+import modelo.entidades.TanqueBridge;
 
 public interface ComportamientoMovimiento {
-    void mover(Coordenada coordenada, Direccion direccion, int velocidadPx);
+    void mover(TanqueBridge tanque);
 }

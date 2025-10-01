@@ -27,4 +27,8 @@ public enum Direccion {
     public int getValorEnY() {
         return valorEnY;
     }
+
+    public Coordenada comoVectorUnitario() {
+        return new Coordenada(valorEnX, valorEnY);
+    }
 }
