@@ -18,6 +18,12 @@ public class Coordenada {
         this.y = y;
     }
 
+    public Coordenada esquinaDesdeCentro() {
+        double centroX = 20 / 2.0;
+        double centroY = 20 / 2.0;
+        return new Coordenada(x - centroX, y - centroY);
+    }
+
     public boolean estaEnMismoLugar(Coordenada otraCoordenada) {
         if (otraCoordenada == null) {
             throw new CoordenadaNulaError();

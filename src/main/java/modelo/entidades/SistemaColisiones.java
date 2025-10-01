@@ -114,6 +114,8 @@ public class SistemaColisiones {
 
         Rect rectFuturo = new Rect(new Coordenada(nx, ny), t.getTamano());
 
+        if(!tablero.dentroDeLimites(rectFuturo)) return false;
+
         for (Bloque b : tablero.getBloques()) {
             if (!rectFuturo.intersecta(b.delimitar())) continue;
             if (!intersecciones.resolver(b, t)) return false;

@@ -1,8 +1,9 @@
 package modelo.entidades;
 
 import modelo.excepciones.RectNullError;
+import modelo.interfaces.Delimitable;
 
-public class Rect {
+public class Rect implements Delimitable {
     private double x;
     private double y;
     private double largo;
@@ -34,4 +35,7 @@ public class Rect {
                 this.x + this.ancho <= limite.x + limite.ancho &&
                 this.y + this.largo <= limite.y + limite.largo;
     }
+
+    @Override
+    public Rect delimitar() { return this; }
 }

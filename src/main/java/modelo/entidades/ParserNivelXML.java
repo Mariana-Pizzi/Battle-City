@@ -21,11 +21,6 @@ public class ParserNivelXML implements ParseableXML {
         this.constructor = new ConstructorDeBloques();
     }
 
-    private Bloque crearBloque(String tipoBloque, Coordenada coordenada) {
-        BloqueFactory fabrica = this.fabricaPorTipo.get(tipoBloque);
-        return constructor.crearBloque(coordenada, fabrica);
-    }
-
     @Override
     public Nivel parse(InputStream xmlBytes) {
         try {
@@ -82,7 +77,7 @@ public class ParserNivelXML implements ParseableXML {
             Element p = (Element) ns.item(i);
             int x = attrInt(p, "x");
             int y = attrInt(p, "y");
-            Coordenada coord = new Coordenada(x, y);
+            Coordenada coord = new Coordenada(x, y).esquinaDesdeCentro();
             TanqueBridge tj = new TanqueJugadorFactory().crear(coord);
             out.add(tj);
         }
@@ -107,7 +102,7 @@ public class ParserNivelXML implements ParseableXML {
             int x = attrInt(e, "x");
             int y = attrInt(e, "y");
             String type = e.getAttribute("type");
-            Coordenada coordenada = new Coordenada(x, y);
+            Coordenada coordenada = new Coordenada(x, y).esquinaDesdeCentro();
 
             switch (type) {
                 case "regularEnemy" -> out.eBasico.add(new TanqueBasicoFactory().crear(coordenada));
@@ -138,10 +133,10 @@ public class ParserNivelXML implements ParseableXML {
             String type = s.getAttribute("type");
 
             if ("baseBlock".equals(type)) {
-                out.base = new Base(new Coordenada(x, y));
+                out.base = new Base(new Coordenada(x, y).esquinaDesdeCentro());
             } else {
                 BloqueFactory fabrica =fabricaPorTipo.get(type);
-                out.bloques.add(constructor.crearBloque(new Coordenada(x, y), fabrica));
+                out.bloques.add(constructor.crearBloque(new Coordenada(x, y).esquinaDesdeCentro(), fabrica));
             }
         }
         return out;

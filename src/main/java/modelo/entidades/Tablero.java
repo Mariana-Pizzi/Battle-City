@@ -86,6 +86,10 @@ public class Tablero implements Visitor, Actualizable {
         }
     }
 
+    public boolean dentroDeLimites(Rect rect) {
+        return grilla.entidadDentroDeLimites(rect);
+    }
+
     @Override
     public void actualizar(Reloj reloj) {
         if (reloj == null) {
