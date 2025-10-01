@@ -25,6 +25,10 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
         return origen == OrigenBala.JUGADOR;
     }
 
+    public boolean esMismoEquipo(TanqueBridge tanque) {
+        return tanque.getOrigenBala() == origen;
+    }
+
     public void herir(Destructible destructible) {
        destructible.recibirDano(dano);
     }

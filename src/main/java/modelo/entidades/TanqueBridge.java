@@ -110,8 +110,14 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     public void hacerInvulnerable(long ms, Reloj r) {
         control.hacerInvulnerable(ms, r);
     }
-    public void congelar(Reloj r) {
-        control.congelar(r);
+
+    public void recibirImpacto(Bala bala, Reloj r){
+        if(bala.esMismoEquipo(this)){
+            control.congelar(r);
+        } else {
+            bala.herir(this);
+        }
+        bala.destruir();
     }
 
     @Override

@@ -48,12 +48,7 @@ public class Intersecciones implements ResolucionColisiones {
         if(tanque == null) {
             throw new TanqueNuloError();
         }
-        if (bala.esJugador() && tanque.getOrigenBala() == OrigenBala.JUGADOR) {
-            tanque.congelar(relojActual);
-        } else {
-            bala.herir(tanque);
-        }
-        bala.destruir();
+        tanque.recibirImpacto(bala, relojActual);
     }
 
     @Override
