@@ -20,4 +20,9 @@ public class BloqueLadrilloFactory implements BloqueFactory {
     public ImpactoStrategy crearImpacto() {
         return new ImpactoConResistencia();
     }
+
+    @Override
+    public String tipoSprite() {
+        return "brickBlock";
+    }
 }

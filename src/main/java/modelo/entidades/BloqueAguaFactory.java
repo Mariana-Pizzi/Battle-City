@@ -15,4 +15,8 @@ public class BloqueAguaFactory implements BloqueFactory {
     public ImpactoStrategy crearImpacto() {
         return new ImpactoPasante();
     }
+    @Override
+    public String tipoSprite() {
+        return "waterBlock";
+    }
 }

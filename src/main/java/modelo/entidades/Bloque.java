@@ -14,14 +14,16 @@ public class Bloque implements Entidad, Colocable, Destructible {
     private TerrenoStrategy terreno;
     private ResistenciaStrategy resistencia;
     private ImpactoStrategy impacto;
+    private String spriteKey;
 
-    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto) {
+    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, String spriteKey) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.destruido = false;
         this.terreno = terreno;
         this.resistencia = resistencia;
         this.impacto = impacto;
+        this.spriteKey = spriteKey;
     }
 
     public boolean permitePasoDe(Transitable transitable) {
@@ -74,5 +76,9 @@ public class Bloque implements Entidad, Colocable, Destructible {
     @Override
     public void colocarEn(Tablero tablero) {
         aceptar(tablero);
+    }
+
+    public String getSpriteKey() {
+        return spriteKey;
     }
 }

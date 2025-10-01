@@ -18,4 +18,8 @@ public class BloqueAceroFactory implements BloqueFactory {
     public ImpactoStrategy crearImpacto() {
         return new ImpactoIndestructible();
     }
+    @Override
+    public String tipoSprite() {
+        return "steelBlock";
+    }
 }

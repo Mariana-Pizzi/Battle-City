@@ -18,4 +18,8 @@ public class BloqueBosqueFactory implements BloqueFactory {
     public ImpactoStrategy crearImpacto() {
         return new ImpactoPasante();
     }
+    @Override
+    public String tipoSprite() {
+        return "forestBlock";
+    }
 }

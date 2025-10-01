@@ -80,6 +80,10 @@ public class Nivel implements Actualizable {
         return estado;
     }
 
+    public Tablero getTablero() {
+        return tablero;
+    }
+
     @Override
     public void actualizar(Reloj reloj) {
         if (reloj == null) {
