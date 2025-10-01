@@ -17,4 +17,14 @@ public enum Direccion {
     public void mover(Coordenada coordenada, double velocidadPx) {
         coordenada.trasladar(valorEnX, valorEnY, velocidadPx);
     }
+
+    public boolean esHorizontal() { return valorEnY == 0; }
+    public boolean esVertical()   { return valorEnX == 0; }
+
+    public int getValorEnX() {
+        return valorEnX;
+    }
+    public int getValorEnY() {
+        return valorEnY;
+    }
 }

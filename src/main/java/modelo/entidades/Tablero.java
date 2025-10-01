@@ -92,15 +92,12 @@ public class Tablero implements Visitor, Actualizable {
             throw new RelojNuloError();
         }
 
-        registrarNuevasBalas();
         sistemaColisiones.prepararTick(reloj);
-        sistemaColisiones.resolverColisiones(this, reloj);
 
         for (TanqueBridge tj : jugadores) {
             if (tj.estaActivo()) {
                 tj.actualizar(reloj);
             }
-            //tj.prepararTick(reloj);
         }
 
         for (TanqueBridge e : enemigos) {
@@ -109,11 +106,15 @@ public class Tablero implements Visitor, Actualizable {
             }
         }
 
+        registrarNuevasBalas();
         for (Bala b : balas) {
             if (b.estaActivo()) {
                 b.actualizar(reloj);
             }
         }
+
+        sistemaColisiones.resolverColisiones(this, reloj);
+
         eliminarBalaFuera();
     }
 

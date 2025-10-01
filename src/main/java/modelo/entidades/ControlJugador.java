@@ -19,6 +19,7 @@ public class ControlJugador implements ControlTanque {
     @Override
     public void prepararTick(Reloj reloj) {
         defensa.prepararTick(reloj);
+        disparo.prepararTick(reloj);
     }
 
     @Override

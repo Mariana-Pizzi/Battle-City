@@ -16,12 +16,12 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
         super(coordenada, TAMANO);
         this.direccion = direccion;
         this.dano = dano;
-        this.velocidadPx = 5;
+        this.velocidadPx = 250;
         this.activo = true;
         this.origen = origen;
     }
 
-    public boolean esJugador() {
+    public boolean esJugador() { //comparar que sean del mismo origen, si es jugador -> congela, enemigo -> no hiere
         return origen == OrigenBala.JUGADOR;
     }
 
@@ -39,7 +39,8 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
 
     public void mover(double dt) {
         if (dt < 0) throw new NumeroInvalidoError("El tiempo no puede ser negativo");
-        direccion.mover(getCoordenada(), velocidadPx);
+        double velocidad = velocidadPx * dt;
+        direccion.mover(getCoordenada(), velocidad);
     }
 
     @Override
