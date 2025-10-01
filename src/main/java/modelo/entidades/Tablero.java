@@ -66,6 +66,7 @@ public class Tablero implements Visitor, Actualizable {
             Bala b = balaIt.next();
             if (!grilla.entidadDentroDeLimites(b)) {
                 b.destruir();
+                balaIt.remove();
             }
         }
     }

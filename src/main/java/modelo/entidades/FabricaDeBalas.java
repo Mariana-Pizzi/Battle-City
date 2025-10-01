@@ -1,6 +1,8 @@
 package modelo.entidades;
 
 public class FabricaDeBalas {
+    private static final int TABLERO_ANCHO = 800;
+    private static final int TABLERO_ALTO = 600;
     public static final Tamano TAMANO_BALA = new Tamano(6, 6);
 
     public Bala crearDesde(TanqueBridge tanque) {
@@ -25,6 +27,11 @@ public class FabricaDeBalas {
         double by = d.esVertical()
                 ? ty + (d.getValorEnY() > 0 ? th : -bh)
                 : ty + (th - bh) / 2.0;
+
+        double maxX = TABLERO_ANCHO - bw;
+        double maxY = TABLERO_ALTO - bh;
+        bx = Math.max(0, Math.min(bx, maxX));
+        by = Math.max(0, Math.min(by, maxY));
 
         Coordenada inicio = new Coordenada(bx, by);
         return new Bala(inicio, d, tanque.getFuerzaDisparo(), tanque.getOrigenBala());
