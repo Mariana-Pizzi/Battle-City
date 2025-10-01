@@ -117,6 +117,7 @@ public class SistemaColisiones {
         if(!tablero.dentroDeLimites(rectFuturo)) return false;
 
         for (Bloque b : tablero.getBloques()) {
+            if (b.estaDestruido()) continue;
             if (!rectFuturo.intersecta(b.delimitar())) continue;
             if (!intersecciones.resolver(b, t)) return false;
         }
