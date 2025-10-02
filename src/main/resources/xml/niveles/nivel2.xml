@@ -6,32 +6,11 @@
             <player id="player2" x="150" y="310"/>
         </players>
         <enemies>
-            <enemy id="enemy0_1" type="powerfulEnemy" x="30" y="10"/>
-            <enemy id="enemy0_38" type="powerfulEnemy" x="770" y="10"/>
-            <enemy id="enemy1_4" type="regularEnemy" x="90" y="30"/>
-            <enemy id="enemy1_19" type="fastEnemy" x="390" y="30"/>
-            <enemy id="enemy2_24" type="powerfulEnemy" x="490" y="50"/>
-            <enemy id="enemy3_19" type="powerfulEnemy" x="390" y="70"/>
-            <enemy id="enemy4_0" type="regularEnemy" x="10" y="90"/>
-            <enemy id="enemy5_9" type="heavyEnemy" x="190" y="110"/>
-            <enemy id="enemy5_30" type="regularEnemy" x="610" y="110"/>
-            <enemy id="enemy7_15" type="regularEnemy" x="310" y="150"/>
-            <enemy id="enemy9_27" type="regularEnemy" x="550" y="190"/>
-            <enemy id="enemy9_38" type="powerfulEnemy" x="770" y="190"/>
-            <enemy id="enemy14_31" type="regularEnemy" x="630" y="290"/>
-            <enemy id="enemy15_36" type="heavyEnemy" x="730" y="310"/>
-            <enemy id="enemy19_14" type="regularEnemy" x="290" y="390"/>
-            <enemy id="enemy20_3" type="fastEnemy" x="70" y="410"/>
-            <enemy id="enemy20_27" type="regularEnemy" x="550" y="410"/>
-            <enemy id="enemy21_19" type="regularEnemy" x="390" y="430"/>
-            <enemy id="enemy24_1" type="powerfulEnemy" x="30" y="490"/>
-            <enemy id="enemy25_23" type="fastEnemy" x="470" y="510"/>
-            <enemy id="enemy26_16" type="powerfulEnemy" x="330" y="530"/>
-            <enemy id="enemy26_29" type="regularEnemy" x="590" y="530"/>
-            <enemy id="enemy27_2" type="regularEnemy" x="50" y="550"/>
-            <enemy id="enemy28_19" type="heavyEnemy" x="390" y="570"/>
-            <enemy id="enemy28_39" type="fastEnemy" x="790" y="570"/>
-            <enemy id="enemy29_31" type="powerfulEnemy" x="630" y="590"/>
+            <enemy id="enemy6_15" type="fastEnemy" x="310" y="130"/>
+            <enemy id="enemy8_28" type="powerfulEnemy" x="570" y="170"/>
+            <enemy id="enemy16_29" type="powerfulEnemy" x="590" y="330"/>
+            <enemy id="enemy20_12" type="heavyEnemy" x="250" y="410"/>
+            <enemy id="enemy23_19" type="fastEnemy" x="390" y="470"/>
         </enemies>
         <staticObjects>
             <staticObject type="forestBlock" x="50" y="50"/>

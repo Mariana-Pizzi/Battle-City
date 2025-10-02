@@ -6,24 +6,11 @@
             <player id="player2" x="370" y="550"/>
         </players>
         <enemies>
-            <enemy id="enemy0_0" type="fastEnemy" x="10" y="10"/>
-            <enemy id="enemy0_39" type="fastEnemy" x="790" y="10"/>
-            <enemy id="enemy4_5" type="regularEnemy" x="110" y="90"/>
-            <enemy id="enemy5_31" type="regularEnemy" x="630" y="110"/>
-            <enemy id="enemy13_0" type="powerfulEnemy" x="10" y="270"/>
-            <enemy id="enemy13_2" type="powerfulEnemy" x="50" y="270"/>
-            <enemy id="enemy13_37" type="powerfulEnemy" x="750" y="270"/>
-            <enemy id="enemy13_39" type="powerfulEnemy" x="790" y="270"/>
-            <enemy id="enemy14_1" type="heavyEnemy" x="30" y="290"/>
-            <enemy id="enemy14_38" type="heavyEnemy" x="770" y="290"/>
-            <enemy id="enemy15_0" type="powerfulEnemy" x="10" y="310"/>
-            <enemy id="enemy15_2" type="powerfulEnemy" x="50" y="310"/>
-            <enemy id="enemy15_37" type="powerfulEnemy" x="750" y="310"/>
-            <enemy id="enemy15_39" type="powerfulEnemy" x="790" y="310"/>
-            <enemy id="enemy24_31" type="regularEnemy" x="630" y="490"/>
-            <enemy id="enemy25_6" type="regularEnemy" x="130" y="510"/>
-            <enemy id="enemy29_0" type="fastEnemy" x="10" y="590"/>
-            <enemy id="enemy29_39" type="fastEnemy" x="790" y="590"/>
+            <enemy id="enemy12_2" type="heavyEnemy" x="50" y="250"/>
+            <enemy id="enemy12_36" type="regularEnemy" x="730" y="250"/>
+            <enemy id="enemy16_2" type="regularEnemy" x="50" y="330"/>
+            <enemy id="enemy16_36" type="heavyEnemy" x="730" y="330"/>
+            <enemy id="enemy19_18" type="fastEnemy" x="370" y="390"/>
         </enemies>
         <staticObjects>
             <staticObject type="steelBlock" x="330" y="30"/>
@@ -60,6 +47,7 @@
             <staticObject type="forestBlock" x="650" y="70"/>
             <staticObject type="forestBlock" x="70" y="90"/>
             <staticObject type="forestBlock" x="90" y="90"/>
+            <staticObject type="forestBlock" x="110" y="90"/>
             <staticObject type="forestBlock" x="130" y="90"/>
             <staticObject type="forestBlock" x="150" y="90"/>
             <staticObject type="forestBlock" x="170" y="90"/>
@@ -93,6 +81,7 @@
             <staticObject type="forestBlock" x="570" y="110"/>
             <staticObject type="forestBlock" x="590" y="110"/>
             <staticObject type="forestBlock" x="610" y="110"/>
+            <staticObject type="forestBlock" x="630" y="110"/>
             <staticObject type="forestBlock" x="650" y="110"/>
             <staticObject type="forestBlock" x="670" y="110"/>
             <staticObject type="forestBlock" x="690" y="110"/>
@@ -347,12 +336,14 @@
             <staticObject type="forestBlock" x="570" y="490"/>
             <staticObject type="forestBlock" x="590" y="490"/>
             <staticObject type="forestBlock" x="610" y="490"/>
+            <staticObject type="forestBlock" x="630" y="490"/>
             <staticObject type="forestBlock" x="650" y="490"/>
             <staticObject type="forestBlock" x="670" y="490"/>
             <staticObject type="forestBlock" x="690" y="490"/>
             <staticObject type="forestBlock" x="710" y="490"/>
             <staticObject type="forestBlock" x="90" y="510"/>
             <staticObject type="forestBlock" x="110" y="510"/>
+            <staticObject type="forestBlock" x="130" y="510"/>
             <staticObject type="forestBlock" x="150" y="510"/>
             <staticObject type="forestBlock" x="170" y="510"/>
             <staticObject type="forestBlock" x="190" y="510"/>
