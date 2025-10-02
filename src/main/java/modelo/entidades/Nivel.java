@@ -71,7 +71,7 @@ public class Nivel implements Actualizable {
 
     public Estado verificarEstadoNivel() {
         if (estado == Estado.CORRIENDO) {
-            if (base.estaDestruida()) {
+            if (base.estaDestruida() || !tablero.hayJugadoresVivos()) {
                 estado = Estado.DERROTA;
             } else if (!verificarEnemigosVivos()) {
                 estado = Estado.VICTORIA;

@@ -8,9 +8,11 @@ import vistas.*;
 
 import java.util.ArrayList;
 import java.util.Map;
-
+import java.util.function.Consumer;
 
 public class YabcControlador {
+    private static final long NS_POR_FRAME = 16_000_000L;
+    private static final long FINAL_DELAY_NS = 2_000_000_000L;
 
     private static final Map<KeyCode, Accion> HOLD_ACTIONS = Map.ofEntries(
             Map.entry(KeyCode.W, new AccionMover(0, Direccion.ARRIBA)),
@@ -31,14 +33,23 @@ public class YabcControlador {
     private YABC yabc;
     private YabcVista vista;
     private Reloj reloj;
+    private Consumer<ResultadoNivel> alFinalizar;
+
+    private boolean juegoTerminado;
+    private ResultadoNivel resultadoPendiente;
+    private long finEnNanos;
 
     private AnimationTimer actualizarLoop;
     private AnimationTimer vistaRenderizarLoop;
 
-    public YabcControlador(YABC yabc, YabcVista vista, Stage stage) {
+    public YabcControlador(YABC yabc, YabcVista vista, Stage stage, Consumer<ResultadoNivel> alFinalizar) {
         this.yabc = yabc;
         this.vista = vista;
         this.reloj = new Reloj();
+        this.alFinalizar = alFinalizar;
+        this.juegoTerminado = false;
+        this.resultadoPendiente = null;
+        this.finEnNanos = -1L;
 
         stage.setTitle("YABC - Yet Another Battle City");
 
@@ -72,6 +83,9 @@ public class YabcControlador {
     }
 
     public void empezar() {
+        juegoTerminado = false;
+        resultadoPendiente = null;
+        finEnNanos = -1L;
         actualizarLoop.start();
         vistaRenderizarLoop.start();
         vista.iniciarAudio();
@@ -110,11 +124,29 @@ public class YabcControlador {
 
         reloj.avanzar();
         yabc.actualizar(reloj);
+        var estado = yabc.getEstado();
         vista.actualizarEstado(yabc.getEstado());
 
         var eventosSonido = yabc.consumirEventosSonido();
         if (!eventosSonido.isEmpty()) {
             vista.reproducirSonidos(eventosSonido);
+        }
+
+        if (!juegoTerminado && (estado == Estado.DERROTA || estado == Estado.VICTORIA)) {
+            juegoTerminado = true;
+            resultadoPendiente = (estado == Estado.DERROTA)
+                    ? ResultadoNivel.DERROTA
+                    : (yabc.tieneMasNiveles() ? ResultadoNivel.NIVEL_CUMPLIDO : ResultadoNivel.VICTORIA_FINAL);
+            finEnNanos = System.nanoTime() + FINAL_DELAY_NS;
+        }
+
+        if (juegoTerminado && finEnNanos > 0 && System.nanoTime() >= finEnNanos) {
+            parar();
+            if (alFinalizar != null && resultadoPendiente != null) {
+                alFinalizar.accept(resultadoPendiente);
+            }
+            resultadoPendiente = null;
+            finEnNanos = -1L;
         }
     }
 }

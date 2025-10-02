@@ -55,7 +55,7 @@ public class YABC {
     }
 
     private void iniciarNivel(int indiceNivel) {
-        if (indiceNivel < 0) {
+        if (indiceNivel < 0 || indiceNivel >= niveles.size()) {
             throw new NumeroInvalidoError("indiceNivel no puede ser negativo");
         }
         nivelActual = niveles.get(indiceNivel);
@@ -70,7 +70,7 @@ public class YABC {
 
         nivelActual.actualizar(reloj);
         Estado estadoNivel = nivelActual.verificarEstadoNivel();
-        if (estadoNivel == Estado.VICTORIA && indiceNivel == 3) {
+        if (estadoNivel == Estado.VICTORIA) {
             this.estado = Estado.VICTORIA;
         } else if (estadoNivel == Estado.DERROTA) {
             this.estado = Estado.DERROTA;
@@ -90,6 +90,22 @@ public class YABC {
             return java.util.List.of();
         }
         return eventos.consumir();
+    }
+
+    public boolean tieneMasNiveles() {
+        return indiceNivel < niveles.size() - 1;
+    }
+
+    public void avanzarAlSiguienteNivel() {
+        if (!tieneMasNiveles()) {
+            throw new NumeroInvalidoError("No hay más niveles disponibles");
+        }
+        indiceNivel++;
+        nivelActual = niveles.get(indiceNivel);
+        nivelActual.setRegistroEventos(eventos);
+        nivelActual.iniciar(this.jugadores);
+        estado = Estado.CORRIENDO;
+        eventos.consumir();
     }
 
 }
