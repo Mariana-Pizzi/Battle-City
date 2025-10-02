@@ -11,6 +11,6 @@ public class TanqueBlindadoFactory implements TanqueFactory {
     @Override
     public TanqueBridge crear(Coordenada coordenada) {
         ControlEnemigo control = new ControlEnemigo( new Movimiento(), new Disparo(COOLDOWN_MS), new IAEstadoSimple());
-        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, "heavyEnemy");
+        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, "heavyEnemy", EventoSonido.IMPACTO_TANQUE_BLINDADO);
     }
 }

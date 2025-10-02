@@ -7,12 +7,10 @@ import modelo.entidades.*;
 import vistas.*;
 
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 
 
 public class YabcControlador {
-    private static final long NS_POR_FRAME = 16_000_000L;
 
     private static final Map<KeyCode, Accion> HOLD_ACTIONS = Map.ofEntries(
             Map.entry(KeyCode.W, new AccionMover(0, Direccion.ARRIBA)),
@@ -76,11 +74,13 @@ public class YabcControlador {
     public void empezar() {
         actualizarLoop.start();
         vistaRenderizarLoop.start();
+        vista.iniciarAudio();
     }
 
     public void parar() {
         actualizarLoop.stop();
         vistaRenderizarLoop.stop();
+        vista.detenerAudio();
     }
 
     private <T> ArrayList<Accion> mapeoDeAccion(Iterable<T> keys, Map<T, Accion> map) {
@@ -111,5 +111,10 @@ public class YabcControlador {
         reloj.avanzar();
         yabc.actualizar(reloj);
         vista.actualizarEstado(yabc.getEstado());
+
+        var eventosSonido = yabc.consumirEventosSonido();
+        if (!eventosSonido.isEmpty()) {
+            vista.reproducirSonidos(eventosSonido);
+        }
     }
 }

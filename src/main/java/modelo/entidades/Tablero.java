@@ -21,6 +21,7 @@ public class Tablero implements Visitor, Actualizable {
     private Base base;
     private Spawn spawn;
     private PowerUp powerUp;
+    private RegistroEventos eventos;
     private SistemaColisiones sistemaColisiones;
     private SistemaPowerUps sistemaPowerUps;
 
@@ -61,17 +62,70 @@ public class Tablero implements Visitor, Actualizable {
         return spawn.tienePendientes();
     }
 
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
+        sistemaColisiones.setRegistroEventos(eventos);
+        if (base != null) {
+            base.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge enemigo : enemigos) {
+            enemigo.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge jugador : jugadores) {
+            jugador.setRegistroEventos(eventos);
+        }
+    }
+
     public boolean baseDestruida() {
         return base.estaDestruida();
     }
 
-    @Override public void visitarBloque(Bloque b) { bloques.add(b); }
-    @Override public void visitarBase(Base b)   { this.base = b; }
-    @Override public void visitarSpawn(Spawn s)  { this.spawn = s; }
-    @Override public void visitarTanqueEnemigo(TanqueBridge te) { enemigos.add(te); }
-    @Override public void visitarTanqueJugador(TanqueBridge tj) { jugadores.add(tj); }
-    @Override public void visitarBala(Bala b)   { balas.add(b); }
-    @Override public void visitarPowerUp(PowerUp pu) {this.powerUp = pu;}
+    @Override
+    public void visitarBloque(Bloque b) {
+        bloques.add(b);
+    }
+
+    @Override
+    public void visitarBase(Base b)   {
+        this.base = b;
+        if (eventos != null) {
+            b.setRegistroEventos(eventos);
+        }
+    }
+
+    @Override
+    public void visitarSpawn(Spawn s)  {
+        this.spawn = s;
+    }
+
+    @Override
+    public void visitarTanqueEnemigo(TanqueBridge te) {
+        if (eventos != null) {
+            te.setRegistroEventos(eventos);
+        }
+        enemigos.add(te);
+    }
+
+    @Override
+    public void visitarTanqueJugador(TanqueBridge tj) {
+        if (eventos != null) {
+            tj.setRegistroEventos(eventos);
+        }
+        jugadores.add(tj);
+    }
+
+    @Override
+    public void visitarBala(Bala b)   {
+        if (eventos != null) {
+            eventos.registrar(EventoSonido.DISPARO);
+        }
+        balas.add(b);
+    }
+
+    @Override
+    public void visitarPowerUp(PowerUp pu) {
+        this.powerUp = pu;
+    }
 
     public void eliminarBalaFuera() {
         Iterator<Bala> balaIt = balas.iterator();

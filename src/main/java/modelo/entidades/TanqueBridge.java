@@ -12,6 +12,8 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     private int vida;
     private boolean activo;
     private String spriteKey;
+    private RegistroEventos eventos;
+    private final EventoSonido eventoImpactoNoLetal;
     private Coordenada coordenadaFutura;
 
     private Bala balaActiva;
@@ -20,6 +22,10 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     private final ControlTanque control;
 
     public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey) {
+        this(coord, vida, velocidadPx, fuerzaDisparo, control, spriteKey, null);
+    }
+
+    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey, EventoSonido eventoImpactoNoLetal) {
         super(coord, TAMANO);
         this.vida = vida;
         this.control = control;
@@ -29,6 +35,7 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
         this.activo = true;
         this.balaActiva = null;
         this.spriteKey = spriteKey;
+        this.eventoImpactoNoLetal = eventoImpactoNoLetal;
     }
 
     public Direccion getDireccion() { return direccion; }
@@ -48,6 +55,10 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
 
     public String getSpriteKey() {
         return spriteKey;
+    }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
     }
 
     public void solicitarMovimiento(Coordenada coordenadaFutura) {
@@ -116,6 +127,14 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
             control.congelar(r);
         } else {
             bala.herir(this);
+            if (eventos == null) {
+                return;
+            }
+            if (!activo) {
+                eventos.registrar(EventoSonido.TANQUE_DESTRUIDO);
+            } else if (eventoImpactoNoLetal != null) {
+                eventos.registrar(eventoImpactoNoLetal);
+            }
         }
         bala.destruir();
     }

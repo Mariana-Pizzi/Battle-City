@@ -7,7 +7,7 @@ public class ImpactoConResistencia implements ImpactoStrategy {
     public ImpactoBloque resolverImpacto(Bloque bloque, Bala bala) {
         bala.herir(bloque);
         if (bloque.estaDestruido()) {
-            return new ImpactoBloque(true, true);
+            return new ImpactoBloque(true, true, EventoSonido.BLOQUE_LADRILLO_DESTRUIDO);
         }
         return new ImpactoBloque(true, false);
     }

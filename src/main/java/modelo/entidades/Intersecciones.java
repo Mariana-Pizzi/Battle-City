@@ -9,9 +9,14 @@ import modelo.interfaces.ResolucionColisiones;
 
 public class Intersecciones implements ResolucionColisiones {
     private Reloj relojActual;
+    private RegistroEventos eventos;
 
     public void prepararTick(Reloj reloj) {
         this.relojActual = reloj;
+    }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
     }
 
     @Override
@@ -32,6 +37,12 @@ public class Intersecciones implements ResolucionColisiones {
             throw new BloqueNuloError();
         }
         ImpactoBloque impacto = bloque.reaccionarAlImpacto(bala);
+        if (eventos != null) {
+            EventoSonido evento = impacto.getEvento();
+            if (evento != null) {
+                eventos.registrar(evento);
+            }
+        }
         if(impacto.destruirBala) {
             bala.destruir();
         }

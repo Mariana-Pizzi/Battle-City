@@ -62,11 +62,25 @@ public class YabcVista extends Group {
         cartelEstadoVista.setEstado(estado);
     }
 
+    public void reproducirSonidos(List<EventoSonido> eventos) {
+        for (EventoSonido evento : eventos) {
+            sonido.reproducir(evento);
+        }
+    }
+
     public void renderizar() {
         var gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, gc.getCanvas().getWidth(), gc.getCanvas().getHeight());
         for (var vista : vistas) {
             vista.renderizar(gc);
         }
+    }
+
+    public void iniciarAudio() {
+        sonido.iniciarMusicaEnBucle();
+    }
+
+    public void detenerAudio() {
+        sonido.detenerMusica();
     }
 }

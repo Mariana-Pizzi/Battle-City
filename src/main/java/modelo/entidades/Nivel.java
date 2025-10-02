@@ -10,8 +10,8 @@ public class Nivel implements Actualizable {
 
     private int numero;
     private Tablero tablero;
+    private RegistroEventos eventos;
     private Estado estado;
-    private List<Jugador> jugadores;
     private List<TanqueBridge> tjugadores;
     private Base base;
     private Spawn spawn;
@@ -82,6 +82,20 @@ public class Nivel implements Actualizable {
 
     public Tablero getTablero() {
         return tablero;
+    }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
+        tablero.setRegistroEventos(eventos);
+        if (base != null) {
+            base.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge enemigo : enemigos) {
+            enemigo.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge tanque : tjugadores) {
+            tanque.setRegistroEventos(eventos);
+        }
     }
 
     @Override

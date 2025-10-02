@@ -11,7 +11,7 @@ public class YABC {
     private CargadorNivelXML cargador;
     private List<Jugador> jugadores;
     private int cantidadJugadores;
-
+    private RegistroEventos eventos;
     private List<Nivel> niveles;
     private Estado estado;
     private int indiceNivel;
@@ -26,7 +26,7 @@ public class YABC {
         this.cargador = app.crearCargadorNiveles();
         this.cantidadJugadores = cantidadJugadores;
         this.jugadores = new ArrayList<Jugador>(2);
-
+        this.eventos = new RegistroEventos();
         reiniciar();
     }
 
@@ -34,6 +34,9 @@ public class YABC {
         jugadores.clear();
         cargarJugadores(cantidadJugadores);
         this.niveles = cargador.cargarNivelesDesdeXML();
+        for (Nivel nivel : niveles) {
+            nivel.setRegistroEventos(eventos);
+        }
         this.indiceNivel = 0;
         this.estado = Estado.CORRIENDO;
 
@@ -78,20 +81,15 @@ public class YABC {
         return estado;
     }
 
-    public int getNivelActualIndice() {
-        return  indiceNivel;
-    }
-
     public Nivel getNivelActual() {
         return nivelActual;
     }
 
-    public int getModo() {
-        return cantidadJugadores;
-    }
-
-    public List<Jugador> getJugadores() {
-        return jugadores;
+    public List<EventoSonido> consumirEventosSonido() {
+        if (eventos == null) {
+            return java.util.List.of();
+        }
+        return eventos.consumir();
     }
 
 }

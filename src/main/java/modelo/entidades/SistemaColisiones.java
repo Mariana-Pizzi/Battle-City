@@ -135,4 +135,8 @@ public class SistemaColisiones {
         aplicarMovimientosPendientes(tablero);
         powerUps.resolverPowerUpVsJugador(intersecciones, tablero, reloj);
     }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        intersecciones.setRegistroEventos(eventos);
+    }
 }
