@@ -47,6 +47,7 @@ public class IAEstadoSimple implements ComportamientoIA {
     private void inicializarPosicion(TanqueBridge enemigo, long ahora) {
         if (ultimaPos == null) {
             ultimaPos = enemigo.getCoordenada();
+            enemigo.cambiarDireccion(siguienteDireccionAleatoria());
             ultimoChequeoAtasco = ahora;
             proximoCambioConducta = ahora + sortearTiempoConducta();
         }

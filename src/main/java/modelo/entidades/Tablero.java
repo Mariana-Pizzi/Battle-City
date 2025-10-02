@@ -10,6 +10,9 @@ import java.util.Iterator;
 import java.util.List;
 
 public class Tablero implements Visitor, Actualizable {
+    public static int ANCHO = 800;
+    public static int ALTO = 600;
+
     private Grilla grilla;
     private List<Bloque> bloques;
     private List<TanqueBridge> enemigos;
@@ -37,8 +40,17 @@ public class Tablero implements Visitor, Actualizable {
     }
 
     public boolean hayEnemigosVivos() {
-        for (var e : enemigos) {
+        for (TanqueBridge e : enemigos) {
             if (e.estaActivo()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean hayJugadoresVivos() {
+        for (TanqueBridge j : jugadores) {
+            if (j.estaActivo()) {
                 return true;
             }
         }

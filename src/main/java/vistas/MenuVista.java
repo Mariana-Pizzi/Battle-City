@@ -8,10 +8,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.control.Button;
 
-public class VistaMenu {
+public class MenuVista {
     private final Scene escena;
 
-    public VistaMenu(Runnable alIniciar1J, Runnable alIniciar2J, Runnable alSalir) {
+    public MenuVista(Runnable alIniciar1J, Runnable alIniciar2J, Runnable alSalir) {
         VBox raiz = new VBox(16);
         raiz.setPadding(new Insets(24));
         raiz.setAlignment(Pos.CENTER);

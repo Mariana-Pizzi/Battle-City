@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 public class Spawn implements Entidad, Colocable {
     private static final long DURACION_MS = 60_000_000_000L; // 60s = 1m
-    private static final int  LIMITE_TOTAL = 10;
+    private static final int  LIMITE_TOTAL = 0;
     private static final int  MAX_INTENTOS_POSICION = 20;
     private static final int  MIN_INTERVALO_SPAWN_MS = 1_000;
     private static final int  MAX_INTERVALO_SPAWN_MS = 5_000;
