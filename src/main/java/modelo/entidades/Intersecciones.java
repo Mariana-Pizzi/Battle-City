@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
 import modelo.excepciones.BalaNulaError;
 import modelo.excepciones.BaseNulaError;
 import modelo.excepciones.BloqueNuloError;

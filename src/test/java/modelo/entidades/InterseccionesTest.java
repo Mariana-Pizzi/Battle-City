@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.*;
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueBlindadoFactory;
+import modelo.entidades.Tanques.TanqueJugadorFactory;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

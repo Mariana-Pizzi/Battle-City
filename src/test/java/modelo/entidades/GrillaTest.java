@@ -2,8 +2,7 @@ package modelo.entidades;
 
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
-import modelo.interfaces.Entidad;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -16,7 +15,7 @@ class GrillaTest {
     private int FILAS = 30;
     private int TAMANO = 20;
 
-    static class EntidadPrueba implements Entidad {
+    static class EntidadPrueba implements Posicionable, Delimitable, Visitable {
         private Coordenada coordenada;
         private Tamano tamano;
 

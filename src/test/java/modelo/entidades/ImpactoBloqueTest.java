@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.*;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

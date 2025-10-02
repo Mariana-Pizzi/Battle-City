@@ -1,5 +1,9 @@
-package modelo.entidades;
+package modelo.entidades.ImpactoStrategy;
 
+import modelo.entidades.Bala;
+import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.EventoSonido;
+import modelo.entidades.ImpactoBloque;
 import modelo.interfaces.ImpactoStrategy;
 
 public class ImpactoConResistencia implements ImpactoStrategy {
