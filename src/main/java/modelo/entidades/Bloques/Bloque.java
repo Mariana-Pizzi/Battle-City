@@ -4,6 +4,7 @@ import modelo.entidades.*;
 import modelo.excepciones.ActorNuloError;
 import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
+import vistas.sprites.IdSprite;
 
 public class Bloque implements Posicionable, Delimitable, Visitable, Colocable, Destructible {
     public static final Tamano TAMANO = new Tamano(20,20);
@@ -15,16 +16,16 @@ public class Bloque implements Posicionable, Delimitable, Visitable, Colocable, 
     private TerrenoStrategy terreno;
     private ResistenciaStrategy resistencia;
     private ImpactoStrategy impacto;
-    private String spriteKey;
+    private IdSprite spriteId;
 
-    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, String spriteKey) {
+    protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, IdSprite spriteId) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.destruido = false;
         this.terreno = terreno;
         this.resistencia = resistencia;
         this.impacto = impacto;
-        this.spriteKey = spriteKey;
+        this.spriteId = spriteId;
     }
 
     public boolean permitePasoDe(Transitable transitable) {
@@ -79,7 +80,7 @@ public class Bloque implements Posicionable, Delimitable, Visitable, Colocable, 
         aceptar(tablero);
     }
 
-    public String getSpriteKey() {
-        return spriteKey;
+    public IdSprite getSpriteId() {
+        return spriteId;
     }
 }

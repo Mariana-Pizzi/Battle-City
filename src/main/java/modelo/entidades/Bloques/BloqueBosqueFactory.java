@@ -7,6 +7,7 @@ import modelo.interfaces.BloqueFactory;
 import modelo.interfaces.ImpactoStrategy;
 import modelo.interfaces.ResistenciaStrategy;
 import modelo.interfaces.TerrenoStrategy;
+import vistas.sprites.IdSprite;
 
 public class BloqueBosqueFactory implements BloqueFactory {
     @Override
@@ -22,7 +23,7 @@ public class BloqueBosqueFactory implements BloqueFactory {
         return new ImpactoPasante();
     }
     @Override
-    public String tipoSprite() {
-        return "forestBlock";
+    public IdSprite spriteId() {
+        return IdSprite.FOREST;
     }
 }

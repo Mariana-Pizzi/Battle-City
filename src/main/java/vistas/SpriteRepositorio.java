@@ -1,6 +1,8 @@
 package vistas;
 
 import javafx.scene.image.Image;
+import vistas.sprites.IdSprite;
+
 import java.util.EnumMap;
 import java.util.Map;
 

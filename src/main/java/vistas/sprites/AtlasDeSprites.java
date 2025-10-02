@@ -2,17 +2,19 @@ package vistas.sprites;
 
 import javafx.scene.image.Image;
 
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 
 public class AtlasDeSprites {
-    private final Map<String, Image> cache = new HashMap<>();
+    private final Map<IdSprite, Image> cache = new EnumMap<>(IdSprite.class);
 
-    public Image get(String ruta) {
-        return cache.computeIfAbsent(ruta, this::cargar);
+    public Image get(IdSprite sprite) {
+        return cache.computeIfAbsent(sprite, this::cargar);
     }
 
-    private Image cargar(String ruta) {
+    private Image cargar(IdSprite sprite) {
+        String ruta = "/" + sprite.getRuta();
         try (var in = getClass().getResourceAsStream(ruta)) {
             return (in == null) ? null : new Image(in);
         } catch (Exception e) {

@@ -2,6 +2,7 @@ package modelo.entidades.Tanques;
 
 import modelo.entidades.*;
 import modelo.interfaces.TanqueFactory;
+import vistas.sprites.AspectoTanque;
 
 public class TanqueJugadorFactory implements TanqueFactory {
     private static final long COOLDOWN_MS = 0;
@@ -12,6 +13,6 @@ public class TanqueJugadorFactory implements TanqueFactory {
     @Override
     public TanqueBridge crear(Coordenada coordenada) {
         ControlJugador control = new ControlJugador(new Movimiento(), new Disparo(COOLDOWN_MS), new DefensaJugador());
-        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, "player1");
+        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, AspectoTanque.JUGADOR1);
     }
 }

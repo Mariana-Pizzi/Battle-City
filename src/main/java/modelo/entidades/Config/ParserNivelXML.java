@@ -10,6 +10,7 @@ import modelo.entidades.Tanques.*;
 import modelo.excepciones.CargarArchivoError;
 import modelo.interfaces.BloqueFactory;
 import modelo.interfaces.ParseableXML;
+import modelo.interfaces.TanqueFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
@@ -22,10 +23,21 @@ import java.util.Map;
 public class ParserNivelXML implements ParseableXML {
     private final Map<String, BloqueFactory> fabricaPorTipo;
     private final ConstructorDeBloques constructor;
+    private final Map<String, TanqueFactory> enemigoFactoryPorTipo;
 
     public ParserNivelXML(Map<String, BloqueFactory> fabricaPorTipo) {
         this.fabricaPorTipo = new HashMap<>(fabricaPorTipo);
         this.constructor = new ConstructorDeBloques();
+        this.enemigoFactoryPorTipo = crearRegistroEnemigos();
+    }
+
+    private Map<String, TanqueFactory> crearRegistroEnemigos() {
+        Map<String, TanqueFactory> registro = new HashMap<>();
+        registro.put("regularEnemy", new TanqueBasicoFactory());
+        registro.put("fastEnemy", new TanqueRapidoFactory());
+        registro.put("heavyEnemy", new TanqueBlindadoFactory());
+        registro.put("powerfulEnemy", new TanquePotenteFactory());
+        return registro;
     }
 
     @Override
@@ -40,6 +52,7 @@ public class ParserNivelXML implements ParseableXML {
             var root = doc.getDocumentElement();
             var level = (Element) root.getElementsByTagName("level").item(0);
             if (level == null) throw new CargarArchivoError("El XML no contiene <level>");
+
 
             List<TanqueBridge> tanques = parsearTanquesJugadores(level);
             EnemigosParseados enemigos = parsearEnemigos(level);
@@ -103,6 +116,13 @@ public class ParserNivelXML implements ParseableXML {
         Element enemies = firstChild(level, "enemies");
         if (enemies == null) return out;
 
+        Map<String, List<TanqueBridge>> destinoPorTipo = Map.of(
+                "regularEnemy", out.eBasico,
+                "fastEnemy", out.eRapido,
+                "heavyEnemy", out.eBlindado,
+                "powerfulEnemy", out.ePotente
+        );
+
         NodeList ns = enemies.getElementsByTagName("enemy");
         for (int i = 0; i < ns.getLength(); i++) {
             Element e = (Element) ns.item(i);
@@ -111,13 +131,12 @@ public class ParserNivelXML implements ParseableXML {
             String type = e.getAttribute("type");
             Coordenada coordenada = new Coordenada(x, y).esquinaDesdeCentro();
 
-            switch (type) {
-                case "regularEnemy" -> out.eBasico.add(new TanqueBasicoFactory().crear(coordenada));
-                case "fastEnemy"    -> out.eRapido.add(new TanqueRapidoFactory().crear(coordenada));
-                case "heavyEnemy"   -> out.eBlindado.add(new TanqueBlindadoFactory().crear(coordenada));
-                case "powerfulEnemy" -> out.ePotente.add(new TanquePotenteFactory().crear(coordenada));
-                default -> throw new CargarArchivoError("Tipo de enemigo no soportado: " + type);
+            TanqueFactory fabrica = enemigoFactoryPorTipo.get(type);
+            List<TanqueBridge> destino = destinoPorTipo.get(type);
+            if (fabrica == null || destino == null) {
+                throw new CargarArchivoError("Tipo de enemigo no soportado: " + type);
             }
+            destino.add(fabrica.crear(coordenada));
         }
         return out;
     }

@@ -5,6 +5,7 @@ import modelo.excepciones.TanqueNuloError;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import vistas.sprites.AspectoTanque;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,7 +38,7 @@ class IAEstadoSimpleTest {
 
     private TanqueBridge enemigoCon(int vida, int vel, int fuerza, long cooldownMs) {
         ControlEnemigo control = new ControlEnemigo(new Movimiento(), new Disparo(cooldownMs), ia);
-        return new TanqueBridge(new Coordenada(100, 100), vida, vel, fuerza, control, "enemigo");
+        return new TanqueBridge(new Coordenada(100, 100), vida, vel, fuerza, control, AspectoTanque.ENEMIGO_BLINDADO);
     }
 
     @Test

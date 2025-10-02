@@ -4,6 +4,7 @@ import modelo.entidades.Bloques.*;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import vistas.sprites.AspectoTanque;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -22,7 +23,7 @@ class BloqueTest {
     private Bloque bosque;
 
     private TanqueBridge nuevoTanque(Coordenada c, int vida) {
-        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest(), "test");
+        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest(), AspectoTanque.ENEMIGO_BLINDADO);
     }
 
     @BeforeEach

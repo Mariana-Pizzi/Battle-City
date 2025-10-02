@@ -2,6 +2,7 @@ package modelo.entidades;
 
 import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.*;
+import vistas.sprites.AspectoTanque;
 
 public class TanqueBridge implements Movible, Disparable, Destructible, Direccionable, Visitable, Colocable, Actualizable, Posicionable, Delimitable, Transitable{
     public static final Tamano TAMANO = new Tamano(20, 20);
@@ -12,7 +13,7 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
     private int fuerzaDisparo;
     private int vida;
     private boolean activo;
-    private String spriteKey;
+    private AspectoTanque aspecto;
     private RegistroEventos eventos;
     private final EventoSonido eventoImpactoNoLetal;
     private Coordenada coordenadaFutura;
@@ -22,11 +23,11 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
 
     private final ControlTanque control;
 
-    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey) {
-        this(coord, vida, velocidadPx, fuerzaDisparo, control, spriteKey, null);
+    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, AspectoTanque aspecto) {
+        this(coord, vida, velocidadPx, fuerzaDisparo, control, aspecto, null);
     }
 
-    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey, EventoSonido eventoImpactoNoLetal) {
+    public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, AspectoTanque aspecto, EventoSonido eventoImpactoNoLetal) {
         this.coordenada = coord;
         this.vida = vida;
         this.control = control;
@@ -35,7 +36,7 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
         this.fuerzaDisparo = fuerzaDisparo;
         this.activo = true;
         this.balaActiva = null;
-        this.spriteKey = spriteKey;
+        this.aspecto = aspecto;
         this.eventoImpactoNoLetal = eventoImpactoNoLetal;
     }
 
@@ -53,8 +54,15 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
         this.fuerzaDisparo = fuerza;
     }
 
-    public String getSpriteKey() {
-        return spriteKey;
+    public AspectoTanque getAspecto() {
+        return aspecto;
+    }
+
+    public void definirAspecto(AspectoTanque nuevoAspecto) {
+        if (nuevoAspecto == null) {
+            throw new TanqueNuloError();
+        }
+        this.aspecto = nuevoAspecto;
     }
 
     public void setRegistroEventos(RegistroEventos eventos) {

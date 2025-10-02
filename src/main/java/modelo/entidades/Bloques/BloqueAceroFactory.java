@@ -7,6 +7,7 @@ import modelo.interfaces.BloqueFactory;
 import modelo.interfaces.ImpactoStrategy;
 import modelo.interfaces.ResistenciaStrategy;
 import modelo.interfaces.TerrenoStrategy;
+import vistas.sprites.IdSprite;
 
 public class BloqueAceroFactory implements BloqueFactory {
     @Override
@@ -22,7 +23,7 @@ public class BloqueAceroFactory implements BloqueFactory {
         return new ImpactoIndestructible();
     }
     @Override
-    public String tipoSprite() {
-        return "steelBlock";
+    public IdSprite spriteId() {
+        return IdSprite.STEEL;
     }
 }

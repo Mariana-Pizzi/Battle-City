@@ -3,6 +3,7 @@ package vistas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import modelo.entidades.Base;
+import vistas.sprites.IdSprite;
 
 public class BaseVista extends Vista {
     private Base base;

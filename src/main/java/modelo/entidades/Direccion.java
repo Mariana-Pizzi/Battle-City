@@ -31,4 +31,20 @@ public enum Direccion {
     public Coordenada comoVectorUnitario() {
         return new Coordenada(valorEnX, valorEnY);
     }
+
+    public double anguloGrados() {
+        if (valorEnY < 0) {
+            return 0.0;
+        }
+        if (valorEnX > 0) {
+            return 90.0;
+        }
+        if (valorEnY > 0) {
+            return 180.0;
+        }
+        if (valorEnX < 0) {
+            return 270.0;
+        }
+        return 0.0;
+    }
 }

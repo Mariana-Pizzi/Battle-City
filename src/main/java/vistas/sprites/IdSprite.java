@@ -1,4 +1,4 @@
-package vistas;
+package vistas.sprites;
 
 public enum IdSprite {
     BASE("imagenes/base20x20.png"),

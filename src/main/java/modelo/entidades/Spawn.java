@@ -8,6 +8,7 @@ import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
 
 import java.util.Random;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
@@ -18,6 +19,7 @@ public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     private Random random;
+    private List<TanqueFactory> fabricasEnemigos;
     private int totalPendientes;
     private int generadoTotal;
     private long ventanaInicioNanos;
@@ -34,6 +36,12 @@ public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
         this.tamano = TAMANO;
         this.ventanaInicioNanos = 0L;
         this.random = new Random();
+        this.fabricasEnemigos = List.of(
+                new TanqueBasicoFactory(),
+                new TanqueRapidoFactory(),
+                new TanquePotenteFactory(),
+                new TanqueBlindadoFactory()
+        );
         if(totalPendientes > LIMITE_TOTAL) {
             this.totalPendientes = LIMITE_TOTAL;
         } else {
@@ -55,15 +63,10 @@ public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
         return (ahora - ventanaInicioNanos) <= DURACION_MS;
     }
 
-    private Supplier<TanqueBridge> elegirEnemigo(Coordenada spawnCoord) {
-        int pick = random.nextInt(4);
+    private TanqueBridge crearEnemigo(Coordenada spawnCoord) {
+        TanqueFactory fabrica = fabricasEnemigos.get(random.nextInt(fabricasEnemigos.size()));
         Coordenada coord = new Coordenada(spawnCoord.getX(), spawnCoord.getY());
-        return switch (pick) {
-            case 0 -> () -> new TanqueBasicoFactory().crear(coord);
-            case 1 -> () -> new TanqueRapidoFactory().crear(coord);
-            case 2 -> () -> new TanquePotenteFactory().crear(coord);
-            default -> () -> new TanqueBlindadoFactory().crear(coord);
-        };
+        return fabrica.crear(coord);
     }
 
     private Coordenada coordEnBordeSuperior() {
@@ -91,7 +94,7 @@ public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
 
     private void spawnear(Tablero tablero) {
         Coordenada coord = coordEnBordeSuperior();
-        TanqueBridge enemigo = elegirEnemigo(coord).get();
+        TanqueBridge enemigo = crearEnemigo(coord);
         tablero.colocar(enemigo);
         generadoTotal++;
     }

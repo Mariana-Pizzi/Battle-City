@@ -7,6 +7,7 @@ import modelo.interfaces.BloqueFactory;
 import modelo.interfaces.ImpactoStrategy;
 import modelo.interfaces.ResistenciaStrategy;
 import modelo.interfaces.TerrenoStrategy;
+import vistas.sprites.IdSprite;
 
 public class BloqueLadrilloFactory implements BloqueFactory {
     @Override
@@ -25,7 +26,7 @@ public class BloqueLadrilloFactory implements BloqueFactory {
     }
 
     @Override
-    public String tipoSprite() {
-        return "brickBlock";
+    public IdSprite spriteId() {
+        return IdSprite.BRICK;
     }
 }

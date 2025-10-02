@@ -2,6 +2,7 @@ package modelo.entidades.PowerUps;
 
 import modelo.entidades.*;
 import modelo.interfaces.*;
+import vistas.sprites.IdSprite;
 
 public class PowerUp implements Delimitable, Colocable {
     public static final Tamano TAMANO = new Tamano(20, 20);
@@ -10,14 +11,14 @@ public class PowerUp implements Delimitable, Colocable {
     protected Tamano tamano;
     private PowerUpEfecto efecto;
     protected boolean activo;
-    private String spriteKey;
+    private IdSprite spriteId;
 
-    public PowerUp(Coordenada coordenada, PowerUpEfecto efecto, String spriteKey) {
+    public PowerUp(Coordenada coordenada, PowerUpEfecto efecto, IdSprite spriteId) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.activo = true;
         this.efecto = efecto;
-        this.spriteKey = spriteKey;
+        this.spriteId = spriteId;
     }
 
     public boolean estaActivo() {
@@ -35,8 +36,8 @@ public class PowerUp implements Delimitable, Colocable {
         }
     }
 
-    public String getSpriteKey() {
-        return spriteKey;
+    public IdSprite getSpriteId() {
+        return spriteId;
     }
 
     @Override

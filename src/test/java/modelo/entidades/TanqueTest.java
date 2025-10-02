@@ -3,6 +3,7 @@ package modelo.entidades;
 import modelo.interfaces.ControlTanque;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import vistas.sprites.AspectoTanque;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -50,7 +51,7 @@ class TanqueTest {
 
     @BeforeEach
     void setUp() {
-        tanque = new TanqueBridge(new Coordenada(10, 5), 3, 2, 1, new ControlPrueba(), "test");
+        tanque = new TanqueBridge(new Coordenada(10, 5), 3, 2, 1, new ControlPrueba(), AspectoTanque.ENEMIGO_RAPIDO);
     }
 
     @Test

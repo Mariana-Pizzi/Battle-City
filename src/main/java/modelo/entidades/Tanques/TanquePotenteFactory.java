@@ -2,6 +2,7 @@ package modelo.entidades.Tanques;
 
 import modelo.entidades.*;
 import modelo.interfaces.TanqueFactory;
+import vistas.sprites.AspectoTanque;
 
 public class TanquePotenteFactory implements TanqueFactory {
     private static final int VIDA = 1;
@@ -12,6 +13,6 @@ public class TanquePotenteFactory implements TanqueFactory {
     @Override
     public TanqueBridge crear(Coordenada coordenada) {
         ControlEnemigo control = new ControlEnemigo( new Movimiento(), new Disparo(COOLDOWN_MS), new IAEstadoSimple());
-        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, "powerfulEnemy");
+        return new TanqueBridge(coordenada, VIDA, VELOCIDAD, FUERZA_DISPARO, control, AspectoTanque.ENEMIGO_POTENTE);
     }
 }
