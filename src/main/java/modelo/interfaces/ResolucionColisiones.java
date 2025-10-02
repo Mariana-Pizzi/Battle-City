@@ -1,6 +1,7 @@
 package modelo.interfaces;
 
 import modelo.entidades.*;
+import modelo.entidades.Bloques.Bloque;
 
 public interface ResolucionColisiones {
     public void resolver(Bala unaBala, Bala otraBala);

@@ -3,9 +3,10 @@ package modelo.entidades;
 import modelo.excepciones.*;
 import modelo.interfaces.*;
 
-public class Bala extends Actor implements Movible, Actualizable, Colocable {
+public class Bala implements Movible, Actualizable, Colocable, Posicionable, Delimitable, Visitable, Transitable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
+    private Coordenada coordenada;
     private Direccion direccion;
     private int dano;
     private int velocidadPx;
@@ -13,7 +14,7 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
     private OrigenBala origen;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen) {
-        super(coordenada, TAMANO);
+        this.coordenada = coordenada;
         this.direccion = direccion;
         this.dano = dano;
         this.velocidadPx = 250;
@@ -73,5 +74,18 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
     @Override
     public void colocarEn(Tablero tablero) {
         aceptar(tablero);
+    }
+
+    @Override
+    public Coordenada getCoordenada() {
+        return coordenada;
+    }
+
+    @Override
+    public Tamano getTamano() {return TAMANO;}
+
+    @Override
+    public Rect delimitar() {
+        return new Rect(coordenada, TAMANO);
     }
 }

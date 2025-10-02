@@ -1,5 +1,10 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.BloquesModulo;
+import modelo.entidades.Config.AppConfig;
+import modelo.entidades.Config.CargadorNivelXML;
+import modelo.entidades.Config.NivelesConfig;
+import modelo.entidades.PowerUps.PowerUpsModulo;
 import modelo.excepciones.NumeroInvalidoError;
 
 import java.util.ArrayList;

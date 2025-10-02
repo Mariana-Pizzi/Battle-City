@@ -1,14 +1,16 @@
 package modelo.entidades;
 
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueBlindadoFactory;
+import modelo.entidades.Tanques.TanquePotenteFactory;
+import modelo.entidades.Tanques.TanqueRapidoFactory;
 import modelo.excepciones.VisitorNuloError;
-import modelo.interfaces.Colocable;
-import modelo.interfaces.Entidad;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.*;
 
 import java.util.Random;
 import java.util.function.Supplier;
 
-public class Spawn implements Entidad, Colocable {
+public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
     private static final long DURACION_MS = 60_000_000_000L; // 60s = 1m
     private static final int  LIMITE_TOTAL = 5;
     private static final int  MIN_INTERVALO_SPAWN_MS = 1_000;

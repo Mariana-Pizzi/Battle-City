@@ -3,9 +3,10 @@ package modelo.entidades;
 import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.*;
 
-public class TanqueBridge extends Actor implements Movible, Disparable, Destructible, Direccionable, Visitable, Colocable, Actualizable{
+public class TanqueBridge implements Movible, Disparable, Destructible, Direccionable, Visitable, Colocable, Actualizable, Posicionable, Delimitable, Transitable{
     public static final Tamano TAMANO = new Tamano(20, 20);
 
+    private Coordenada coordenada;
     private Direccion direccion;
     private int velocidadPx;
     private int fuerzaDisparo;
@@ -26,7 +27,7 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     }
 
     public TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, String spriteKey, EventoSonido eventoImpactoNoLetal) {
-        super(coord, TAMANO);
+        this.coordenada = coord;
         this.vida = vida;
         this.control = control;
         this.direccion = Direccion.ARRIBA;
@@ -41,7 +42,6 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
     public Direccion getDireccion() { return direccion; }
     public int getVelocidadPx() { return velocidadPx; }
     public int getFuerzaDisparo() { return fuerzaDisparo; }
-    public Bala getBalaActiva() { return balaActiva; }
     public OrigenBala getOrigenBala() { return control.origenBala(); }
 
     void setBalaActivaYPendiente(Bala b) {
@@ -166,6 +166,19 @@ public class TanqueBridge extends Actor implements Movible, Disparable, Destruct
 
     public int getVida() {
         return vida;
+    }
+
+    @Override
+    public Coordenada getCoordenada() {
+        return coordenada;
+    }
+
+    @Override
+    public Tamano getTamano() {return TAMANO;}
+
+    @Override
+    public Rect delimitar() {
+        return new Rect(coordenada, TAMANO);
     }
 
 }

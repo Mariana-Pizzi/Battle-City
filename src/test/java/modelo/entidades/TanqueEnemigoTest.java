@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueBlindadoFactory;
+import modelo.entidades.Tanques.TanquePotenteFactory;
+import modelo.entidades.Tanques.TanqueRapidoFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

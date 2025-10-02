@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
+
 import java.util.ArrayList;
 import java.util.List;
 
