@@ -9,4 +9,5 @@ public interface Visitor {
     void visitarTanqueEnemigo(TanqueBridge te);
     void visitarTanqueJugador(TanqueBridge tj);
     void visitarBala(Bala b);
+    void visitarPowerUp(PowerUp p);
 }

@@ -1,22 +1,22 @@
 package modelo.entidades;
 
-import modelo.interfaces.Delimitable;
-import modelo.interfaces.Posicionable;
-import modelo.interfaces.PowerUpEfecto;
+import modelo.interfaces.*;
 
-public class PowerUp implements Posicionable, Delimitable{
+public class PowerUp implements Delimitable, Colocable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     protected Coordenada coordenada;
     protected Tamano tamano;
     private PowerUpEfecto efecto;
     protected boolean activo;
+    private String spriteKey;
 
-    public PowerUp(Coordenada coordenada, PowerUpEfecto efecto) {
+    public PowerUp(Coordenada coordenada, PowerUpEfecto efecto, String spriteKey) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.activo = true;
         this.efecto = efecto;
+        this.spriteKey = spriteKey;
     }
 
     public boolean estaActivo() {
@@ -34,6 +34,10 @@ public class PowerUp implements Posicionable, Delimitable{
         }
     }
 
+    public String getSpriteKey() {
+        return spriteKey;
+    }
+
     @Override
     public Coordenada getCoordenada() {
         return coordenada;
@@ -47,5 +51,15 @@ public class PowerUp implements Posicionable, Delimitable{
     @Override
     public Rect delimitar() {
         return new Rect(coordenada, tamano);
+    }
+
+    @Override
+    public void colocarEn(Tablero tablero) {
+        tablero.colocar(this);
+    }
+
+    @Override
+    public void aceptar(Visitor visitor){
+        visitor.visitarPowerUp(this);
     }
 }

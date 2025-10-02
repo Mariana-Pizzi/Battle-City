@@ -8,9 +8,9 @@ public class SistemaColisiones {
     private SistemaPowerUps powerUps;
     private List<Bala> balas;
 
-    public SistemaColisiones(){
+    public SistemaColisiones(SistemaPowerUps powerUps){
         this.intersecciones = new Intersecciones();
-        this.powerUps = new SistemaPowerUps();
+        this.powerUps = powerUps;
         this.balas = new ArrayList<>();
     }
 

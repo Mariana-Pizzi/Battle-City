@@ -17,6 +17,7 @@ public class Tablero implements Visitor, Actualizable {
     private List<Bala> balas;
     private Base base;
     private Spawn spawn;
+    private PowerUp powerUp;
     private SistemaColisiones sistemaColisiones;
     private SistemaPowerUps sistemaPowerUps;
 
@@ -26,8 +27,8 @@ public class Tablero implements Visitor, Actualizable {
         this.enemigos = new ArrayList<>();
         this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
-        this.sistemaColisiones = new SistemaColisiones();
         this.sistemaPowerUps = new SistemaPowerUps();
+        this.sistemaColisiones = new SistemaColisiones(sistemaPowerUps);
     }
 
     public void colocar(Colocable colocable) {
@@ -58,7 +59,7 @@ public class Tablero implements Visitor, Actualizable {
     @Override public void visitarTanqueEnemigo(TanqueBridge te) { enemigos.add(te); }
     @Override public void visitarTanqueJugador(TanqueBridge tj) { jugadores.add(tj); }
     @Override public void visitarBala(Bala b)   { balas.add(b); }
-
+    @Override public void visitarPowerUp(PowerUp pu) {this.powerUp = pu;}
 
     public void eliminarBalaFuera() {
         Iterator<Bala> balaIt = balas.iterator();
@@ -119,7 +120,6 @@ public class Tablero implements Visitor, Actualizable {
         }
 
         sistemaColisiones.resolverColisiones(this, reloj);
-
         eliminarBalaFuera();
     }
 
@@ -149,5 +149,13 @@ public class Tablero implements Visitor, Actualizable {
 
     public Base getBase() {
         return base;
+    }
+
+    public PowerUp getPowerUp() {
+        PowerUp powerUp = sistemaPowerUps.getPowerUpActual();
+        if(powerUp == null || !powerUp.estaActivo()) {
+            return null;
+        }
+        return powerUp;
     }
 }

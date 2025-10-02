@@ -59,6 +59,19 @@ public class Renderizador {
         dibujarJugadores(tablero.getTanquesJugadores());
         dibujarBalas(tablero.getBalas());
         dibujarBosque(tablero.getBloques());
+        dibujarPowerUp(tablero.getPowerUp());
+    }
+
+    private void dibujarPowerUp(PowerUp powerUp) {
+        if (powerUp != null && powerUp.estaActivo()) {
+            String ruta = switch (powerUp.getSpriteKey()) {
+                case "Grenade" -> "/imagenes/PowerUp-Grenade20x20.png";
+                case "Star" -> "/imagenes/PowerUp-Star20x20.png";
+                case "Helmet" -> "/imagenes/PowerUp-Helmet20x20.png";
+                default -> null;
+            };
+            if (ruta != null) dibujarEntidadImagen(powerUp, ruta);
+        }
     }
 
     private void dibujarBosque(List<Bloque> bosque) {
