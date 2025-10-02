@@ -26,5 +26,4 @@ public class SpriteRepositorio {
         }
         return new Image(recurso.toExternalForm(), false);
     }
-
-    private record ParSprites(IdSprite frame0, IdSprite frame1) {}}
+}

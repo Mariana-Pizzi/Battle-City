@@ -6,7 +6,6 @@ import modelo.excepciones.ValidacionXMLException;
 
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.io.ByteArrayInputStream;
 

@@ -21,10 +21,6 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
         this.origen = origen;
     }
 
-    public boolean esJugador() { //comparar que sean del mismo origen, si es jugador -> congela, enemigo -> no hiere
-        return origen == OrigenBala.JUGADOR;
-    }
-
     public boolean esMismoEquipo(TanqueBridge tanque) {
         return tanque.getOrigenBala() == origen;
     }

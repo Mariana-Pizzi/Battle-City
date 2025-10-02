@@ -58,12 +58,4 @@ public class MenuVista {
     public Scene getEscena() {
         return escena;
     }
-
-    private Image cargarImagen(String ruta) {
-        try (var in = getClass().getResourceAsStream(ruta)) {
-            if (in == null) return null;
-            return new Image(in);
-        } catch (Exception e) { return null; }
-    }
-
 }

@@ -4,7 +4,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
-import modelo.entidades.Tablero;
 import modelo.entidades.TanqueBridge;
 
 import java.util.List;

@@ -9,10 +9,6 @@ public class YabcApp extends Application {
     private YabcControlador controlador;
     private Stage escenario;
     private MenuVista menuVista;
-    /*
-    private VistaJuego juegoVista;
-
-     */
 
     @Override
     public void start(Stage escenario) {
