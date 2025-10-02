@@ -3,7 +3,6 @@ package modelo.entidades;
 import modelo.interfaces.TanqueFactory;
 
 public class TanqueJugadorFactory implements TanqueFactory {
-    private static final long CONGELACION_MS = 1500;
     private static final long COOLDOWN_MS = 0;
     private static final int VIDA = 3;
     private static final int VELOCIDAD = 2;

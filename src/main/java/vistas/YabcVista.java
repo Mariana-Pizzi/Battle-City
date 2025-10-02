@@ -30,7 +30,7 @@ public class YabcVista extends Group {
                 new BaseVista(tablero.getBase(), repositorio),
                 new EnemigosVista(tablero.getEnemigos()),
                 new JugadoresVista(tablero.getTanquesJugadores(), repositorio, ticks),
-                new PowerUpVista(tablero.getPowerUp(), repositorio),
+                new PowerUpVista(tablero, repositorio),
                 new BloquesVista(tablero.getBloques()),
                 new BalasVista(tablero.getBalas()),
                 new CuadroInformativoVista(tablero.getTanquesJugadores(), tablero.getEnemigos()),

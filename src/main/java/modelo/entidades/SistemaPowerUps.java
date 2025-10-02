@@ -9,7 +9,7 @@ import java.util.Random;
 public class SistemaPowerUps {
     public static final double PROBABILIDAD_APARICION = 0.2;
 
-    public PowerUp powerUpActual;
+    private PowerUp powerUpActual;
     private Random random;
     private Map<String, PowerUpFactory> registro;
 

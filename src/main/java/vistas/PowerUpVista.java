@@ -2,17 +2,19 @@ package vistas;
 
 import javafx.scene.canvas.GraphicsContext;
 import modelo.entidades.PowerUp;
+import modelo.entidades.Tablero;
 
 public class PowerUpVista extends Vista {
-    private PowerUp powerUp;
+    private Tablero tablero;
     private SpriteRepositorio repositorio;
 
-    public PowerUpVista(PowerUp powerUp, SpriteRepositorio repositorio) {
-        this.powerUp = powerUp;
+    public PowerUpVista(Tablero tablero, SpriteRepositorio repositorio) {
+        this.tablero = tablero;
         this.repositorio = repositorio;
     }
 
     public void renderizar(GraphicsContext gc) {
+        PowerUp powerUp = (tablero != null) ? tablero.getPowerUp() : null;
         if (powerUp != null && powerUp.estaActivo()) {
             String ruta = switch (powerUp.getSpriteKey()) {
                 case "Grenade" -> "/imagenes/PowerUp-Grenade20x20.png";

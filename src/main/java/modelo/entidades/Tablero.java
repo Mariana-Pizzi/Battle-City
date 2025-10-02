@@ -40,15 +40,6 @@ public class Tablero implements Visitor, Actualizable {
         colocable.colocarEn(this);
     }
 
-    public boolean hayEnemigosVivos() {
-        for (TanqueBridge e : enemigos) {
-            if (e.estaActivo()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public boolean hayJugadoresVivos() {
         for (TanqueBridge j : jugadores) {
             if (j.estaActivo()) {
@@ -56,10 +47,6 @@ public class Tablero implements Visitor, Actualizable {
             }
         }
         return false;
-    }
-
-    public boolean haySpawnsPendientes() {
-        return spawn.tienePendientes();
     }
 
     public void setRegistroEventos(RegistroEventos eventos) {
@@ -74,10 +61,6 @@ public class Tablero implements Visitor, Actualizable {
         for (TanqueBridge jugador : jugadores) {
             jugador.setRegistroEventos(eventos);
         }
-    }
-
-    public boolean baseDestruida() {
-        return base.estaDestruida();
     }
 
     @Override
