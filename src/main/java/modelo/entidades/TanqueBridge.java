@@ -4,7 +4,7 @@ import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.*;
 import vistas.sprites.AspectoTanque;
 
-public class TanqueBridge implements Movible, Disparable, Destructible, Direccionable, Visitable, Colocable, Actualizable, Posicionable, Delimitable, Transitable{
+public class TanqueBridge implements Movible, Disparable, Destructible, Direccionable, Colocable, Actualizable, Delimitable, Transitable{
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     private Coordenada coordenada;
