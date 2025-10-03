@@ -1,0 +1,10 @@
+package modelo.entidades;
+
+public enum EventoSonido {
+    DISPARO,
+    TANQUE_DESTRUIDO,
+    BASE_DESTRUIDA,
+    IMPACTO_TANQUE_BLINDADO,
+    IMPACTO_BLOQUE_ACERO,
+    BLOQUE_LADRILLO_DESTRUIDO
+}

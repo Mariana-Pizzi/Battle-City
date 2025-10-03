@@ -4,7 +4,7 @@ import modelo.interfaces.ComportamientoMovimiento;
 
 public class Movimiento implements ComportamientoMovimiento {
     @Override
-    public void mover(Coordenada cor, Direccion dir, int velocidadPx) {
-        dir.mover(cor, velocidadPx);
+    public void mover(TanqueBridge tanque) {
+        tanque.solicitarMovimiento();
     }
 }

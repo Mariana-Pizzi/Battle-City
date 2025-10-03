@@ -1,5 +1,7 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.PowerUps.PowerUp;
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Actualizable;
 import modelo.interfaces.Colocable;
@@ -10,6 +12,9 @@ import java.util.Iterator;
 import java.util.List;
 
 public class Tablero implements Visitor, Actualizable {
+    public static int ANCHO = 800;
+    public static int ALTO = 600;
+
     private Grilla grilla;
     private List<Bloque> bloques;
     private List<TanqueBridge> enemigos;
@@ -17,6 +22,8 @@ public class Tablero implements Visitor, Actualizable {
     private List<Bala> balas;
     private Base base;
     private Spawn spawn;
+    private PowerUp powerUp;
+    private RegistroEventos eventos;
     private SistemaColisiones sistemaColisiones;
     private SistemaPowerUps sistemaPowerUps;
 
@@ -26,8 +33,8 @@ public class Tablero implements Visitor, Actualizable {
         this.enemigos = new ArrayList<>();
         this.jugadores = new ArrayList<>();
         this.balas = new ArrayList<>();
-        this.sistemaColisiones = new SistemaColisiones();
         this.sistemaPowerUps = new SistemaPowerUps();
+        this.sistemaColisiones = new SistemaColisiones(sistemaPowerUps);
     }
 
     public void colocar(Colocable colocable) {
@@ -35,30 +42,75 @@ public class Tablero implements Visitor, Actualizable {
         colocable.colocarEn(this);
     }
 
-    public boolean hayEnemigosVivos() {
-        for (var e : enemigos) {
-            if (e.estaActivo()) {
+    public boolean hayJugadoresVivos() {
+        for (TanqueBridge j : jugadores) {
+            if (j.estaActivo()) {
                 return true;
             }
         }
         return false;
     }
 
-    public boolean haySpawnsPendientes() {
-        return spawn.tienePendientes();
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
+        sistemaColisiones.setRegistroEventos(eventos);
+        if (base != null) {
+            base.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge enemigo : enemigos) {
+            enemigo.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge jugador : jugadores) {
+            jugador.setRegistroEventos(eventos);
+        }
     }
 
-    public boolean baseDestruida() {
-        return base.estaDestruida();
+    @Override
+    public void visitarBloque(Bloque b) {
+        bloques.add(b);
     }
 
-    @Override public void visitarBloque(Bloque b) { bloques.add(b); }
-    @Override public void visitarBase(Base b)   { this.base = b; }
-    @Override public void visitarSpawn(Spawn s)  { this.spawn = s; }
-    @Override public void visitarTanqueEnemigo(TanqueBridge te) { enemigos.add(te); }
-    @Override public void visitarTanqueJugador(TanqueBridge tj) { jugadores.add(tj); }
-    @Override public void visitarBala(Bala b)   { balas.add(b); }
+    @Override
+    public void visitarBase(Base b)   {
+        this.base = b;
+        if (eventos != null) {
+            b.setRegistroEventos(eventos);
+        }
+    }
 
+    @Override
+    public void visitarSpawn(Spawn s)  {
+        this.spawn = s;
+    }
+
+    @Override
+    public void visitarTanqueEnemigo(TanqueBridge te) {
+        if (eventos != null) {
+            te.setRegistroEventos(eventos);
+        }
+        enemigos.add(te);
+    }
+
+    @Override
+    public void visitarTanqueJugador(TanqueBridge tj) {
+        if (eventos != null) {
+            tj.setRegistroEventos(eventos);
+        }
+        jugadores.add(tj);
+    }
+
+    @Override
+    public void visitarBala(Bala b)   {
+        if (eventos != null) {
+            eventos.registrar(EventoSonido.DISPARO);
+        }
+        balas.add(b);
+    }
+
+    @Override
+    public void visitarPowerUp(PowerUp pu) {
+        this.powerUp = pu;
+    }
 
     public void eliminarBalaFuera() {
         Iterator<Bala> balaIt = balas.iterator();
@@ -66,6 +118,7 @@ public class Tablero implements Visitor, Actualizable {
             Bala b = balaIt.next();
             if (!grilla.entidadDentroDeLimites(b)) {
                 b.destruir();
+                balaIt.remove();
             }
         }
     }
@@ -86,21 +139,22 @@ public class Tablero implements Visitor, Actualizable {
         }
     }
 
+    public boolean dentroDeLimites(Rect rect) {
+        return grilla.entidadDentroDeLimites(rect);
+    }
+
     @Override
     public void actualizar(Reloj reloj) {
         if (reloj == null) {
             throw new RelojNuloError();
         }
 
-        registrarNuevasBalas();
         sistemaColisiones.prepararTick(reloj);
-        sistemaColisiones.resolverColisiones(this, reloj);
 
         for (TanqueBridge tj : jugadores) {
             if (tj.estaActivo()) {
                 tj.actualizar(reloj);
             }
-            //tj.prepararTick(reloj);
         }
 
         for (TanqueBridge e : enemigos) {
@@ -109,11 +163,14 @@ public class Tablero implements Visitor, Actualizable {
             }
         }
 
+        registrarNuevasBalas();
         for (Bala b : balas) {
             if (b.estaActivo()) {
                 b.actualizar(reloj);
             }
         }
+
+        sistemaColisiones.resolverColisiones(this, reloj);
         eliminarBalaFuera();
     }
 
@@ -143,5 +200,13 @@ public class Tablero implements Visitor, Actualizable {
 
     public Base getBase() {
         return base;
+    }
+
+    public PowerUp getPowerUp() {
+        PowerUp powerUp = sistemaPowerUps.getPowerUpActual();
+        if(powerUp == null || !powerUp.estaActivo()) {
+            return null;
+        }
+        return powerUp;
     }
 }

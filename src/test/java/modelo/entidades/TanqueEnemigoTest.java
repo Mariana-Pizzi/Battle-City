@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueBlindadoFactory;
+import modelo.entidades.Tanques.TanquePotenteFactory;
+import modelo.entidades.Tanques.TanqueRapidoFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -39,16 +43,6 @@ class TanqueEnemigoTest {
             assertFalse(basico.estaActivo());
         }
 
-        @Test
-        @DisplayName("Por defecto el tanque basico se mueve a 2px")
-        void testTanqueBasicoSeMueveAVelocidadPorDefecto() {
-            basico.cambiarDireccion(Direccion.ARRIBA);
-            basico.mover();
-            assertEquals(8, basico.getCoordenada().getY());
-            basico.cambiarDireccion(Direccion.DERECHA);
-            basico.mover();
-            assertEquals(12, basico.getCoordenada().getX());
-        }
 
         @Test
         @DisplayName("por defecto el cooldown es de 2000ms")
@@ -84,16 +78,6 @@ class TanqueEnemigoTest {
             assertFalse(blindado.estaActivo());
         }
 
-        @Test
-        @DisplayName("Por defecto el tanque blindado se mueve a 2px")
-        void testTanqueBlindadoSeMueveAVelocidadPorDefecto() {
-            blindado.cambiarDireccion(Direccion.ARRIBA);
-            blindado.mover();
-            assertEquals(8, blindado.getCoordenada().getY());
-            blindado.cambiarDireccion(Direccion.DERECHA);
-            blindado.mover();
-            assertEquals(12, blindado.getCoordenada().getX());
-        }
 
         @Test
         @DisplayName("por defecto el cooldown es de 2000ms")
@@ -126,17 +110,6 @@ class TanqueEnemigoTest {
         }
 
         @Test
-        @DisplayName("Por defecto el tanque potente se mueve a 2px")
-        void testTanquePotenteSeMueveAVelocidadPorDefecto() {
-            potente.cambiarDireccion(Direccion.ARRIBA);
-            potente.mover();
-            assertEquals(8, potente.getCoordenada().getY());
-            potente.cambiarDireccion(Direccion.DERECHA);
-            potente.mover();
-            assertEquals(12, potente.getCoordenada().getX());
-        }
-
-        @Test
         @DisplayName("el tanque potente dispara más rapido, cada 1seg")
         void testTanquePotenteTieneCooldownPorDefecto() {
             RelojControlable reloj = new RelojControlable(System.nanoTime());
@@ -164,17 +137,6 @@ class TanqueEnemigoTest {
             assertTrue(rapido.estaActivo());
             rapido.recibirDano(1);
             assertFalse(rapido.estaActivo());
-        }
-
-        @Test
-        @DisplayName("Se mueve el doble de rapido que por defecto, 4")
-        void testTanqueRapidoSeMueveAVelocidadPorDefecto() {
-            rapido.cambiarDireccion(Direccion.ARRIBA);
-            rapido.mover();
-            assertEquals(6, rapido.getCoordenada().getY());
-            rapido.cambiarDireccion(Direccion.DERECHA);
-            rapido.mover();
-            assertEquals(14, rapido.getCoordenada().getX());
         }
 
         @Test

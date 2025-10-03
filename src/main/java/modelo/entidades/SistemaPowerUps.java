@@ -1,7 +1,8 @@
 package modelo.entidades;
 
+import modelo.entidades.PowerUps.PowerUp;
+import modelo.entidades.PowerUps.PowerUpsModulo;
 import modelo.interfaces.PowerUpFactory;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -13,14 +14,17 @@ public class SistemaPowerUps {
     private PowerUp powerUpActual;
     private Random random;
     private Map<String, PowerUpFactory> registro;
-    private List<PowerUp> activos = new ArrayList<>();
 
     public SistemaPowerUps() {
         this.random = new Random();
         this.powerUpActual = null;
+        this.registro = new PowerUpsModulo().registro();
     }
 
     private PowerUp crearPowerUpAleatorio() {
+        if (registro.isEmpty()) {
+            return null;
+        }
         Coordenada coordenada = new Coordenada(random);
         List<String> keys = new ArrayList<>(registro.keySet());
         String k = keys.get(random.nextInt(keys.size()));
@@ -32,7 +36,7 @@ public class SistemaPowerUps {
             if (jugador.estaActivo() && powerUpActual != null) {
                 if (intersecciones.intersecta(powerUpActual, jugador)) {
                     powerUpActual.aplicar(jugador, tablero, reloj);
-                    powerUpActual = null; //esto porque no se si es uno por nivel o pueden ser varios por nivel ¿?
+                    powerUpActual = null;
                 }
             }
         }
@@ -44,4 +48,7 @@ public class SistemaPowerUps {
         }
     }
 
+    public PowerUp getPowerUpActual() {
+        return powerUpActual;
+    }
 }

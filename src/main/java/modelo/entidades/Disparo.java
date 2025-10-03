@@ -6,11 +6,13 @@ public class Disparo implements ComportamientoDisparo {
     private final long cooldownMs;
     private long ahoraNanos;
     private long disponibleDesdeNanos;
+    private FabricaDeBalas fabrica;
 
     public Disparo(long cooldownMs) {
         this.cooldownMs = cooldownMs;
         this.ahoraNanos = 0L;
         this.disponibleDesdeNanos = 0L;
+        this.fabrica = new FabricaDeBalas();
     }
 
     @Override
@@ -29,6 +31,6 @@ public class Disparo implements ComportamientoDisparo {
             return null;
         }
         disponibleDesdeNanos = ahoraNanos + cooldownMs * 1_000_000L;
-        return new Bala(tanque.getCoordenada(), tanque.getDireccion(), tanque.getFuerzaDisparo(), tanque.getOrigenBala());
+        return fabrica.crearDesde(tanque);
     }
 }

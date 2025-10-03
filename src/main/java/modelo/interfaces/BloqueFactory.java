@@ -1,10 +1,10 @@
 package modelo.interfaces;
 
-import modelo.entidades.Bloque;
-import modelo.entidades.Coordenada;
+import vistas.sprites.IdSprite;
 
 public interface BloqueFactory {
     TerrenoStrategy crearTerreno();
     ResistenciaStrategy crearResistencia();
     ImpactoStrategy crearImpacto();
+    IdSprite spriteId();
 }

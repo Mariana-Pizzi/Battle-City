@@ -3,9 +3,10 @@ package modelo.entidades;
 import modelo.excepciones.*;
 import modelo.interfaces.*;
 
-public class Bala extends Actor implements Movible, Actualizable, Colocable {
+public class Bala implements Movible, Actualizable, Colocable, Delimitable, Transitable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
+    private Coordenada coordenada;
     private Direccion direccion;
     private int dano;
     private int velocidadPx;
@@ -13,16 +14,16 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
     private OrigenBala origen;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen) {
-        super(coordenada, TAMANO);
+        this.coordenada = coordenada;
         this.direccion = direccion;
         this.dano = dano;
-        this.velocidadPx = 5;
+        this.velocidadPx = 250;
         this.activo = true;
         this.origen = origen;
     }
 
-    public boolean esJugador() {
-        return origen == OrigenBala.JUGADOR;
+    public boolean esMismoEquipo(TanqueBridge tanque) {
+        return tanque.getOrigenBala() == origen;
     }
 
     public void herir(Destructible destructible) {
@@ -39,7 +40,8 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
 
     public void mover(double dt) {
         if (dt < 0) throw new NumeroInvalidoError("El tiempo no puede ser negativo");
-        direccion.mover(getCoordenada(), velocidadPx);
+        double velocidad = velocidadPx * dt;
+        direccion.mover(getCoordenada(), velocidad);
     }
 
     @Override
@@ -72,5 +74,18 @@ public class Bala extends Actor implements Movible, Actualizable, Colocable {
     @Override
     public void colocarEn(Tablero tablero) {
         aceptar(tablero);
+    }
+
+    @Override
+    public Coordenada getCoordenada() {
+        return coordenada;
+    }
+
+    @Override
+    public Tamano getTamano() {return TAMANO;}
+
+    @Override
+    public Rect delimitar() {
+        return new Rect(coordenada, TAMANO);
     }
 }

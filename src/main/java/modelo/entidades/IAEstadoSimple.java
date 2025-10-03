@@ -8,6 +8,7 @@ import java.util.Random;
 
 public class IAEstadoSimple implements ComportamientoIA {
     private static final long ATASCO_MAX_NS = 2_000_000_000L; //2s
+    private static final Direccion[] DIRECCIONES = Direccion.values();
 
     private Random numeroAleatorio;
     private long proximoCambioConducta;
@@ -22,12 +23,7 @@ public class IAEstadoSimple implements ComportamientoIA {
     }
 
     private Direccion siguienteDireccionAleatoria() {
-        return switch (numeroAleatorio.nextInt(4)) {
-            case 0 -> Direccion.ARRIBA;
-            case 1 -> Direccion.ABAJO;
-            case 2 -> Direccion.IZQUIERDA;
-            default -> Direccion.DERECHA;
-        };
+        return DIRECCIONES[numeroAleatorio.nextInt(DIRECCIONES.length)];
     }
 
     private long sortearTiempoConducta() {
@@ -47,6 +43,7 @@ public class IAEstadoSimple implements ComportamientoIA {
     private void inicializarPosicion(TanqueBridge enemigo, long ahora) {
         if (ultimaPos == null) {
             ultimaPos = enemigo.getCoordenada();
+            enemigo.cambiarDireccion(siguienteDireccionAleatoria());
             ultimoChequeoAtasco = ahora;
             proximoCambioConducta = ahora + sortearTiempoConducta();
         }

@@ -19,12 +19,13 @@ public class ControlJugador implements ControlTanque {
     @Override
     public void prepararTick(Reloj reloj) {
         defensa.prepararTick(reloj);
+        disparo.prepararTick(reloj);
     }
 
     @Override
     public void mover(TanqueBridge tanque){
         if (defensa.puedeMoverse()) {
-            movimiento.mover(tanque.getCoordenada(), tanque.getDireccion(), tanque.getVelocidadPx());
+            movimiento.mover(tanque);
         }
     }
 

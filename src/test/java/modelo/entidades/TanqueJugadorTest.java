@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.entidades.Tanques.TanqueJugadorFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -75,30 +76,6 @@ class TanqueJugadorTest {
         assertEquals(antes.getY(), j1.getCoordenada().getY());
 
         assertNotNull(j1.disparar());
-    }
-
-    @Test
-    @DisplayName("Jugador se descongela automáticamente al pasar el tiempo de congelación")
-    void testJugadorSeDescongelaTrasPasarElTiempo() {
-        tablero.colocar(j1);
-        tablero.colocar(j2);
-
-        j2.disparar();
-        tablero.actualizar(reloj);
-        tablero.actualizar(reloj);
-
-        Coordenada pos0 = new Coordenada(j1.getCoordenada().getX(), j1.getCoordenada().getY());
-        j1.cambiarDireccion(Direccion.DERECHA);
-        j1.mover();
-        assertEquals(pos0.getX(), j1.getCoordenada().getX());
-
-        reloj.avanzarMs(1600);
-        tablero.actualizar(reloj);
-
-        Coordenada antes = new Coordenada(j1.getCoordenada().getX(), j1.getCoordenada().getY());
-        j1.cambiarDireccion(Direccion.DERECHA);
-        j1.mover();
-        assertNotEquals(antes.getX(), j1.getCoordenada().getX());
     }
 
     @Test

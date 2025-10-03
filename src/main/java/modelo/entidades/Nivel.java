@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
 import modelo.excepciones.JugadoresNuloError;
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Actualizable;
@@ -10,8 +11,8 @@ public class Nivel implements Actualizable {
 
     private int numero;
     private Tablero tablero;
+    private RegistroEventos eventos;
     private Estado estado;
-    private List<Jugador> jugadores;
     private List<TanqueBridge> tjugadores;
     private Base base;
     private Spawn spawn;
@@ -71,13 +72,31 @@ public class Nivel implements Actualizable {
 
     public Estado verificarEstadoNivel() {
         if (estado == Estado.CORRIENDO) {
-            if (base.estaDestruida()) {
+            if (base.estaDestruida() || !tablero.hayJugadoresVivos()) {
                 estado = Estado.DERROTA;
             } else if (!verificarEnemigosVivos()) {
                 estado = Estado.VICTORIA;
             }
         }
         return estado;
+    }
+
+    public Tablero getTablero() {
+        return tablero;
+    }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
+        tablero.setRegistroEventos(eventos);
+        if (base != null) {
+            base.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge enemigo : enemigos) {
+            enemigo.setRegistroEventos(eventos);
+        }
+        for (TanqueBridge tanque : tjugadores) {
+            tanque.setRegistroEventos(eventos);
+        }
     }
 
     @Override

@@ -1,0 +1,41 @@
+class PowerUp {
+    # coordenada : Coordenada
+    # tamano : Tamano
+    # activo : boolean
+    - spriteId : SpriteId
+    + PowerUp(Coordenada coordenada, PowerUpEfecto efecto, IdSprite spriteId)
+    + estaActivo() : boolean
+    # consumir()
+}
+
+
+interface Colocable {
+    + colocarEn(Tablero tablero)
+}
+
+interface PowerUpEfecto {
+    + aplicar(TanqueBridge jugador, Tablero tablero, Reloj reloj)
+}
+
+interface PowerUpFactory {
+    crear(Coordenada coordenada) : PowerUp
+}
+
+interface Delimitable {
+    + delimitar() : Rect
+}
+
+PowerUp ..|> Delimitable
+PowerUp ..|> Colocable
+
+PowerUp o-- PowerUpEfecto
+
+EfectoCasco ..|> PowerUpEfecto
+EfectoEstrella ..|> PowerUpEfecto
+EfectoGranada ..|> PowerUpEfecto
+
+PowerUpFactory o-- PowerUp
+
+PowerUpCascoFactory ..|> PowerUpFactory
+PowerUpEstrellaFactory ..|> PowerUpFactory
+PowerUpGranadaFactory ..|> PowerUpFactory

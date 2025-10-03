@@ -1,5 +1,6 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
 import modelo.excepciones.BalaNulaError;
 import modelo.excepciones.BaseNulaError;
 import modelo.excepciones.BloqueNuloError;
@@ -9,9 +10,14 @@ import modelo.interfaces.ResolucionColisiones;
 
 public class Intersecciones implements ResolucionColisiones {
     private Reloj relojActual;
+    private RegistroEventos eventos;
 
     public void prepararTick(Reloj reloj) {
         this.relojActual = reloj;
+    }
+
+    public void setRegistroEventos(RegistroEventos eventos) {
+        this.eventos = eventos;
     }
 
     @Override
@@ -32,6 +38,12 @@ public class Intersecciones implements ResolucionColisiones {
             throw new BloqueNuloError();
         }
         ImpactoBloque impacto = bloque.reaccionarAlImpacto(bala);
+        if (eventos != null) {
+            EventoSonido evento = impacto.getEvento();
+            if (evento != null) {
+                eventos.registrar(evento);
+            }
+        }
         if(impacto.destruirBala) {
             bala.destruir();
         }
@@ -39,20 +51,6 @@ public class Intersecciones implements ResolucionColisiones {
             bloque.destruir();
         }
     }
-    /*
-    @Override
-    public void resolver(Bala bala, TanqueBridge enemigo) {
-        if (bala == null) {
-            throw new BalaNulaError();
-        }
-        if(enemigo == null) {
-            throw new TanqueNuloError();
-        }
-        bala.herir(enemigo);
-        bala.destruir();
-    }
-
-     */
 
     @Override
     public void resolver(Bala bala, TanqueBridge tanque) {
@@ -62,12 +60,7 @@ public class Intersecciones implements ResolucionColisiones {
         if(tanque == null) {
             throw new TanqueNuloError();
         }
-        if (bala.esJugador() && tanque.getOrigenBala() == OrigenBala.JUGADOR) {
-            tanque.congelar(relojActual);
-        } else {
-            bala.herir(tanque);
-        }
-        bala.destruir();
+        tanque.recibirImpacto(bala, relojActual);
     }
 
     @Override

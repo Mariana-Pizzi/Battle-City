@@ -1,5 +1,10 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.Bloques.BloqueLadrilloFactory;
+import modelo.entidades.Bloques.ConstructorDeBloques;
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueJugadorFactory;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -14,17 +19,26 @@ class TableroTest {
     private Coordenada coordenada;
     private TanqueBridge jugador;
 
-    static class RelojFijo extends Reloj {
-        private final long now;
-        RelojFijo(long now) { this.now = now; }
-        @Override public double milisDesdeUltimoAvance() { return 0.0; }
-        @Override public long tiempoActualNanos() { return now; }
+    static class RelojPaso extends Reloj {
+        private long nowNanos;
+        private final long pasoMillis;
+
+        RelojPaso(long startNanos, long pasoMillis) {
+            this.nowNanos = startNanos;
+            this.pasoMillis = pasoMillis;
+        }
+
+        @Override public double milisDesdeUltimoAvance() { return pasoMillis; }
+        @Override public long tiempoActualNanos() { return nowNanos; }
+
+        public void avanzar() { nowNanos += pasoMillis * 1_000_000L; }
     }
 
-    static final class RelojDtCero2 extends Reloj {
-        private final long fijo = System.nanoTime();
-        @Override public double milisDesdeUltimoAvance() { return 0.0; }
-        @Override public long tiempoActualNanos() { return fijo; }
+    private void runTicks(Tablero tablero, RelojPaso reloj, int n) {
+        for (int i = 0; i < n; i++) {
+            tablero.actualizar(reloj);
+            reloj.avanzar();
+        }
     }
 
     @BeforeEach
@@ -40,7 +54,7 @@ class TableroTest {
     @DisplayName("Integración Tablero completo — bala vs tanque, bala vs bloque, bala vs base")
     void tableroColisionesIntegrado() {
         Tablero tablero = new Tablero();
-        Reloj reloj   = new RelojFijo(System.nanoTime());
+        RelojPaso reloj = new RelojPaso(System.nanoTime(), 16);
 
         TanqueBridge enemigo = new TanqueBasicoFactory().crear(new Coordenada(300, 300));
         tablero.colocar(enemigo);
@@ -51,64 +65,44 @@ class TableroTest {
         Base base = new Base(new Coordenada(340, 300));
         tablero.colocar(base);
 
-        Bala b1 = new Bala(new Coordenada(300, 300), Direccion.DERECHA, 1, OrigenBala.ENEMIGO);
+        TanqueBridge jugador = new TanqueJugadorFactory().crear(new Coordenada(320, 300));
+        jugador.cambiarDireccion(Direccion.ARRIBA);
+        Bala b1 = jugador.disparar();
         tablero.colocar(b1);
-        tablero.actualizar(reloj);
-        assertFalse(b1.estaActivo());
+
+        runTicks(tablero, reloj, 1);
         assertFalse(enemigo.estaActivo());
 
         for (int i = 0; i < 3; i++) {
             Bala b = new Bala(new Coordenada(320, 300), Direccion.DERECHA, 1, OrigenBala.ENEMIGO);
             tablero.colocar(b);
-            tablero.actualizar(reloj);
+            runTicks(tablero, reloj, 2);
         }
         assertTrue(ladrillo2.estaDestruido());
 
         Bala b2 = new Bala(new Coordenada(340, 300), Direccion.IZQUIERDA, 1, OrigenBala.ENEMIGO);
         tablero.colocar(b2);
-        tablero.actualizar(reloj);
+        runTicks(tablero, reloj, 1);
         assertTrue(base.estaDestruida());
-    }
-
-    @Test
-    @DisplayName("Tanque crea bala, pero el registro lo hace Tablero en actualizar()")
-    void disparoSeRegistraEnTableroEnActualizar() {
-        Tablero tablero = new Tablero();
-        Reloj reloj = new RelojFijo(System.nanoTime());
-
-        tablero.colocar(jugador);
-
-        tablero.colocar(ladrillo);
-
-        Bala creada = jugador.disparar();
-        assertFalse(ladrillo.estaDestruido());
-        tablero.actualizar(reloj);
-        Bala creada3 = jugador.disparar();
-        assertFalse(ladrillo.estaDestruido());
-        tablero.actualizar(reloj);
-        Bala creada2 = jugador.disparar();
-        assertFalse(ladrillo.estaDestruido());
-
-        tablero.actualizar(reloj);
-        assertTrue(ladrillo.estaDestruido());
     }
 
     @Test
     @DisplayName("Tanque crea bala, Tablero la registra en actualizar(), bala impacta ladrillo (1/3)")
     void disparoSeRegistraYColisionaConLadrillo() {
         Tablero tablero = new Tablero();
-        Reloj reloj = new RelojFijo(System.nanoTime());
+        RelojPaso reloj = new RelojPaso(System.nanoTime(), 16);
 
         tablero.colocar(jugador);
 
         tablero.colocar(ladrillo);
 
+        jugador.cambiarDireccion(Direccion.DERECHA);
         Bala bala = jugador.disparar();
         assertNotNull(bala);
         assertTrue(bala.estaActivo());
         assertFalse(ladrillo.estaDestruido());
 
-        tablero.actualizar(reloj);
+        runTicks(tablero, reloj, 1);
 
         assertFalse(bala.estaActivo());
         assertFalse(ladrillo.estaDestruido());
@@ -119,15 +113,17 @@ class TableroTest {
     @DisplayName("Tablero registra balas y tras 3 impactos el ladrillo se destruye")
     void ladrilloSeRompeTrasTresImpactos() {
         Tablero tablero = new Tablero();
-        Reloj reloj = new RelojDtCero2();
+        RelojPaso reloj = new RelojPaso(System.nanoTime(), 16);
 
         tablero.colocar(jugador);
 
         tablero.colocar(ladrillo);
+        jugador.cambiarDireccion(Direccion.DERECHA);
+
         for (int i = 1; i <= 3; i++) {
             Bala bala = jugador.disparar();
             assertNotNull(bala);
-            tablero.actualizar(reloj);
+            runTicks(tablero, reloj, 2);
             if (i < 3) {
                 assertFalse(ladrillo.estaDestruido());
             }

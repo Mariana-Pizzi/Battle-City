@@ -1,0 +1,78 @@
+class Bloque {
+    - coordenada : Coordenada
+    - tamano : Tamano
+    - destruido : boolean
+    - terreno : TerrenoStrategy
+    - resistencia : ResistenciaStrategy
+    - impacto : ImpactoStrategy
+    - spriteId : IdSprite
+    + Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, IdSprite spriteId)
+    + permitePasoDe(Transitable transitable) : boolean
+    + reaccionarAlImpacto(Bala bala) : ImpactoBloque
+    + destruir()
+    + estaDestruido() : boolean
+}
+
+class ConstructorDeBloques {
+    + crearBloque(Coordenada coordenada, BloqueFactory fabrica): Bloque
+}
+
+interface BloqueFactory {
+    crearTerreno() : TerrenoStrategy
+    crearResistencia() : ResistenciaStrategy
+    crearImpacto() : ImpactoStrategy
+}
+
+class BloqueAceroFactory {}
+
+class BloqueAguaFactory {}
+
+class BloqueBosqueFactory {}
+
+class BloqueLadrilloFactory{}
+
+class TerrenoSolido{}
+class TerrenoLiquido{}
+class TerrenoCamuflaje{}
+
+
+interface ResistenciaStrategy {
+    recibirDano(Bloque bloque, int dano)
+    estaDestruido() : boolean
+}
+
+interface TerrenoStrategy {
+    permitePasoDe(TanqueBridge t) : boolean
+    permitePasoDe(Bala b) : boolean
+}
+
+interface ImpactoStrategy {
+    resolverImpacto(Bloque bloque, Bala bala) : ImpactoBloque
+}
+
+class ImpactoPasante {}
+class ImpactoIndestructible {}
+class ImpactoConResistencia {}
+
+ResistenciaIndestructible ..|> ResistenciaStrategy
+ResistenciaConVida ..|> ResistenciaStrategy
+
+TerrenoSolido ..|> TerrenoStrategy
+TerrenoLiquido ..|> TerrenoStrategy
+TerrenoCamuflaje ..|> TerrenoStrategy
+
+ImpactoPasante ..|> ImpactoStrategy
+ImpactoIndestructible ..|> ImpactoStrategy
+ImpactoConResistencia ..|> ImpactoStrategy
+
+BloqueFactory --> TerrenoStrategy
+BloqueFactory --> ResistenciaStrategy
+BloqueFactory --> ImpactoStrategy
+
+ConstructorDeBloques ..> BloqueFactory
+ConstructorDeBloques --> Bloque
+
+BloqueAceroFactory ..|> BloqueFactory
+BloqueAguaFactory ..|> BloqueFactory
+BloqueBosqueFactory ..|> BloqueFactory
+BloqueLadrilloFactory ..|> BloqueFactory

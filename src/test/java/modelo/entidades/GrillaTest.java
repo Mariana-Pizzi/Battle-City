@@ -2,8 +2,7 @@ package modelo.entidades;
 
 import modelo.excepciones.CoordenadasFueraGrillaError;
 import modelo.excepciones.NumeroInvalidoError;
-import modelo.interfaces.Entidad;
-import modelo.interfaces.Visitor;
+import modelo.interfaces.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -16,7 +15,7 @@ class GrillaTest {
     private int FILAS = 30;
     private int TAMANO = 20;
 
-    static class EntidadPrueba implements Entidad {
+    static class EntidadPrueba implements Posicionable, Delimitable, Visitable {
         private Coordenada coordenada;
         private Tamano tamano;
 
@@ -53,7 +52,7 @@ class GrillaTest {
     class EntidadDentroDeLimites {
         @Test
         void testCrearEntidadDentroDeLimitesDebeDevolverTrue(){
-            Entidad e = new EntidadPrueba(5, 5, 5, 5);
+            EntidadPrueba e = new EntidadPrueba(5, 5, 5, 5);
             assertTrue(grilla.entidadDentroDeLimites(e));
         }
 
@@ -61,33 +60,33 @@ class GrillaTest {
         void testEntidadTocandoBordeDerechoYInferiorDebeDevolverTrue() {
             int mapaAnchoPx = COLS * TAMANO;
             int mapaAltoPx  = FILAS * TAMANO;
-            Entidad e = new EntidadPrueba(mapaAnchoPx - 4, mapaAltoPx - 4, 4, 4);
+            EntidadPrueba e = new EntidadPrueba(mapaAnchoPx - 4, mapaAltoPx - 4, 4, 4);
             assertTrue(grilla.entidadDentroDeLimites(e));
         }
 
         @Test
         void testEntidadQueSePasa1PixelPorLaDerechaDebeDevolverFalse() {
             int mapaAnchoPx = COLS * TAMANO;
-            Entidad e = new EntidadPrueba(mapaAnchoPx - 4 + 1, 0, 4, 4);
+            EntidadPrueba e = new EntidadPrueba(mapaAnchoPx - 4 + 1, 0, 4, 4);
             assertFalse(grilla.entidadDentroDeLimites(e));
         }
 
         @Test
         void testEntidadQueSePasa1PixelPorAbajoDebeDevolverFalse() {
             int mapaAltoPx = FILAS * TAMANO;
-            Entidad e = new EntidadPrueba(0, mapaAltoPx - 4 + 1, 4, 4);
+            EntidadPrueba e = new EntidadPrueba(0, mapaAltoPx - 4 + 1, 4, 4);
             assertFalse(grilla.entidadDentroDeLimites(e));
         }
 
         @Test
         void testEntidadConPosicionXNegativaDebeDevolverFalse() {
-            Entidad e = new EntidadPrueba(-1, 0, 2, 2);
+            EntidadPrueba e = new EntidadPrueba(-1, 0, 2, 2);
             assertFalse(grilla.entidadDentroDeLimites(e));
         }
 
         @Test
         void testEntidadConPosicionYNegativaDebeDevolverFalse() {
-            Entidad e = new EntidadPrueba(0, -1, 2, 2);
+            EntidadPrueba e = new EntidadPrueba(0, -1, 2, 2);
             assertFalse(grilla.entidadDentroDeLimites(e));
         }
     }

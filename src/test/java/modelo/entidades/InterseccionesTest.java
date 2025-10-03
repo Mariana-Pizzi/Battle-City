@@ -1,5 +1,9 @@
 package modelo.entidades;
 
+import modelo.entidades.Bloques.*;
+import modelo.entidades.Tanques.TanqueBasicoFactory;
+import modelo.entidades.Tanques.TanqueBlindadoFactory;
+import modelo.entidades.Tanques.TanqueJugadorFactory;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -13,6 +17,9 @@ class InterseccionesTest {
     private Bala bala1;
     private Bala bala2;
     private Bala bala3;
+    private Bala balaE1;
+    private Bala balaE2;
+    private Bala balaE3;
     private Coordenada coordenada;
     private TanqueBridge tanque;
     private ConstructorDeBloques constructor;
@@ -34,6 +41,10 @@ class InterseccionesTest {
         bala1 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
         bala2 = new Bala(coordenada,Direccion.IZQUIERDA,1, OrigenBala.ENEMIGO);
         bala3 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.ENEMIGO);
+
+        balaE1 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.JUGADOR);
+        balaE2 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.JUGADOR);
+        balaE3 = new Bala(coordenada,Direccion.DERECHA,1, OrigenBala.JUGADOR);
 
         tanque = new TanqueJugadorFactory().crear(coordenada);
 
@@ -121,8 +132,8 @@ class InterseccionesTest {
         @DisplayName("EnemigoBasico debe desactivarse luego de 1 impacto")
         void testBalaVsTanqueEnemigoBasico() {
             TanqueBridge basico = new TanqueBasicoFactory().crear(coordenada);
-            colision.resolver(bala1, basico);
-            assertFalse(bala1.estaActivo());
+            colision.resolver(balaE1, basico);
+            assertFalse(balaE1.estaActivo());
             assertFalse(basico.estaActivo());
         }
 
@@ -130,16 +141,16 @@ class InterseccionesTest {
         @DisplayName("EnemigoBlindado debe desactivarse luego de 3 impactos")
         void testBalaVsTanqueEnemigoBlindado() {
             TanqueBridge blindado = new TanqueBlindadoFactory().crear(coordenada);
-            colision.resolver(bala1, blindado);
-            assertFalse(bala1.estaActivo());
+            colision.resolver(balaE1, blindado);
+            assertFalse(balaE1.estaActivo());
             assertTrue(blindado.estaActivo());
 
-            colision.resolver(bala2, blindado);
-            assertFalse(bala2.estaActivo());
+            colision.resolver(balaE2, blindado);
+            assertFalse(balaE2.estaActivo());
             assertTrue(blindado.estaActivo());
 
-            colision.resolver(bala3, blindado);
-            assertFalse(bala3.estaActivo());
+            colision.resolver(balaE3, blindado);
+            assertFalse(balaE3.estaActivo());
             assertFalse(blindado.estaActivo());
         }
     }

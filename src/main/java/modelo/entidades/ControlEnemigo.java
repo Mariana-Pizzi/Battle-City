@@ -23,7 +23,7 @@ public class ControlEnemigo implements ControlTanque {
 
     @Override
     public void mover(TanqueBridge t) {
-        if (defensa.puedeMoverse()) movimiento.mover(t.getCoordenada(), t.getDireccion(), t.getVelocidadPx());
+        if (defensa.puedeMoverse()) movimiento.mover(t);
     }
 
     @Override
