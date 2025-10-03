@@ -25,13 +25,6 @@ class Nivel {
   + actualizar(reloj : Reloj)
 }
 
-class Tablero {
-  - celdasAncho : int
-  - celdasAlto : int
-  - celdas : Celda[][]
-  + enRango() : boolean
-}
-
 class CargadorNivelXML {
   - rutaXSD : String
   - rutasXml : List<String>
