@@ -4,7 +4,7 @@ import modelo.excepciones.DanoNegativoError;
 import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
 
-public class Base implements Destructible, Posicionable, Delimitable, Visitable, Colocable {
+    public class Base implements Destructible, Delimitable, Colocable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     private Coordenada coordenada;

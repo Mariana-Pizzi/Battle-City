@@ -1,0 +1,210 @@
+class SistemaColisiones {
+    + SistemaColisiones(SistemaPowerUps powerUps)
+    - resolverBalaVsBala(Tablero tablero)
+    - resolverBalaVsBloque(Tablero tablero)
+    - resolverBalaVsEnemigo(Tablero tablero)
+    - resolverBalaVsJugador(Tablero tablero)
+    - resolverBalaVsBase(Tablero tablero)
+    - aplicarMovimientosPendientes(Tablero tablero)
+    - moverSiSePuede(Tablero tablero, TanqueBridge t, Coordenada d)
+    - puedeAvanzar(Tablero tablero, TanqueBridge t, Coordenada d) : boolean
+    + resolverColisiones(Tablero tablero, Reloj reloj)
+    + prepararTick(Reloj reloj)
+}
+
+class Intersecciones {
+    - reloj : Reloj
+    - eventos : RegistroEventos
+    + prepararTick(Reloj reloj)
+    + intersecta(Delimitable a, Delimitable b) : boolean
+}
+
+interface ResolucionColisiones {
+    + resolver(Bala unaBala, Bala otraBala)
+    + resolver(Bala bala, Base base)
+    + resolver(Bala bala, Bloque bloque)
+    + resolver(Bala bala, TanqueBridge tanque)
+    + resolver(Bloque bloque, TanqueBridge tanque) : boolean
+}
+
+class SistemaPowerUps {
+    - random : Random
+    - registro : Map<String, PowerUpFactory>
+    - crearPowerUpAleatorio() : PowerUp
+    + resolverPowerUpVsJugador(Intersecciones intersecciones, Tablero tablero, Reloj reloj)
+    + intentarDropearPowerUp()
+}
+
+class PowerUp {
+    # activo : boolean
+    - efecto : PowerUpEfecto
+    - spriteId : IdSprite
+    + PowerUp(Coordenada coordenada, PowerUpEfecto efecto, IdSprite spriteId)
+    # consumir()
+    + estaActivo() : boolean
+    + aplicar(TanqueBridge jugador, Tablero tablero, Reloj reloj)
+}
+
+class Coordenada {
+    - x : double
+    - y : double
+    + Coordenada(Random rand)
+    + Coordenada(double x, double y)
+    + esquinaDesdeCentro() : Coordenada
+    + estaEnMismoLugar(Coordenada otraCoordenada) : boolean
+    + trasladar(int x, int y, double velocidadPx)
+}
+
+class Tamano {
+    - ancho : int
+    - largo : int
+    + Tamano(int ancho, int largo)
+}
+
+class Bala {
+    - dano : int
+    - velocidadPx : int
+    - activo : boolean
+    + Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen)
+    + esMismoEquipo(TanqueBridge tanque) : boolean
+    + herir(Destructible destructible)
+    + destruir()
+    + estaActivo() : boolean
+    + mover(double dt)
+}
+
+class Bloque {
+    - coordenada : Coordenada
+    - tamano : Tamano
+    - destruido : boolean
+    - terreno : TerrenoStrategy
+    - resistencia : ResistenciaStrategy
+    - impacto : ImpactoStrategy
+    - spriteId : IdSprite
+    + Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, IdSprite spriteId)
+    + permitePasoDe(Transitable transitable) : boolean
+    + reaccionarAlImpacto(Bala bala) : ImpactoBloque
+    + destruir()
+    + estaDestruido() : boolean
+}
+
+class Base {
+    - destruida : boolean
+    - vida : int
+    - eventos : RegistroEventos
+    + Base(Coordenada coordenada
+    + estaDestruida() : boolean
+}
+
+class TanqueBridge {
+    - velocidadPx : int
+    - fuerzaDisparo : int
+    - vida : int
+    - activo : boolean
+    - aspecto : AspectoTanque
+    - eventos : RegistroEventos
+    - control : ControlTanque
+    + TanqueBridge(Coordenada coord, int vida, int velocidadPx, int fuerzaDisparo, ControlTanque control, AspectoTanque aspecto)
+    + mejorarDisparo(int fuerza)
+    + solicitarMovimiento(Coordenada coordenadaFutura)
+    + solicitarMovimiento()
+    + consumirMovimientoPendiente() : Coordenada
+    + quitarVida(int dano)
+    + estaActivo(): boolean
+    + hacerInvulnerable(long ms, Reloj r)
+    + recibirImpacto(Bala bala, Reloj r)
+}
+
+enum OrigenBala {
+    JUGADOR,
+    ENEMIGO
+}
+
+enum Direccion {
+    ARRIBA(0, -1),
+    ABAJO(0, 1),
+    DERECHA(1, 0),
+    IZQUIERDA(-1, 0);
+
+    - valorEnX : int
+    - valorEnY : int
+    + Direccion(int valorEnX, int valorEnY)
+}
+
+interface Delimitable {
+    + delimitar() : Rect
+}
+
+interface Colocable {
+    + colocarEn(Tablero tablero)
+}
+
+interface Posicionable {
+    + getTamano() : Tamano
+    + getCoordenada() : Coordenada
+}
+
+interface Visitable {
+    + aceptar(Visitor visitor)
+}
+
+interface Movible {
+    + void mover()
+}
+
+interface Actualizable {
+    + actualizar(Reloj reloj)
+}
+
+interface Transitable {
+    + permitePasoCon(TerrenoStrategy terreno) : boolean
+}
+
+interface Destructible {
+    + recibirDano(int dano);
+}
+
+SistemaColisiones o-- Intersecciones
+SistemaColisiones o-- SistemaPowerUps
+SistemaColisiones o-- "*" Bala
+SistemaColisiones ..> TanqueBridge
+SistemaColisiones ..> Coordenada
+
+Intersecciones ..|> ResolucionColisiones
+Intersecciones ..> Bala
+Intersecciones ..> Bloque
+Intersecciones ..> TanqueBridge
+Intersecciones ..> Base
+
+SistemaPowerUps o-- PowerUp
+
+PowerUp ..|> Delimitable
+PowerUp ..|> Colocable
+PowerUp o-- Coordenada
+PowerUp o-- Tamano
+
+Colocable --|> Posicionable
+Colocable --|> Visitable
+
+Bala o-- Coordenada
+Bala o-- Direccion
+Bala o-- OrigenBala
+Bala ..|> Movible
+Bala ..|> Actualizable
+Bala ..|> Colocable
+Bala ..|> Delimitable
+Bala ..|> Transitable
+
+Bloque ..|> Delimitable
+Bloque ..|> Colocable
+Bloque ..|> Destructible
+
+Base o-- Coordenada
+Base o-- Tamano
+Base ..|> Destructible
+Base ..|> Delimitable
+Base ..|> Colocable
+
+TanqueBridge o-- Coordenada
+TanqueBridge o-- Tamano
+TanqueBridge o-- Bala

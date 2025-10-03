@@ -6,7 +6,7 @@ import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
 import vistas.sprites.IdSprite;
 
-public class Bloque implements Posicionable, Delimitable, Visitable, Colocable, Destructible {
+public class Bloque implements Delimitable, Colocable, Destructible {
     public static final Tamano TAMANO = new Tamano(20,20);
 
     private Coordenada coordenada;

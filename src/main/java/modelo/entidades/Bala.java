@@ -3,7 +3,7 @@ package modelo.entidades;
 import modelo.excepciones.*;
 import modelo.interfaces.*;
 
-public class Bala implements Movible, Actualizable, Colocable, Posicionable, Delimitable, Visitable, Transitable {
+public class Bala implements Movible, Actualizable, Colocable, Delimitable, Transitable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
     private Coordenada coordenada;

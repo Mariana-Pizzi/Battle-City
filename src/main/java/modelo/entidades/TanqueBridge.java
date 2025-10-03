@@ -58,13 +58,6 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
         return aspecto;
     }
 
-    public void definirAspecto(AspectoTanque nuevoAspecto) {
-        if (nuevoAspecto == null) {
-            throw new TanqueNuloError();
-        }
-        this.aspecto = nuevoAspecto;
-    }
-
     public void setRegistroEventos(RegistroEventos eventos) {
         this.eventos = eventos;
     }
@@ -119,7 +112,7 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Direccio
         control.recibirDano(this, dano);
     }
 
-    void quitarVida(int dano) {
+    public void quitarVida(int dano) {
         vida -= dano;
         if (vida <= 0) activo = false;
     }
