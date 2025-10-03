@@ -1,0 +1,195 @@
+class YABC {
+  - nivelActual: Nivel
+  + YABC(cantidadJugadores : int)
+  - reiniciar()
+  - cargarJugadores(cantidadJugadores : int)
+  - iniciarNivel(indiceNivel : int)
+  + actualizar(reloj : Reloj)
+  + consumirEventosSonido() : List<EventoSonido>
+  + tieneMasNiveles()
+  + avanzarAlSiguienteNivel()
+}
+
+class Nivel {
+  - tjugador : List<TanqueBridge>
+  - enemigos : List<TanqueBridge>
+  - base : Base
+  - spawn : Spwan
+
+  + Nivel(tanques : List<TanqueBridge>, base : Base , bloques : List<Bloque>, enemigos : List<TanqueBridge> )
+  - llenarTablero()
+  - verificarEnemigosVivos()
+  + nivelSuperado(): boolean
+  + iniciar(jugadores : List<Jugador>)
+  + verificarEstadoNivel() : Estado
+  + actualizar(reloj : Reloj)
+}
+
+class Tablero {
+  - celdasAncho : int
+  - celdasAlto : int
+  - celdas : Celda[][]
+  + enRango() : boolean
+}
+
+class CargadorNivelXML {
+  - rutaXSD : String
+  - rutasXml : List<String>
+  - nivelesCargados : List<Nivel>
+  + CargadorNivelXML(ValidadorXML validador, ParserNivelXML parser, String rutaXSD, List<String> rutaNivelesXML)
+  - cargarUnNivel(String rutaXml) : Nivel
+  + cargarNivelesDesdeXML() : List<Nivel>
+}
+
+class ParserNivelXML {
+  - fabricaPorTipo : Map<String, BloqueFactory>
+  - constructor : ConstructorDeBloques
+  - enemigoFactoryPorTipo : Map<String, TanqueFactory>
+  + ParserNivelXML(Map<String, BloqueFactory> fabricaPorTipo)
+  - crearRegistroEnemigos() : Map<String, TanqueFactory>
+  - parsearTanquesJugadores(Element level) : List<TanqueBridge>
+  - parsearEnemigos(Element level) : EnemigosParseados
+  - parsearBloques(Element level) : BloquesParseados
+}
+
+class ValidadorXML {
+    + validar(InputStream xml, InputStream xsd, String systemId)
+}
+
+class Reloj {
+    - instanteAnteriorNanos : long
+    - ultimoDeltaMs : double
+    + avanzar()
+    + milisDesdeUltimoAvance() : double
+    + tiempoActualNanos(): long
+}
+
+class Jugador {
+    - tanque : TanqueBridge
+    + Jugador(int id)
+    + asignarTanque(TanqueBridge tanque)
+}
+
+class RegistroEventos {
+    - eventos : List<EventoSonido>
+    + registrar(EventoSonido evento)
+    + consumir() : List<EventoSonido>
+}
+
+enum Estado {
+    CORRIENDO,
+    DERROTA,
+    VICTORIA
+}
+
+class Tablero {
+    - enemigos : List<TanqueBridge>
+    - jugadores : List<TanqueBridge>
+    - balas : List<Bala>
+    - base : Base
+    - spawn : Spawn
+    - powerUp :
+    - sistemaColisiones : SistemaColisiones
+    - sistemaPowerUps : SistemaPowerUps
+    - registrarNuevasBalas()
+    + colocar(Colocable colocable)
+    + hayJugadoresVivos() : boolean
+    + eliminarBalaFuera()
+    + dentroDeLimites(Rect rect) : boolean
+    + destruirEnemigos()
+}
+
+class Rect {
+    - x : double
+    - y : double
+    - largo : double
+    - ancho : double
+    + Rect(Coordenada coordenada, Tamano tamano)
+    + intersecta(Rect otroRect) : boolean
+    + estaDentroDe(Rect limite) : boolean
+}
+
+class Grilla {
+    - cantidadColumnas : int
+    - cantidadFilas : int
+    - tamanoCeldaPixeles : int
+    - tamano : Tamano
+    - dentroDeLimites(int fila, int columna) : boolean
+    + entidadDentroDeLimites(Delimitable e) : boolean
+    + conversionCelda(double posicionX, double posicionY) : Celda
+}
+
+class Celda {
+    - columna : int
+    - fila : int
+    - ocupado : boolean
+    + Celda(int fila, int columna)
+    + ocupar()
+}
+
+class Bloque {
+    - coordenada : Coordenada
+    - tamano : Tamano
+    - destruido : boolean
+    - terreno : TerrenoStrategy
+    - resistencia : ResistenciaStrategy
+    - impacto : ImpactoStrategy
+    - spriteId : IdSprite
+    + Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, IdSprite spriteId)
+    + permitePasoDe(Transitable transitable) : boolean
+    + reaccionarAlImpacto(Bala bala) : ImpactoBloque
+    + destruir()
+    + estaDestruido() : boolean
+}
+
+interface Actualizable {
+    + actualizar(Reloj reloj)
+}
+
+interface ParseableXML {
+    + parse(InputStream xml) : Nivel
+}
+
+interface Visitor {
+    + visitarBloque(Bloque b)
+    + visitarBase(Base b)
+    + visitarSpawn(Spawn s)
+    + visitarTanqueEnemigo(TanqueBridge te)
+    + visitarTanqueJugador(TanqueBridge tj)
+    + visitarBala(Bala b)
+    + visitarPowerUp(PowerUp p)
+}
+
+interface Delimitable {
+    + delimitar(): Rect
+}
+
+YABC o-- CargadorNivelXML
+YABC o-- "3" Nivel
+YABC ..> Reloj
+YABC o-- "1..2" Jugador
+YABC o-- RegistroEventos
+YABC o-- Estado
+
+Nivel ..|> Actualizable
+Nivel o-- RegistroEventos
+Nivel o-- Estado
+Nivel o-- Tablero
+Nivel o-- "*" Bloque
+
+CargadorNivelXML o-- ValidadorXML
+CargadorNivelXML o-- ParserNivelXML
+CargadorNivelXML o-- "3" Nivel
+
+ParserNivelXML ..|> ParseableXML
+
+Tablero ..|> Actualizable
+Tablero ..|> Visitor
+Tablero o-- "*" Bloque
+Tablero o-- Grilla
+Tablero o-- RegistroEventos
+Tablero ..> Rect
+
+Rect ..|> Delimitable
+
+Grilla ..> Celda
