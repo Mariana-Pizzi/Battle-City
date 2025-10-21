@@ -4,7 +4,7 @@ import modelo.entidades.*;
 import modelo.interfaces.*;
 import vistas.sprites.IdSprite;
 
-public class PowerUp implements Delimitable, Colocable {
+public class PowerUp implements Delimitable, Posicionable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     protected Coordenada coordenada;
@@ -53,15 +53,5 @@ public class PowerUp implements Delimitable, Colocable {
     @Override
     public Rect delimitar() {
         return new Rect(coordenada, tamano);
-    }
-
-    @Override
-    public void colocarEn(Tablero tablero) {
-        tablero.colocar(this);
-    }
-
-    @Override
-    public void aceptar(Visitor visitor){
-        visitor.visitarPowerUp(this);
     }
 }

@@ -21,8 +21,6 @@ public class Tablero implements Visitor, Actualizable {
     private List<TanqueBridge> jugadores;
     private List<Bala> balas;
     private Base base;
-    private Spawn spawn;
-    private PowerUp powerUp;
     private RegistroEventos eventos;
     private SistemaColisiones sistemaColisiones;
     private SistemaPowerUps sistemaPowerUps;
@@ -79,11 +77,6 @@ public class Tablero implements Visitor, Actualizable {
     }
 
     @Override
-    public void visitarSpawn(Spawn s)  {
-        this.spawn = s;
-    }
-
-    @Override
     public void visitarTanqueEnemigo(TanqueBridge te) {
         if (eventos != null) {
             te.setRegistroEventos(eventos);
@@ -106,12 +99,6 @@ public class Tablero implements Visitor, Actualizable {
         }
         balas.add(b);
     }
-
-    @Override
-    public void visitarPowerUp(PowerUp pu) {
-        this.powerUp = pu;
-    }
-
 
     public void eliminarBalaFuera() {
         Iterator<Bala> balaIt = balas.iterator();

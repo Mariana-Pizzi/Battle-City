@@ -38,7 +38,6 @@ public class Nivel implements Actualizable {
         }
 
         tablero.colocar(base);
-        tablero.colocar(spawn);
     }
 
     private boolean verificarEnemigosVivos() {

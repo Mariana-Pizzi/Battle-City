@@ -4,18 +4,16 @@ import modelo.entidades.Tanques.TanqueBasicoFactory;
 import modelo.entidades.Tanques.TanqueBlindadoFactory;
 import modelo.entidades.Tanques.TanquePotenteFactory;
 import modelo.entidades.Tanques.TanqueRapidoFactory;
-import modelo.excepciones.VisitorNuloError;
 import modelo.interfaces.*;
 
 import java.util.Random;
 import java.util.List;
 
-public class Spawn implements Colocable, Delimitable {
+public class Spawn {
     private static final long DURACION_MS = 60_000_000_000L; // 60s = 1m
     private static final int  LIMITE_TOTAL = 5;
     private static final int  MIN_INTERVALO_SPAWN_MS = 1_000;
     private static final int  MAX_INTERVALO_SPAWN_MS = 5_000;
-    public static final Tamano TAMANO = new Tamano(20,20);
 
     private Random random;
     private List<TanqueFactory> fabricasEnemigos;
@@ -23,16 +21,12 @@ public class Spawn implements Colocable, Delimitable {
     private int generadoTotal;
     private long ventanaInicioNanos;
     private long proximoSpawnNanos;
-    private Coordenada coordenada;
-    private Tamano tamano;
 
     public Spawn() {
         this(LIMITE_TOTAL);
     }
 
     public Spawn(int totalPendientes) {
-        this.coordenada = new Coordenada(0,0);
-        this.tamano = TAMANO;
         this.ventanaInicioNanos = 0L;
         this.random = new Random();
         this.fabricasEnemigos = List.of(
@@ -113,33 +107,4 @@ public class Spawn implements Colocable, Delimitable {
             }
         }
     }
-
-    @Override
-    public Coordenada getCoordenada() {
-        return coordenada;
-    }
-
-    @Override
-    public Tamano getTamano() {
-        return tamano;
-    }
-
-    @Override
-    public Rect delimitar() {
-        return new Rect(coordenada, tamano);
-    }
-
-    @Override
-    public void aceptar(Visitor visitor) {
-        if (visitor == null){
-            throw new VisitorNuloError();
-        }
-        visitor.visitarSpawn(this);
-    }
-
-    @Override
-    public void colocarEn(Tablero tablero) {
-        aceptar(tablero);
-    }
-
 }
