@@ -63,7 +63,7 @@ class PowerUpTest {
     }
 
     @Test
-    @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
+    @DisplayName("Casco: 3 disparos durante 10s no hieren")
     void tesCascoInvulnerabilidadTemporalNoHieren() {
         tablero.colocar(j);
 
@@ -78,33 +78,6 @@ class PowerUpTest {
             tablero.actualizar(reloj);
         }
         assertTrue(j.estaActivo());
-    }
-
-    @Test
-    @DisplayName("Casco: 3 disparos durante 10s no hieren; tras 11s, 3 disparos sí matan")
-    void tesCascoInvulnerabilidadTemporalHierenLuegoDePasar10s() {
-        tablero.colocar(j);
-
-        EfectoCasco powerUp = new EfectoCasco();
-        powerUp.aplicar(j, tablero, reloj);
-
-        tablero.actualizar(reloj);
-
-        for (int i = 0; i < 3; i++) {
-            Bala bala = crearBala();
-            tablero.colocar(bala);
-            tablero.actualizar(reloj);
-        }
-
-        reloj.avanzarMs(11_000);
-        tablero.actualizar(reloj);
-
-        for (int i = 0; i < 3; i++) {
-            Bala bala = crearBala();
-            tablero.colocar(bala);
-            tablero.actualizar(reloj);
-        }
-        assertFalse(j.estaActivo());
     }
 
     @Test

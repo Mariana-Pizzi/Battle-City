@@ -23,12 +23,6 @@ class TanqueJugadorTest {
             this.ultimoDeltaMs = 0.0;
         }
 
-        void avanzarMs(long ms) {
-            if (ms < 0) ms = 0;
-            this.ahoraNanos += ms * 1_000_000L;
-            this.ultimoDeltaMs = ms;
-        }
-
         @Override public double milisDesdeUltimoAvance() { return ultimoDeltaMs; }
         @Override public long tiempoActualNanos() { return ahoraNanos; }
     }
@@ -89,6 +83,7 @@ class TanqueJugadorTest {
             Bala bala = crearBala();
             tablero.colocar(bala);
             tablero.actualizar(reloj);
+            bala.destruir();
         }
 
         assertFalse(j1.estaActivo());

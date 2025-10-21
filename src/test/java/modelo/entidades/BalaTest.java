@@ -4,6 +4,7 @@ import modelo.interfaces.ControlTanque;
 import modelo.interfaces.Visitor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import vistas.sprites.AspectoTanque;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,7 +26,7 @@ class BalaTest {
     }
 
     private TanqueBridge nuevoTanque(int vida) {
-        return new TanqueBridge(coordenada, vida, 2, 1, new ControlTest(), "prueba");
+        return new TanqueBridge(coordenada, vida, 2, 1, new ControlTest(), AspectoTanque.ENEMIGO_REGULAR);
     }
 
     @BeforeEach

@@ -77,4 +77,31 @@ class BloqueTest {
         assertFalse(ladrillo.permitePasoDe(tanque));
     }
 
+    @Test
+    void testLadrilloSeRompeTras3Golpes() {
+        assertFalse(ladrillo.permitePasoDe(tanque));
+        for (int i = 0; i < 3; i++) {
+            Bala b = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
+            ladrillo.reaccionarAlImpacto(b);
+        }
+        assertTrue(ladrillo.estaDestruido());
+    }
+
+    @Test
+    void testAceroNoSeRompe() {
+        acero.reaccionarAlImpacto(bala);
+        assertFalse(acero.estaDestruido());
+    }
+
+    @Test
+    void testAguaNoSeRompe() {
+        agua.reaccionarAlImpacto(bala);
+        assertFalse(agua.estaDestruido());
+    }
+
+    @Test
+    void testBosqueNoSeRompe() {
+        bosque.reaccionarAlImpacto(bala);
+        assertFalse(bosque.estaDestruido());
+    }
 }

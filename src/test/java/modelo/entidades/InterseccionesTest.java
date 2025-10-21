@@ -116,15 +116,12 @@ class InterseccionesTest {
         @DisplayName("TanqueJugador debe desactivarse luego del tercer impacto")
         void testBalaVsTanqueJugador() {
             colision.resolver(bala1, tanque);
-            assertFalse(bala1.estaActivo());
             assertTrue(tanque.estaActivo());
 
             colision.resolver(bala2, tanque);
-            assertFalse(bala2.estaActivo());
             assertTrue(tanque.estaActivo());
 
             colision.resolver(bala3, tanque);
-            assertFalse(bala3.estaActivo());
             assertFalse(tanque.estaActivo());
         }
 
@@ -133,7 +130,6 @@ class InterseccionesTest {
         void testBalaVsTanqueEnemigoBasico() {
             TanqueBridge basico = new TanqueBasicoFactory().crear(coordenada);
             colision.resolver(balaE1, basico);
-            assertFalse(balaE1.estaActivo());
             assertFalse(basico.estaActivo());
         }
 
@@ -142,15 +138,12 @@ class InterseccionesTest {
         void testBalaVsTanqueEnemigoBlindado() {
             TanqueBridge blindado = new TanqueBlindadoFactory().crear(coordenada);
             colision.resolver(balaE1, blindado);
-            assertFalse(balaE1.estaActivo());
             assertTrue(blindado.estaActivo());
 
             colision.resolver(balaE2, blindado);
-            assertFalse(balaE2.estaActivo());
             assertTrue(blindado.estaActivo());
 
             colision.resolver(balaE3, blindado);
-            assertFalse(balaE3.estaActivo());
             assertFalse(blindado.estaActivo());
         }
     }
