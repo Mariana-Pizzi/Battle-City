@@ -2,11 +2,10 @@ package modelo.entidades;
 
 import modelo.excepciones.RelojNuloError;
 import modelo.excepciones.TanqueNuloError;
-import modelo.interfaces.ComportamientoIA;
 
 import java.util.Random;
 
-public class IAEstadoSimple implements ComportamientoIA {
+public class IAEstadoSimple {
     private static final long ATASCO_MAX_NS = 2_000_000_000L; //2s
     private static final Direccion[] DIRECCIONES = Direccion.values();
 
@@ -74,7 +73,6 @@ public class IAEstadoSimple implements ComportamientoIA {
         }
     }
 
-    @Override
     public void renovarComportamiento(TanqueBridge enemigo, Reloj reloj) {
         validarArgumentos(enemigo, reloj);
 

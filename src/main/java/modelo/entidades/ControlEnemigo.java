@@ -5,13 +5,13 @@ import modelo.interfaces.*;
 public class ControlEnemigo implements ControlTanque {
     private ComportamientoMovimiento movimiento;
     private ComportamientoDisparo disparo;
-    private ComportamientoIA ia;
+    private IAEstadoSimple ia;
     private ComportamientoDefensa defensa;
 
-    public ControlEnemigo(ComportamientoMovimiento mov, ComportamientoDisparo disp, ComportamientoIA ia) {
+    public ControlEnemigo(ComportamientoMovimiento mov, ComportamientoDisparo disp) {
         this.movimiento = mov;
         this.disparo = disp;
-        this.ia = ia;
+        this.ia = new IAEstadoSimple();
         this.defensa = new DefensaEnemigo();
     }
 
