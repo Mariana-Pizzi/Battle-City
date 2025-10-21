@@ -1,16 +1,15 @@
 package modelo.entidades;
 
 import modelo.interfaces.ComportamientoDefensa;
-import modelo.interfaces.ComportamientoDisparo;
 import modelo.interfaces.ComportamientoMovimiento;
 import modelo.interfaces.ControlTanque;
 
 public class ControlJugador implements ControlTanque {
     private ComportamientoMovimiento movimiento;
-    private ComportamientoDisparo disparo;
+    private Disparo disparo;
     private ComportamientoDefensa defensa;
 
-    public ControlJugador(ComportamientoMovimiento movimiento, ComportamientoDisparo disparo, ComportamientoDefensa defensa) {
+    public ControlJugador(ComportamientoMovimiento movimiento, Disparo disparo, ComportamientoDefensa defensa) {
         this.movimiento = movimiento;
         this.disparo = disparo;
         this.defensa = defensa;

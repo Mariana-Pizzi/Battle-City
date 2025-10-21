@@ -1,8 +1,6 @@
 package modelo.entidades;
 
-import modelo.interfaces.ComportamientoDisparo;
-
-public class Disparo implements ComportamientoDisparo {
+public class Disparo {
     private final long cooldownMs;
     private long ahoraNanos;
     private long disponibleDesdeNanos;
@@ -15,17 +13,14 @@ public class Disparo implements ComportamientoDisparo {
         this.fabrica = new FabricaDeBalas();
     }
 
-    @Override
     public void prepararTick(Reloj reloj) {
         this.ahoraNanos = reloj.tiempoActualNanos();
     }
 
-    @Override
     public boolean puedeDisparar(TanqueBridge tanque) {
         return (tanque.puedeDisparar() && ahoraNanos >= disponibleDesdeNanos);
     }
 
-    @Override
     public Bala disparar(TanqueBridge tanque) {
         if (!puedeDisparar(tanque)) {
             return null;
