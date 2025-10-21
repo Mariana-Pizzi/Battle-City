@@ -9,7 +9,6 @@ import modelo.entidades.TanqueBridge;
 import modelo.entidades.Tanques.*;
 import modelo.excepciones.CargarArchivoError;
 import modelo.interfaces.BloqueFactory;
-import modelo.interfaces.ParseableXML;
 import modelo.interfaces.TanqueFactory;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -20,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class ParserNivelXML implements ParseableXML {
+public class ParserNivelXML {
     private final Map<String, BloqueFactory> fabricaPorTipo;
     private final ConstructorDeBloques constructor;
     private final Map<String, TanqueFactory> enemigoFactoryPorTipo;
@@ -40,7 +39,6 @@ public class ParserNivelXML implements ParseableXML {
         return registro;
     }
 
-    @Override
     public Nivel parse(InputStream xmlBytes) {
         try {
             var dbf = javax.xml.parsers.DocumentBuilderFactory.newInstance();

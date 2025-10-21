@@ -6,9 +6,8 @@ import modelo.excepciones.BaseNulaError;
 import modelo.excepciones.BloqueNuloError;
 import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.Delimitable;
-import modelo.interfaces.ResolucionColisiones;
 
-public class Intersecciones implements ResolucionColisiones {
+public class Intersecciones {
     private Reloj relojActual;
     private RegistroEventos eventos;
 
@@ -20,7 +19,6 @@ public class Intersecciones implements ResolucionColisiones {
         this.eventos = eventos;
     }
 
-    @Override
     public void resolver(Bala unaBala, Bala otraBala) {
         if (unaBala == null || otraBala == null) {
             throw new BalaNulaError();
@@ -29,7 +27,6 @@ public class Intersecciones implements ResolucionColisiones {
         otraBala.destruir();
     }
 
-    @Override
     public void resolver(Bala bala, Bloque bloque) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -52,7 +49,6 @@ public class Intersecciones implements ResolucionColisiones {
         }
     }
 
-    @Override
     public void resolver(Bala bala, TanqueBridge tanque) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -63,7 +59,6 @@ public class Intersecciones implements ResolucionColisiones {
         tanque.recibirImpacto(bala, relojActual);
     }
 
-    @Override
     public void resolver(Bala bala, Base base) {
         if (bala == null) {
             throw new BalaNulaError();
@@ -75,7 +70,6 @@ public class Intersecciones implements ResolucionColisiones {
         bala.destruir();
     }
 
-    @Override
     public boolean resolver(Bloque bloque, TanqueBridge tanque) {
         if (bloque == null) {
             throw new BloqueNuloError();

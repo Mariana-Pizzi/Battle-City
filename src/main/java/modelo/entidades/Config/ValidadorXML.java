@@ -1,7 +1,6 @@
 package modelo.entidades.Config;
 
 import modelo.excepciones.ValidacionXMLException;
-import modelo.interfaces.ValidableXML;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
@@ -10,8 +9,7 @@ import javax.xml.validation.SchemaFactory;
 import java.io.IOException;
 import java.io.InputStream;
 
-public class ValidadorXML implements ValidableXML {
-    @Override
+public class ValidadorXML  {
     public void validar(InputStream xml, InputStream xsd, String systemId) {
         try {
             var validator = SchemaFactory
