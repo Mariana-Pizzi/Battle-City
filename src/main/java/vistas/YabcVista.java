@@ -11,7 +11,6 @@ import java.util.List;
 import java.util.Set;
 
 public class YabcVista extends Group {
-    private static final long ANIMATION_INTERVAL_NANOS = 180_000_000L;
     private final Canvas canvas;
     private final List<Vista> vistas;
     private final GestorSonido sonido;
@@ -23,13 +22,11 @@ public class YabcVista extends Group {
         Tablero tablero = yabc.getNivelActual().getTablero();
         SpriteRepositorio repositorio = new SpriteRepositorio();
 
-        long ticks = System.nanoTime() / ANIMATION_INTERVAL_NANOS;
-
         cartelEstadoVista = new CartelEstadoVista(yabc.getEstado(), Tablero.ANCHO, Tablero.ALTO);
         vistas = List.of(
                 new BaseVista(tablero.getBase(), repositorio),
                 new EnemigosVista(tablero.getEnemigos()),
-                new JugadoresVista(tablero.getTanquesJugadores(), repositorio, ticks),
+                new JugadoresVista(tablero.getTanquesJugadores()),
                 new PowerUpVista(tablero),
                 new BloquesVista(tablero.getBloques()),
                 new BalasVista(tablero.getBalas()),

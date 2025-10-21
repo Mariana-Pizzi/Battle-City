@@ -14,7 +14,7 @@ public class JugadoresVista extends Vista {
     private AtlasDeSprites atlas;
     private boolean parpadeo;
 
-    public JugadoresVista(List<TanqueBridge> tanques, SpriteRepositorio repositorio, long ticks) {
+    public JugadoresVista(List<TanqueBridge> tanques) {
         this.tanques = tanques;
         this.atlas = new AtlasDeSprites();
         this.parpadeo = false;
