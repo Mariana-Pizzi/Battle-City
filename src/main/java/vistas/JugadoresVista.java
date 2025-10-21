@@ -19,17 +19,6 @@ public class JugadoresVista extends Vista {
         this.atlas = new AtlasDeSprites();
         this.parpadeo = false;
     }
-    /*
-    private double anguloPara(Direccion direccion) {
-        return switch (direccion) {
-            case ARRIBA -> 0.0;
-            case DERECHA -> 90.0;
-            case ABAJO -> 180.0;
-            case IZQUIERDA -> 270.0;
-        };
-    }
-
-     */
 
     private void dibujarJugador(GraphicsContext gc, TanqueBridge t) {
         if (!t.estaActivo()) {
