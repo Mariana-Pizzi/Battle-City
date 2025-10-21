@@ -1,9 +1,6 @@
 package modelo.entidades;
 
-import modelo.interfaces.ComportamientoMovimiento;
-
-public class Movimiento implements ComportamientoMovimiento {
-    @Override
+public class Movimiento  {
     public void mover(TanqueBridge tanque) {
         tanque.solicitarMovimiento();
     }

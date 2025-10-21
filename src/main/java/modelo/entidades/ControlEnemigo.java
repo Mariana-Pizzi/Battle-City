@@ -3,12 +3,12 @@ package modelo.entidades;
 import modelo.interfaces.*;
 
 public class ControlEnemigo implements ControlTanque {
-    private ComportamientoMovimiento movimiento;
+    private Movimiento movimiento;
     private Disparo disparo;
     private IAEstadoSimple ia;
     private ComportamientoDefensa defensa;
 
-    public ControlEnemigo(ComportamientoMovimiento mov, Disparo disp) {
+    public ControlEnemigo(Movimiento mov, Disparo disp) {
         this.movimiento = mov;
         this.disparo = disp;
         this.ia = new IAEstadoSimple();
