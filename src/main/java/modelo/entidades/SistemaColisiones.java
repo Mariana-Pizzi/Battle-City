@@ -20,7 +20,7 @@ public class SistemaColisiones {
         intersecciones.prepararTick(reloj);
     }
 
-    private void resolverBalaVsBala(Tablero tablero) {
+    private void resolverBalaVsBala() {
         for (int i = 0; i < balas.size(); i++) {
             Bala bala = balas.get(i);
             if (bala.estaActivo()) {
@@ -128,7 +128,7 @@ public class SistemaColisiones {
 
     public void resolverColisiones(Tablero tablero, Reloj reloj) {
         balas = tablero.getBalas();
-        resolverBalaVsBala(tablero);
+        resolverBalaVsBala();
         resolverBalaVsBloque(tablero);
         resolverBalaVsEnemigo(tablero);
         resolverBalaVsJugador(tablero);

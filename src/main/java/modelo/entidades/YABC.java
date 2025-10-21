@@ -24,9 +24,8 @@ public class YABC {
 
     public YABC(int cantidadJugadores) {
         BloquesModulo bloques = new BloquesModulo();
-        PowerUpsModulo powerUps = new PowerUpsModulo();
         NivelesConfig nivelesConfig = new NivelesConfig();
-        AppConfig app = new AppConfig(bloques, powerUps, nivelesConfig);
+        AppConfig app = new AppConfig(bloques, nivelesConfig);
 
         this.cargador = app.crearCargadorNiveles();
         this.cantidadJugadores = cantidadJugadores;

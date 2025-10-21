@@ -7,7 +7,7 @@ public class AppConfig {
     private final BloquesModulo bloquesConfig;
     private final NivelesConfig nivelesConfig;
 
-    public AppConfig(BloquesModulo bloquesConfig, PowerUpsModulo powerUpsConfig, NivelesConfig nivelesConfig) {
+    public AppConfig(BloquesModulo bloquesConfig, NivelesConfig nivelesConfig) {
         this.bloquesConfig = bloquesConfig;
         this.nivelesConfig = nivelesConfig;
     }
