@@ -107,6 +107,17 @@ public class SistemaColisiones {
         }
     }
 
+    private boolean colisionaConTanque(List<TanqueBridge> tanques, TanqueBridge actual, Rect rectFuturo) {
+        for (TanqueBridge otro : tanques) {
+            if (otro == actual || !otro.estaActivo()) continue;
+            if (intersecciones.intersecta(rectFuturo, otro.delimitar())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     private boolean puedeAvanzar(Tablero tablero, TanqueBridge t, Coordenada d) {
         if (d == null) return true;
 
@@ -123,6 +134,10 @@ public class SistemaColisiones {
             if (!rectFuturo.intersecta(b.delimitar())) continue;
             if (!intersecciones.resolver(b, t)) return false;
         }
+
+        if (colisionaConTanque(tablero.getEnemigos(), t, rectFuturo)) return false;
+        if (colisionaConTanque(tablero.getTanquesJugadores(), t, rectFuturo)) return false;
+
         return true;
     }
 
