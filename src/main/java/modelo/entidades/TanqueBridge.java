@@ -4,7 +4,7 @@ import modelo.excepciones.TanqueNuloError;
 import modelo.interfaces.*;
 import vistas.sprites.AspectoTanque;
 
-public class TanqueBridge implements Movible, Disparable, Destructible, Colocable, Actualizable, Delimitable, Transitable{
+public class TanqueBridge implements Movible, Destructible, Colocable, Actualizable, Delimitable, Transitable{
     public static final Tamano TAMANO = new Tamano(20, 20);
 
     private Coordenada coordenada;
@@ -87,18 +87,15 @@ public class TanqueBridge implements Movible, Disparable, Destructible, Colocabl
         control.mover(this);
     }
 
-    @Override
     public boolean puedeDisparar() {
         if (balaActiva == null) return true;
         return !balaActiva.estaActivo();
     }
 
-    @Override
     public Bala disparar() {
         return control.intentarDisparar(this);
     }
 
-    @Override
     public Bala consumirDisparoPendiente() {
         if (disparoPendiente == null) return null;
         Bala b = disparoPendiente;
