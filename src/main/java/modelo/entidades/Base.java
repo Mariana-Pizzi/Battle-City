@@ -10,14 +10,12 @@ import modelo.interfaces.*;
     private Coordenada coordenada;
     private Tamano tamano;
     private boolean destruida;
-    private int vida;
     private RegistroEventos eventos;
 
     public Base(Coordenada coordenada) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
         this.destruida = false;
-        this.vida = 1;
     }
 
     public boolean estaDestruida() {
@@ -33,7 +31,6 @@ import modelo.interfaces.*;
         if (dano < 0) {
             throw new DanoNegativoError();
         }
-        vida -= dano;
         destruida = true;
         if (eventos != null) {
             eventos.registrar(EventoSonido.BASE_DESTRUIDA);

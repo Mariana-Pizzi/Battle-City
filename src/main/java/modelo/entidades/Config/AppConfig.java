@@ -5,12 +5,10 @@ import modelo.entidades.PowerUps.PowerUpsModulo;
 
 public class AppConfig {
     private final BloquesModulo bloquesConfig;
-    private final PowerUpsModulo powerUpsConfig;
     private final NivelesConfig nivelesConfig;
 
     public AppConfig(BloquesModulo bloquesConfig, PowerUpsModulo powerUpsConfig, NivelesConfig nivelesConfig) {
         this.bloquesConfig = bloquesConfig;
-        this.powerUpsConfig = powerUpsConfig;
         this.nivelesConfig = nivelesConfig;
     }
 

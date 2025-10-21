@@ -11,7 +11,6 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 public class YabcControlador {
-    private static final long NS_POR_FRAME = 16_000_000L;
     private static final long FINAL_DELAY_NS = 2_000_000_000L;
 
     private static final Map<KeyCode, Accion> HOLD_ACTIONS = Map.ofEntries(

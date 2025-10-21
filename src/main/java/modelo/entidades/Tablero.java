@@ -112,6 +112,7 @@ public class Tablero implements Visitor, Actualizable {
         this.powerUp = pu;
     }
 
+
     public void eliminarBalaFuera() {
         Iterator<Bala> balaIt = balas.iterator();
         while (balaIt.hasNext()) {

@@ -9,9 +9,7 @@ import java.util.List;
 
 public class Nivel implements Actualizable {
 
-    private int numero;
     private Tablero tablero;
-    private RegistroEventos eventos;
     private Estado estado;
     private List<TanqueBridge> tjugadores;
     private Base base;
@@ -25,8 +23,6 @@ public class Nivel implements Actualizable {
         this.spawn = new Spawn();
         this.bloques = bloques;
         this.enemigos = enemigos;
-
-        this.numero = 0;
         this.estado = Estado.CORRIENDO;
         this.tablero = new Tablero();
         llenarTablero();
@@ -54,17 +50,11 @@ public class Nivel implements Actualizable {
         return false;
     }
 
-    public boolean nivelSuperado() {
-        return this.estado == Estado.VICTORIA;
-    }
-
     public void iniciar(List<Jugador> jugadores) {
         if (jugadores == null) {
             throw new JugadoresNuloError();
         }
         for (int i = 0; i < jugadores.size(); i++) {
-            Jugador jugador = jugadores.get(i);
-            jugador.asignarTanque(tjugadores.get(i));
             tablero.colocar(tjugadores.get(i));
         }
         this.estado = Estado.CORRIENDO;
@@ -86,7 +76,6 @@ public class Nivel implements Actualizable {
     }
 
     public void setRegistroEventos(RegistroEventos eventos) {
-        this.eventos = eventos;
         tablero.setRegistroEventos(eventos);
         if (base != null) {
             base.setRegistroEventos(eventos);

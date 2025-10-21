@@ -9,9 +9,8 @@ import modelo.interfaces.*;
 
 import java.util.Random;
 import java.util.List;
-import java.util.function.Supplier;
 
-public class Spawn implements Colocable, Posicionable, Delimitable, Visitable {
+public class Spawn implements Colocable, Delimitable {
     private static final long DURACION_MS = 60_000_000_000L; // 60s = 1m
     private static final int  LIMITE_TOTAL = 5;
     private static final int  MIN_INTERVALO_SPAWN_MS = 1_000;
