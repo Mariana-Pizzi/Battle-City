@@ -31,12 +31,11 @@
   - Matías Rea 
   - Yaco Santamarina
 
-## Integrantes
+## Integrante
 - Mariana Lilen Pizzi
-- Macarena Amigo 
 
 ## Nombre del grupo
-- Artilleras
+- Artillera
 
 ## Nombre del Proyecto
 - TP1: YABC - Yet Another Battle City
