@@ -9,8 +9,8 @@ import modelo.entidades.TanqueBridge;
 import java.util.List;
 
 public class CuadroInformativoVista extends Vista{
-    private List<TanqueBridge> jugadores;
-    private List<TanqueBridge> enemigos;
+    private final List<TanqueBridge> jugadores;
+    private final List<TanqueBridge> enemigos;
 
     public CuadroInformativoVista(List<TanqueBridge> jugadores, List<TanqueBridge> enemigos) {
         this.jugadores = jugadores;

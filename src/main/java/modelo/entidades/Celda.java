@@ -4,8 +4,8 @@ import modelo.excepciones.CeldaOcupadaError;
 import modelo.excepciones.NumeroInvalidoError;
 
 public class Celda {
-    private int fila;
-    private int columna;
+    private final int fila;
+    private final int columna;
     private boolean ocupado;
 
     public Celda(int fila, int columna) {

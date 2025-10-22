@@ -8,10 +8,10 @@ import modelo.interfaces.Delimitable;
 public class Grilla {
     public static final Coordenada COORDENADA = new Coordenada(0, 0);
 
-    private int cantidadColumnas;
-    private int cantidadFilas;
-    private int tamanoCeldaPixeles;
-    private Tamano tamano;
+    private final int cantidadColumnas;
+    private final int cantidadFilas;
+    private final int tamanoCeldaPixeles;
+    private final Tamano tamano;
 
     public Grilla() {
         this.cantidadColumnas = 40;

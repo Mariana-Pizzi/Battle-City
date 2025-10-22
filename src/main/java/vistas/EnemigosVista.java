@@ -8,9 +8,9 @@ import modelo.entidades.TanqueBridge;
 import vistas.sprites.*;
 
 public class EnemigosVista extends Vista {
-    private List<TanqueBridge> tanques;
-    private AtlasDeSprites atlas;
-    private boolean parpadeo;
+    private final List<TanqueBridge> tanques;
+    private final AtlasDeSprites atlas;
+    private final boolean parpadeo;
 
     public EnemigosVista(List<TanqueBridge> tanques) {
         this.tanques = tanques;

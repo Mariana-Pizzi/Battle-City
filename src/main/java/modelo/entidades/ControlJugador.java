@@ -4,9 +4,9 @@ import modelo.interfaces.ComportamientoDefensa;
 import modelo.interfaces.ControlTanque;
 
 public class ControlJugador implements ControlTanque {
-    private Movimiento movimiento;
-    private Disparo disparo;
-    private ComportamientoDefensa defensa;
+    private final Movimiento movimiento;
+    private final Disparo disparo;
+    private final ComportamientoDefensa defensa;
 
     public ControlJugador(Movimiento movimiento, Disparo disparo, ComportamientoDefensa defensa) {
         this.movimiento = movimiento;

@@ -9,9 +9,9 @@ public class PowerUp implements Delimitable, Posicionable {
 
     protected Coordenada coordenada;
     protected Tamano tamano;
-    private PowerUpEfecto efecto;
+    private final PowerUpEfecto efecto;
     protected boolean activo;
-    private IdSprite spriteId;
+    private final IdSprite spriteId;
 
     public PowerUp(Coordenada coordenada, PowerUpEfecto efecto, IdSprite spriteId) {
         this.coordenada = coordenada;

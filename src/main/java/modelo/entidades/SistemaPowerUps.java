@@ -12,8 +12,8 @@ public class SistemaPowerUps {
     public static final double PROBABILIDAD_APARICION = 0.2;
 
     private PowerUp powerUpActual;
-    private Random random;
-    private Map<String, PowerUpFactory> registro;
+    private final Random random;
+    private final Map<String, PowerUpFactory> registro;
 
     public SistemaPowerUps() {
         this.random = new Random();

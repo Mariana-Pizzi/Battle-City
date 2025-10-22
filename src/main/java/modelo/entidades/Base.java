@@ -7,8 +7,8 @@ import modelo.interfaces.*;
     public class Base implements Destructible, Delimitable, Colocable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
-    private Coordenada coordenada;
-    private Tamano tamano;
+    private final Coordenada coordenada;
+    private final Tamano tamano;
     private boolean destruida;
     private RegistroEventos eventos;
 

@@ -7,7 +7,7 @@ import java.util.EnumMap;
 import java.util.Map;
 
 public class GestorSonido {
-    private AudioClip musica;
+    private final AudioClip musica;
     private final Map<EventoSonido, AudioClip> efectos;
 
     public GestorSonido() {

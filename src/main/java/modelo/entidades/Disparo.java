@@ -4,7 +4,7 @@ public class Disparo {
     private final long cooldownMs;
     private long ahoraNanos;
     private long disponibleDesdeNanos;
-    private FabricaDeBalas fabrica;
+    private final FabricaDeBalas fabrica;
 
     public Disparo(long cooldownMs) {
         this.cooldownMs = cooldownMs;

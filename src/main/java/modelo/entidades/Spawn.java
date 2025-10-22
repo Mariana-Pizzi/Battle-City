@@ -15,9 +15,9 @@ public class Spawn {
     private static final int  MIN_INTERVALO_SPAWN_MS = 1_000;
     private static final int  MAX_INTERVALO_SPAWN_MS = 5_000;
 
-    private Random random;
-    private List<TanqueFactory> fabricasEnemigos;
-    private int totalPendientes;
+    private final Random random;
+    private final List<TanqueFactory> fabricasEnemigos;
+    private final int totalPendientes;
     private int generadoTotal;
     private long ventanaInicioNanos;
     private long proximoSpawnNanos;
@@ -35,11 +35,7 @@ public class Spawn {
                 new TanquePotenteFactory(),
                 new TanqueBlindadoFactory()
         );
-        if(totalPendientes > LIMITE_TOTAL) {
-            this.totalPendientes = LIMITE_TOTAL;
-        } else {
-            this.totalPendientes = totalPendientes;
-        }
+        this.totalPendientes = Math.min(totalPendientes, LIMITE_TOTAL);
         this.generadoTotal = 0;
         this.proximoSpawnNanos = -1L;
     }
@@ -73,7 +69,7 @@ public class Spawn {
 
     private long sortearIntervaloSpawnNanos() {
         int rango = MAX_INTERVALO_SPAWN_MS - MIN_INTERVALO_SPAWN_MS;
-        int ms = MIN_INTERVALO_SPAWN_MS + (rango <= 0 ? 0 : random.nextInt(rango + 1));
+        int ms = MIN_INTERVALO_SPAWN_MS + random.nextInt(rango + 1);
         return ms * 1_000_000L;
     }
 

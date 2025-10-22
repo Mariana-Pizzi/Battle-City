@@ -3,8 +3,8 @@ package modelo.entidades;
 import modelo.excepciones.NumeroInvalidoError;
 
 public class Tamano {
-    private int ancho;
-    private int largo;
+    private final int ancho;
+    private final int largo;
 
     public Tamano(int ancho, int largo) {
         if (ancho < 0 || largo < 0) {

@@ -7,7 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BloquesModulo {
-    private Map<String, BloqueFactory> registro;
+    private final Map<String, BloqueFactory> registro;
 
     public BloquesModulo() {
         Map<String, BloqueFactory> m = new HashMap<>();

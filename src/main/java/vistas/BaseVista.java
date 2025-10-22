@@ -6,8 +6,8 @@ import modelo.entidades.Base;
 import vistas.sprites.IdSprite;
 
 public class BaseVista extends Vista {
-    private Base base;
-    private SpriteRepositorio repositorio;
+    private final Base base;
+    private final SpriteRepositorio repositorio;
 
     public BaseVista(Base base, SpriteRepositorio repositorio) {
         this.base = base;

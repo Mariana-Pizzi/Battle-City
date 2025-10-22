@@ -6,12 +6,12 @@ import modelo.interfaces.*;
 public class Bala implements Movible, Actualizable, Colocable, Delimitable, Transitable {
     public static final Tamano TAMANO = new Tamano(6, 6);
 
-    private Coordenada coordenada;
-    private Direccion direccion;
-    private int dano;
-    private int velocidadPx;
+    private final Coordenada coordenada;
+    private final Direccion direccion;
+    private final int dano;
+    private final int velocidadPx;
     private boolean activo;
-    private OrigenBala origen;
+    private final OrigenBala origen;
 
     public Bala(Coordenada coordenada, Direccion direccion, int dano, OrigenBala origen) {
         this.coordenada = coordenada;

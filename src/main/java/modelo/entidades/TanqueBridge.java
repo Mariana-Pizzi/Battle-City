@@ -7,13 +7,13 @@ import vistas.sprites.AspectoTanque;
 public class TanqueBridge implements Movible, Destructible, Colocable, Actualizable, Delimitable, Transitable{
     public static final Tamano TAMANO = new Tamano(20, 20);
 
-    private Coordenada coordenada;
+    private final Coordenada coordenada;
     private Direccion direccion;
-    private int velocidadPx;
+    private final int velocidadPx;
     private int fuerzaDisparo;
     private int vida;
     private boolean activo;
-    private AspectoTanque aspecto;
+    private final AspectoTanque aspecto;
     private RegistroEventos eventos;
     private final EventoSonido eventoImpactoNoLetal;
     private Coordenada coordenadaFutura;
@@ -50,8 +50,8 @@ public class TanqueBridge implements Movible, Destructible, Colocable, Actualiza
         this.disparoPendiente = b;
     }
 
-    void mejorarDisparo(int fuerza) {
-        this.fuerzaDisparo = fuerza;
+    void mejorarDisparo() {
+        this.fuerzaDisparo = EfectoEstrella.DANO_DISPARO;
     }
 
     public AspectoTanque getAspecto() {

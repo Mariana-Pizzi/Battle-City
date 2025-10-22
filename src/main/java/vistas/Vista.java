@@ -8,7 +8,7 @@ import vistas.sprites.AtlasDeSprites;
 import vistas.sprites.IdSprite;
 
 public abstract class Vista {
-    private AtlasDeSprites atlas;
+    private final AtlasDeSprites atlas;
 
     public Vista() {
         this.atlas = new AtlasDeSprites();

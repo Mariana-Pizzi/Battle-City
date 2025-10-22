@@ -15,9 +15,9 @@ public class CargadorNivelXML {
 
     private final ValidadorXML validador;
     private final ParserNivelXML parser;
-    private String rutaXSD;
-    private List<String> rutasXml;
-    private List<Nivel> nivelesCargados;
+    private final String rutaXSD;
+    private final List<String> rutasXml;
+    private final List<Nivel> nivelesCargados;
 
     public CargadorNivelXML(ValidadorXML validador, ParserNivelXML parser, String rutaXSD, List<String> rutaNivelesXML) {
         this.validador = validador;
@@ -30,7 +30,7 @@ public class CargadorNivelXML {
     public List<Nivel> cargarNivelesDesdeXML() {
         nivelesCargados.clear();
 
-        if (rutasXml == null || rutasXml.size() == 0) {
+        if (rutasXml == null || rutasXml.isEmpty()) {
             throw new CargarArchivoError("No se especificaron rutas de niveles XML.");
         }
 

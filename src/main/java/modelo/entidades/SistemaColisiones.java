@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SistemaColisiones {
-    private Intersecciones intersecciones;
-    private SistemaPowerUps powerUps;
+    private final Intersecciones intersecciones;
+    private final SistemaPowerUps powerUps;
     private List<Bala> balas;
 
     public SistemaColisiones(SistemaPowerUps powerUps){
@@ -103,7 +103,6 @@ public class SistemaColisiones {
 
         if (puedeAvanzar(tablero, t, d)) {
             t.getCoordenada().trasladar((int) d.getX(), (int) d.getY(), vel);
-            return;
         }
     }
 
@@ -136,9 +135,7 @@ public class SistemaColisiones {
         }
 
         if (colisionaConTanque(tablero.getEnemigos(), t, rectFuturo)) return false;
-        if (colisionaConTanque(tablero.getTanquesJugadores(), t, rectFuturo)) return false;
-
-        return true;
+        return !colisionaConTanque(tablero.getTanquesJugadores(), t, rectFuturo);
     }
 
     public void resolverColisiones(Tablero tablero, Reloj reloj) {

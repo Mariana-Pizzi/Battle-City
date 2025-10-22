@@ -6,7 +6,7 @@ import modelo.entidades.Bloques.Bloque;
 import java.util.List;
 
 public class BloquesVista extends Vista {
-    private List<Bloque> bloques;
+    private final List<Bloque> bloques;
 
     public BloquesVista(List<Bloque> bloques) {
         this.bloques = bloques;

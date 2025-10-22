@@ -4,10 +4,10 @@ import modelo.excepciones.RectNullError;
 import modelo.interfaces.Delimitable;
 
 public class Rect implements Delimitable {
-    private double x;
-    private double y;
-    private double largo;
-    private double ancho;
+    private final double x;
+    private final double y;
+    private final double largo;
+    private final double ancho;
 
     public Rect(Coordenada coordenada, Tamano tamano) {
         this.x = coordenada.getX();

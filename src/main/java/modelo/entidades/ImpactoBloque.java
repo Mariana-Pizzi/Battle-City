@@ -3,7 +3,7 @@ package modelo.entidades;
 public class ImpactoBloque {
     public boolean destruirBala;
     public boolean destruirBloque;
-    private EventoSonido evento;
+    private final EventoSonido evento;
 
     public ImpactoBloque(boolean destruirBala, boolean destruirBloque) {
         this(destruirBala, destruirBloque, null);

@@ -4,8 +4,8 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
 public class TanqueSprite {
-    private SpriteSet sprites;
-    private AtlasDeSprites atlas;
+    private final SpriteSet sprites;
+    private final AtlasDeSprites atlas;
 
     public TanqueSprite(SpriteSet sprites, AtlasDeSprites atlas) {
         this.sprites = sprites;

@@ -6,8 +6,8 @@ public enum Direccion {
     DERECHA(1, 0),
     IZQUIERDA(-1, 0);
 
-    private int valorEnX;
-    private int valorEnY;
+    private final int valorEnX;
+    private final int valorEnY;
 
     Direccion(int valorEnX, int valorEnY) {
         this.valorEnX = valorEnX;

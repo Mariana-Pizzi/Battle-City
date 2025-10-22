@@ -9,7 +9,7 @@ public class IAEstadoSimple {
     private static final long ATASCO_MAX_NS = 2_000_000_000L; //2s
     private static final Direccion[] DIRECCIONES = Direccion.values();
 
-    private Random numeroAleatorio;
+    private final Random numeroAleatorio;
     private long proximoCambioConducta;
     private long ultimoChequeoAtasco;
     private Coordenada ultimaPos;

@@ -12,10 +12,10 @@ import java.util.List;
 public class YABC {
     public static final int FPS = 60;
     public static final long MS_PER_FRAME = 1000 / FPS;
-    private CargadorNivelXML cargador;
-    private List<Jugador> jugadores;
-    private int cantidadJugadores;
-    private RegistroEventos eventos;
+    private final CargadorNivelXML cargador;
+    private final List<Jugador> jugadores;
+    private final int cantidadJugadores;
+    private final RegistroEventos eventos;
     private List<Nivel> niveles;
     private Estado estado;
     private int indiceNivel;
@@ -28,7 +28,7 @@ public class YABC {
 
         this.cargador = app.crearCargadorNiveles();
         this.cantidadJugadores = cantidadJugadores;
-        this.jugadores = new ArrayList<Jugador>(2);
+        this.jugadores = new ArrayList<>(2);
         this.eventos = new RegistroEventos();
         reiniciar();
     }

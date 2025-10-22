@@ -29,17 +29,17 @@ public class YabcControlador {
             Map.entry(KeyCode.ENTER, new AccionDisparar(1))
     );
 
-    private YABC yabc;
-    private YabcVista vista;
-    private Reloj reloj;
-    private Consumer<ResultadoNivel> alFinalizar;
+    private final YABC yabc;
+    private final YabcVista vista;
+    private final Reloj reloj;
+    private final Consumer<ResultadoNivel> alFinalizar;
 
     private boolean juegoTerminado;
     private ResultadoNivel resultadoPendiente;
     private long finEnNanos;
 
-    private AnimationTimer actualizarLoop;
-    private AnimationTimer vistaRenderizarLoop;
+    private final AnimationTimer actualizarLoop;
+    private final AnimationTimer vistaRenderizarLoop;
 
     public YabcControlador(YABC yabc, YabcVista vista, Stage stage, Consumer<ResultadoNivel> alFinalizar) {
         this.yabc = yabc;

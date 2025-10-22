@@ -1,8 +1,6 @@
 package vistas;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
-import modelo.entidades.Direccion;
 import modelo.entidades.Tamano;
 import modelo.entidades.TanqueBridge;
 import vistas.sprites.*;
@@ -10,9 +8,9 @@ import vistas.sprites.*;
 import java.util.List;
 
 public class JugadoresVista extends Vista {
-    private List<TanqueBridge> tanques;
-    private AtlasDeSprites atlas;
-    private boolean parpadeo;
+    private final List<TanqueBridge> tanques;
+    private final AtlasDeSprites atlas;
+    private final boolean parpadeo;
 
     public JugadoresVista(List<TanqueBridge> tanques) {
         this.tanques = tanques;

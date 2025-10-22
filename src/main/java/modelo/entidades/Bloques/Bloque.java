@@ -9,19 +9,17 @@ import vistas.sprites.IdSprite;
 public class Bloque implements Delimitable, Colocable, Destructible {
     public static final Tamano TAMANO = new Tamano(20,20);
 
-    private Coordenada coordenada;
-    private Tamano tamano;
-    private boolean destruido;
+    private final Coordenada coordenada;
+    private final Tamano tamano;
 
-    private TerrenoStrategy terreno;
-    private ResistenciaStrategy resistencia;
-    private ImpactoStrategy impacto;
-    private IdSprite spriteId;
+    private final TerrenoStrategy terreno;
+    private final ResistenciaStrategy resistencia;
+    private final ImpactoStrategy impacto;
+    private final IdSprite spriteId;
 
     protected Bloque(Coordenada coordenada, TerrenoStrategy terreno, ResistenciaStrategy resistencia, ImpactoStrategy impacto, IdSprite spriteId) {
         this.coordenada = coordenada;
         this.tamano = TAMANO;
-        this.destruido = false;
         this.terreno = terreno;
         this.resistencia = resistencia;
         this.impacto = impacto;
@@ -37,10 +35,6 @@ public class Bloque implements Delimitable, Colocable, Destructible {
 
     public ImpactoBloque reaccionarAlImpacto(Bala bala) {
         return impacto.resolverImpacto(this, bala);
-    }
-
-    public void destruir() {
-        this.destruido = true;
     }
 
     public boolean estaDestruido() {

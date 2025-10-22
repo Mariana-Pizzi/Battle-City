@@ -8,9 +8,9 @@ import modelo.entidades.Estado;
 
 public class CartelEstadoVista extends Vista {
     private Estado estado;
-    private int ancho;
-    private int alto;
-    private Font overlayFont;
+    private final int ancho;
+    private final int alto;
+    private final Font overlayFont;
 
     public CartelEstadoVista(Estado estado, int ancho, int alto) {
         this.estado = estado;
