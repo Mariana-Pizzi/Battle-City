@@ -15,15 +15,15 @@ public class Tablero implements Visitor, Actualizable {
     public static int ANCHO = 800;
     public static int ALTO = 600;
 
-    private Grilla grilla;
-    private List<Bloque> bloques;
-    private List<TanqueBridge> enemigos;
-    private List<TanqueBridge> jugadores;
-    private List<Bala> balas;
+    final private Grilla grilla;
+    final private List<Bloque> bloques;
+    final private List<TanqueBridge> enemigos;
+    final private List<TanqueBridge> jugadores;
+    final private List<Bala> balas;
     private Base base;
     private RegistroEventos eventos;
-    private SistemaColisiones sistemaColisiones;
-    private SistemaPowerUps sistemaPowerUps;
+    final private SistemaColisiones sistemaColisiones;
+    final private SistemaPowerUps sistemaPowerUps;
 
     public Tablero() {
         this.grilla = new Grilla();
@@ -52,15 +52,7 @@ public class Tablero implements Visitor, Actualizable {
     public void setRegistroEventos(RegistroEventos eventos) {
         this.eventos = eventos;
         sistemaColisiones.setRegistroEventos(eventos);
-        if (base != null) {
-            base.setRegistroEventos(eventos);
-        }
-        for (TanqueBridge enemigo : enemigos) {
-            enemigo.setRegistroEventos(eventos);
-        }
-        for (TanqueBridge jugador : jugadores) {
-            jugador.setRegistroEventos(eventos);
-        }
+        eventos.aplicar(eventos, base, enemigos, jugadores);
     }
 
     @Override

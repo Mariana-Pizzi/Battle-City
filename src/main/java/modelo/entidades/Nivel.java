@@ -8,14 +8,13 @@ import modelo.interfaces.Actualizable;
 import java.util.List;
 
 public class Nivel implements Actualizable {
-
-    private Tablero tablero;
+    final private Tablero tablero;
     private Estado estado;
-    private List<TanqueBridge> tjugadores;
-    private Base base;
-    private Spawn spawn;
-    private List<Bloque> bloques;
-    private List<TanqueBridge> enemigos;
+    final private List<TanqueBridge> tjugadores;
+    final private Base base;
+    final private Spawn spawn;
+    final private List<Bloque> bloques;
+    final private List<TanqueBridge> enemigos;
 
     public Nivel(List<TanqueBridge> tanques, Base base, List<Bloque> bloques, List<TanqueBridge> enemigos) {
         this.tjugadores = tanques;
@@ -76,15 +75,7 @@ public class Nivel implements Actualizable {
 
     public void setRegistroEventos(RegistroEventos eventos) {
         tablero.setRegistroEventos(eventos);
-        if (base != null) {
-            base.setRegistroEventos(eventos);
-        }
-        for (TanqueBridge enemigo : enemigos) {
-            enemigo.setRegistroEventos(eventos);
-        }
-        for (TanqueBridge tanque : tjugadores) {
-            tanque.setRegistroEventos(eventos);
-        }
+        eventos.aplicar(eventos, base, enemigos, tjugadores);
     }
 
     @Override

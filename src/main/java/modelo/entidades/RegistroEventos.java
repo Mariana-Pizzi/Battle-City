@@ -22,4 +22,16 @@ public class RegistroEventos {
         eventos.clear();
         return copia;
     }
+
+    public void aplicar(RegistroEventos evento, Base base, List<TanqueBridge> enemigos, List<TanqueBridge> jugadores) {
+        if (base != null) {
+            base.setRegistroEventos(evento);
+        }
+        for (TanqueBridge enemigo : enemigos) {
+            enemigo.setRegistroEventos(evento);
+        }
+        for (TanqueBridge jugador : jugadores) {
+            jugador.setRegistroEventos(evento);
+        }
+    }
 }
