@@ -47,6 +47,7 @@ public class MenuVista {
 
     private ImageView crearLogoView() {
         var resource = getClass().getResource("/imagenes/logo.png");
+        assert resource != null;
         ImageView view = new ImageView(new Image(resource.toExternalForm(), true));
         view.setFitWidth(360);
         view.setPreserveRatio(true);
