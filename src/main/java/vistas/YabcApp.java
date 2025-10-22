@@ -23,7 +23,7 @@ public class YabcApp extends Application {
         this.menuVista = new MenuVista(
                 () -> iniciarJuego(1),
                 () -> iniciarJuego(2),
-                () -> escenario.close()
+                escenario::close
         );
         mostrarMenu();
     }
