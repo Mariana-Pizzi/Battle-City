@@ -13,9 +13,6 @@ public class ResistenciaConVida implements ResistenciaStrategy {
     @Override
     public void recibirDano(Bloque bloque, int dano) {
         vida -= dano;
-        if (vida <= 0) {
-            bloque.destruir();
-        }
     }
 
     @Override

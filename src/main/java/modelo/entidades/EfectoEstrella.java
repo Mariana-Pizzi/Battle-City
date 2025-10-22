@@ -7,6 +7,6 @@ public class EfectoEstrella implements PowerUpEfecto {
 
     @Override
     public void aplicar(TanqueBridge jugador, Tablero tablero, Reloj reloj) {
-        jugador.mejorarDisparo(DANO_DISPARO);
+        jugador.mejorarDisparo();
     }
 }

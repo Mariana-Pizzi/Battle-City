@@ -1,8 +1,8 @@
 package modelo.entidades;
 
 public class ImpactoBloque {
-    public boolean destruirBala;
-    public boolean destruirBloque;
+    public final boolean destruirBala;
+    public final boolean destruirBloque;
     private final EventoSonido evento;
 
     public ImpactoBloque(boolean destruirBala, boolean destruirBloque) {

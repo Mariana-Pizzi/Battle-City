@@ -12,8 +12,8 @@ import java.util.Iterator;
 import java.util.List;
 
 public class Tablero implements Visitor, Actualizable {
-    public static int ANCHO = 800;
-    public static int ALTO = 600;
+    public static final int ANCHO = 800;
+    public static final int ALTO = 600;
 
     final private Grilla grilla;
     final private List<Bloque> bloques;

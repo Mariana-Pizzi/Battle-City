@@ -15,6 +15,6 @@ public class NivelesConfig {
         rutaNivelesXML = XML_NIVELES;
     }
 
-    public String rutaXSD;
-    public List<String> rutaNivelesXML;
+    public final String rutaXSD;
+    public final List<String> rutaNivelesXML;
 }

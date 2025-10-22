@@ -53,18 +53,12 @@ public class ParserNivelXML {
 
 
             List<TanqueBridge> tanques = parsearTanquesJugadores(level);
-            EnemigosParseados enemigos = parsearEnemigos(level);
+            List<TanqueBridge> enemigos = parsearEnemigos(level);
             BloquesParseados bloquesYBase = parsearBloques(level);
 
             List<Bloque> bloquesUnificados = bloquesYBase.bloques;
 
-            List<TanqueBridge> enemigosUnificados = new ArrayList<TanqueBridge>();
-            enemigosUnificados.addAll(enemigos.eRapido);
-            enemigosUnificados.addAll(enemigos.eBasico);
-            enemigosUnificados.addAll(enemigos.eBlindado);
-            enemigosUnificados.addAll(enemigos.ePotente);
-
-            return new Nivel(tanques, bloquesYBase.base, bloquesUnificados, enemigosUnificados);
+            return new Nivel(tanques, bloquesYBase.base, bloquesUnificados, enemigos);
 
         } catch (CargarArchivoError e) {
             throw e;
@@ -80,7 +74,7 @@ public class ParserNivelXML {
 
     private static int attrInt(Element e, String name) {
         String v = e.getAttribute(name);
-        if (v == null || v.isEmpty())
+        if (v.isEmpty())
             throw new CargarArchivoError("Falta atributo @" + name + " en <" + e.getTagName() + ">");
         return Integer.parseInt(v);
     }
@@ -102,24 +96,11 @@ public class ParserNivelXML {
         return out;
     }
 
-    private class EnemigosParseados {
-        List<TanqueBridge> eBasico = new ArrayList<>();
-        List<TanqueBridge> eRapido = new ArrayList<>();
-        List<TanqueBridge> eBlindado = new ArrayList<>();
-        List<TanqueBridge> ePotente = new ArrayList<>();
-    }
+    private List<TanqueBridge> parsearEnemigos(Element level) {
+        var enemigos = new ArrayList<TanqueBridge>();
 
-    private EnemigosParseados parsearEnemigos(Element level) {
-        EnemigosParseados out = new EnemigosParseados();
         Element enemies = firstChild(level, "enemies");
-        if (enemies == null) return out;
-
-        Map<String, List<TanqueBridge>> destinoPorTipo = Map.of(
-                "regularEnemy", out.eBasico,
-                "fastEnemy", out.eRapido,
-                "heavyEnemy", out.eBlindado,
-                "powerfulEnemy", out.ePotente
-        );
+        if (enemies == null) return enemigos;
 
         NodeList ns = enemies.getElementsByTagName("enemy");
         for (int i = 0; i < ns.getLength(); i++) {
@@ -127,19 +108,18 @@ public class ParserNivelXML {
             int x = attrInt(e, "x");
             int y = attrInt(e, "y");
             String type = e.getAttribute("type");
-            Coordenada coordenada = new Coordenada(x, y).esquinaDesdeCentro();
 
             TanqueFactory fabrica = enemigoFactoryPorTipo.get(type);
-            List<TanqueBridge> destino = destinoPorTipo.get(type);
-            if (fabrica == null || destino == null) {
+            if (fabrica == null) {
                 throw new CargarArchivoError("Tipo de enemigo no soportado: " + type);
             }
-            destino.add(fabrica.crear(coordenada));
+            Coordenada coordenada = new Coordenada(x, y).esquinaDesdeCentro();
+            enemigos.add(fabrica.crear(coordenada));
         }
-        return out;
+        return enemigos;
     }
 
-    private class BloquesParseados {
+    private static class BloquesParseados {
         List<Bloque> bloques = new ArrayList<>();
         Base base;
     }

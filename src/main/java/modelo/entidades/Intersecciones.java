@@ -44,9 +44,6 @@ public class Intersecciones {
         if(impacto.destruirBala) {
             bala.destruir();
         }
-        if(impacto.destruirBloque) {
-            bloque.destruir();
-        }
     }
 
     public void resolver(Bala bala, TanqueBridge tanque) {

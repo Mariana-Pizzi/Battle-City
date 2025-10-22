@@ -7,8 +7,8 @@ import vistas.sprites.IdSprite;
 public class PowerUp implements Delimitable, Posicionable {
     public static final Tamano TAMANO = new Tamano(20, 20);
 
-    protected Coordenada coordenada;
-    protected Tamano tamano;
+    protected final Coordenada coordenada;
+    protected final Tamano tamano;
     private final PowerUpEfecto efecto;
     protected boolean activo;
     private final IdSprite spriteId;
