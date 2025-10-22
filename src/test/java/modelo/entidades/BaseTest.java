@@ -8,12 +8,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BaseTest {
-    private Coordenada coord;
     private Base base;
 
     @BeforeEach
     void setUp() {
-        coord = new Coordenada(290, 590);
+        Coordenada coord = new Coordenada(290, 590);
         base  = new Base(coord);
     }
 
@@ -29,8 +28,8 @@ class BaseTest {
         @DisplayName("Debe tener tamaño 20x20 y usar la constante TAMANO")
         void testDebeTenerTamanoEstatico() {
             assertNotNull(base.getTamano());
-            assertEquals(20, base.getTamano().getAncho());
-            assertEquals(20, base.getTamano().getLargo());
+            assertEquals(20, base.getTamano().ancho());
+            assertEquals(20, base.getTamano().largo());
         }
 
         @Test

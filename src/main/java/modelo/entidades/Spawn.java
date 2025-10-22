@@ -60,7 +60,7 @@ public class Spawn {
 
     private Coordenada coordEnBordeSuperior() {
         int anchoMapa = 800;
-        int anchoTanque = TanqueBridge.TAMANO.getAncho();
+        int anchoTanque = TanqueBridge.TAMANO.ancho();
         int borde = anchoMapa - anchoTanque;
         int x = random.nextInt(borde + 1);
         int y = 0;

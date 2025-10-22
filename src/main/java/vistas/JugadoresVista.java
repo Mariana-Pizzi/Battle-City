@@ -28,7 +28,7 @@ public class JugadoresVista extends Vista {
             double angulo = t.getDireccion().anguloGrados();
             SpriteSet sprites = t.getAspecto().sprites();
             TanqueSprite sprite = new TanqueSprite(sprites, atlas);
-            sprite.dibujar(gc, x, y, tam.getAncho(), tam.getLargo(), angulo, parpadeo);
+            sprite.dibujar(gc, x, y, tam.ancho(), tam.largo(), angulo, parpadeo);
         }
     }
 

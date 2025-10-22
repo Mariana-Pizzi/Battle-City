@@ -12,8 +12,8 @@ public class Rect implements Delimitable {
     public Rect(Coordenada coordenada, Tamano tamano) {
         this.x = coordenada.getX();
         this.y = coordenada.getY();
-        this.largo = tamano.getLargo();
-        this.ancho = tamano.getAncho();
+        this.largo = tamano.largo();
+        this.ancho = tamano.ancho();
     }
 
     public boolean intersecta(Rect otroRect) {

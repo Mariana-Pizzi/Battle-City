@@ -29,7 +29,7 @@ public class EnemigosVista extends Vista {
                 double y = tanque.getCoordenada().getY();
                 Tamano tam = tanque.getTamano();
                 double angulo = tanque.getDireccion().anguloGrados();
-                tanqueSprite.dibujar(gc, x, y, tam.getAncho(), tam.getLargo(), angulo, parpadeo);
+                tanqueSprite.dibujar(gc, x, y, tam.ancho(), tam.largo(), angulo, parpadeo);
             }
         }
     }

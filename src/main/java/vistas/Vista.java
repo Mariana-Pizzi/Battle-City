@@ -22,6 +22,6 @@ public abstract class Vista {
         double x = p.getCoordenada().getX();
         double y = p.getCoordenada().getY();
         Tamano t = p.getTamano();
-        gc.drawImage(img, x, y, t.getAncho(), t.getLargo());
+        gc.drawImage(img, x, y, t.ancho(), t.largo());
     }
 }

@@ -13,10 +13,10 @@ public class FabricaDeBalas {
 
         double tx = posTanque.getX();
         double ty = posTanque.getY();
-        int tw = tamTanque.getAncho();
-        int th = tamTanque.getLargo();
-        int bw = TAMANO_BALA.getAncho();
-        int bh = TAMANO_BALA.getLargo();
+        int tw = tamTanque.ancho();
+        int th = tamTanque.largo();
+        int bw = TAMANO_BALA.ancho();
+        int bh = TAMANO_BALA.largo();
 
         // X: si horizontal, sale por el costado; si vertical, centrado en X
         double bx = d.esHorizontal()
