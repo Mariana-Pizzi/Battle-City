@@ -1,14 +1,11 @@
 package controladores;
 
-import modelo.entidades.Nivel;
-import modelo.entidades.Tablero;
 import modelo.entidades.TanqueBridge;
 import modelo.entidades.YABC;
 
-import java.util.List;
 
-public class AccionDisparar implements Accion {
-    private int jugador;
+public class AccionDisparar extends AccionJugador {
+    final private int jugador;
 
     public AccionDisparar(int jugador) {
         this.jugador = jugador;
@@ -16,13 +13,7 @@ public class AccionDisparar implements Accion {
 
     @Override
     public void aplicar(YABC yabc){
-        Nivel nivel = yabc.getNivelActual();
-        Tablero tablero = nivel.getTablero();
-        List<TanqueBridge> jugadores = tablero.getTanquesJugadores();
-        if (jugador < 0 || jugador >= jugadores.size()) {
-            return;
-        }
-        TanqueBridge tanque = jugadores.get(jugador);
+        TanqueBridge tanque = jugadorActivo(yabc, jugador);
         if (tanque == null || !tanque.estaActivo()) {
             return;
         }
