@@ -120,7 +120,7 @@ public class ParserNivelXML {
     }
 
     private static class BloquesParseados {
-        List<Bloque> bloques = new ArrayList<>();
+        final List<Bloque> bloques = new ArrayList<>();
         Base base;
     }
 

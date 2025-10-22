@@ -43,7 +43,7 @@ public class Bloque implements Delimitable, Colocable, Destructible {
 
     @Override
     public void recibirDano(int dano) {
-        resistencia.recibirDano(this, dano);
+        resistencia.recibirDano(dano);
     }
 
     @Override

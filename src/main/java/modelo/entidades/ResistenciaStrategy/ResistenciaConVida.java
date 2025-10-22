@@ -1,6 +1,5 @@
 package modelo.entidades.ResistenciaStrategy;
 
-import modelo.entidades.Bloques.Bloque;
 import modelo.interfaces.ResistenciaStrategy;
 
 public class ResistenciaConVida implements ResistenciaStrategy {
@@ -11,7 +10,7 @@ public class ResistenciaConVida implements ResistenciaStrategy {
     }
 
     @Override
-    public void recibirDano(Bloque bloque, int dano) {
+    public void recibirDano(int dano) {
         vida -= dano;
     }
 
