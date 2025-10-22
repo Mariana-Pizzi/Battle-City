@@ -11,13 +11,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class GrillaTest {
     private Grilla grilla;
-    private int COLS = 40;
-    private int FILAS = 30;
-    private int TAMANO = 20;
+    private final int COLS = 40;
+    private final int FILAS = 30;
+    private final int TAMANO = 20;
 
     static class EntidadPrueba implements Posicionable, Delimitable, Visitable {
-        private Coordenada coordenada;
-        private Tamano tamano;
+        private final Coordenada coordenada;
+        private final Tamano tamano;
 
         EntidadPrueba(double x, double y, int ancho, int alto) {
             this.coordenada = new Coordenada(x, y);

@@ -30,7 +30,7 @@
                             </xs:element>
 
                             <!-- Enemies: required, can be empty -->
-                            <xs:element name="enemies" minOccurs="1">
+                            <xs:element name="enemies">
                                 <xs:complexType>
                                     <xs:sequence>
                                         <xs:element name="enemy" minOccurs="0" maxOccurs="unbounded">
@@ -55,7 +55,7 @@
                             </xs:element>
 
                             <!-- Static Objects: required, can be empty -->
-                            <xs:element name="staticObjects" minOccurs="1">
+                            <xs:element name="staticObjects">
                                 <xs:complexType>
                                     <xs:sequence>
                                         <xs:element name="staticObject" minOccurs="0" maxOccurs="unbounded">
