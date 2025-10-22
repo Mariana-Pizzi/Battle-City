@@ -1,7 +1,6 @@
 package modelo.entidades.Config;
 
 import modelo.entidades.Bloques.BloquesModulo;
-import modelo.entidades.PowerUps.PowerUpsModulo;
 
 public class AppConfig {
     private final BloquesModulo bloquesConfig;

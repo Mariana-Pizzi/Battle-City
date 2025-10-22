@@ -3,7 +3,6 @@ package vistas.sprites;
 import javafx.scene.image.Image;
 
 import java.util.EnumMap;
-import java.util.HashMap;
 import java.util.Map;
 
 public class AtlasDeSprites {
