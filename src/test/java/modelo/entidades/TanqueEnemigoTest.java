@@ -1,9 +1,9 @@
 package modelo.entidades;
 
-import modelo.entidades.Tanques.TanqueBasicoFactory;
-import modelo.entidades.Tanques.TanqueBlindadoFactory;
-import modelo.entidades.Tanques.TanquePotenteFactory;
-import modelo.entidades.Tanques.TanqueRapidoFactory;
+import modelo.entidades.tanques.TanqueBasicoFactory;
+import modelo.entidades.tanques.TanqueBlindadoFactory;
+import modelo.entidades.tanques.TanquePotenteFactory;
+import modelo.entidades.tanques.TanqueRapidoFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class TanqueEnemigoTest {
-    private Coordenada coordenada;
     private TanqueBridge basico;
     private TanqueBridge blindado;
     private TanqueBridge potente;
@@ -28,7 +27,7 @@ class TanqueEnemigoTest {
 
     @BeforeEach
     void setUp() {
-        coordenada = new Coordenada(10, 10);
+        Coordenada coordenada = new Coordenada(10, 10);
         basico = new TanqueBasicoFactory().crear(coordenada);
         blindado = new TanqueBlindadoFactory().crear(coordenada);
         potente = new TanquePotenteFactory().crear(coordenada);

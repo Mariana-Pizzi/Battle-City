@@ -1,7 +1,7 @@
 package modelo.interfaces;
 
 import modelo.entidades.Bala;
-import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.bloques.Bloque;
 import modelo.entidades.ImpactoBloque;
 
 public interface ImpactoStrategy {

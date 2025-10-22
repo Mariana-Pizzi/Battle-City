@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.*;
+import modelo.entidades.bloques.*;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -13,7 +13,6 @@ class ImpactoBloqueTest {
     private Coordenada coordenada;
     private Bala bala;
     private ConstructorDeBloques constructor;
-    private BloqueFactory fabricaLadrillo;
     private BloqueFactory fabricaAcero;
     private BloqueFactory fabricaAgua;
     private BloqueFactory fabricaBosque;
@@ -24,7 +23,7 @@ class ImpactoBloqueTest {
         coordenada = new Coordenada(0, 0);
         bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
         constructor = new ConstructorDeBloques();
-        fabricaLadrillo = new BloqueLadrilloFactory();
+        BloqueFactory fabricaLadrillo = new BloqueLadrilloFactory();
         fabricaAcero = new BloqueAceroFactory();
         fabricaAgua = new BloqueAguaFactory();
         fabricaBosque = new BloqueBosqueFactory();

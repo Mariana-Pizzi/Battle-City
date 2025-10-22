@@ -1,7 +1,7 @@
 package modelo.entidades;
 
-import modelo.entidades.PowerUps.PowerUp;
-import modelo.entidades.PowerUps.PowerUpsModulo;
+import modelo.entidades.powerUps.PowerUp;
+import modelo.entidades.powerUps.PowerUpsModulo;
 import modelo.interfaces.PowerUpFactory;
 import java.util.ArrayList;
 import java.util.List;

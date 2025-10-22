@@ -1,7 +1,7 @@
 package vistas;
 
 import javafx.scene.canvas.GraphicsContext;
-import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.bloques.Bloque;
 
 import java.util.List;
 

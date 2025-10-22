@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.bloques.Bloque;
 import modelo.excepciones.JugadoresNuloError;
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Actualizable;

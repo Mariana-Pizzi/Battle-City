@@ -1,7 +1,7 @@
 package modelo.interfaces;
 
 import modelo.entidades.*;
-import modelo.entidades.Bloques.Bloque;
+import modelo.entidades.bloques.Bloque;
 
 public interface Visitor {
     void visitarBloque(Bloque b);

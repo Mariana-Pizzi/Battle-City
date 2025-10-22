@@ -1,9 +1,9 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.*;
-import modelo.entidades.Tanques.TanqueBasicoFactory;
-import modelo.entidades.Tanques.TanqueBlindadoFactory;
-import modelo.entidades.Tanques.TanqueJugadorFactory;
+import modelo.entidades.bloques.*;
+import modelo.entidades.tanques.TanqueBasicoFactory;
+import modelo.entidades.tanques.TanqueBlindadoFactory;
+import modelo.entidades.tanques.TanqueJugadorFactory;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -22,11 +22,6 @@ class InterseccionesTest {
     private Bala balaE3;
     private Coordenada coordenada;
     private TanqueBridge tanque;
-    private ConstructorDeBloques constructor;
-    private BloqueFactory fabricaLadrillo;
-    private BloqueFactory fabricaAcero;
-    private BloqueFactory fabricaAgua;
-    private BloqueFactory fabricaBosque;
     private Bloque ladrillo;
     private Bloque acero;
     private Bloque agua;
@@ -48,11 +43,11 @@ class InterseccionesTest {
 
         tanque = new TanqueJugadorFactory().crear(coordenada);
 
-        constructor = new ConstructorDeBloques();
-        fabricaLadrillo = new BloqueLadrilloFactory();
-        fabricaAcero = new BloqueAceroFactory();
-        fabricaAgua = new BloqueAguaFactory();
-        fabricaBosque = new BloqueBosqueFactory();
+        ConstructorDeBloques constructor = new ConstructorDeBloques();
+        BloqueFactory fabricaLadrillo = new BloqueLadrilloFactory();
+        BloqueFactory fabricaAcero = new BloqueAceroFactory();
+        BloqueFactory fabricaAgua = new BloqueAguaFactory();
+        BloqueFactory fabricaBosque = new BloqueBosqueFactory();
 
         ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
         acero = constructor.crearBloque(coordenada, fabricaAcero);

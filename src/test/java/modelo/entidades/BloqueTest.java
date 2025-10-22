@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.*;
+import modelo.entidades.bloques.*;
 import modelo.interfaces.BloqueFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,30 +12,25 @@ class BloqueTest {
     private Coordenada coordenada;
     private TanqueBridge tanque;
     private Bala bala;
-    private ConstructorDeBloques constructor;
-    private BloqueFactory fabricaLadrillo;
-    private BloqueFactory fabricaAcero;
-    private BloqueFactory fabricaAgua;
-    private BloqueFactory fabricaBosque;
     private Bloque ladrillo;
     private Bloque acero;
     private Bloque agua;
     private Bloque bosque;
 
-    private TanqueBridge nuevoTanque(Coordenada c, int vida) {
-        return new TanqueBridge(c, vida, 2, 1, new BalaTest.ControlTest(), AspectoTanque.ENEMIGO_BLINDADO);
+    private TanqueBridge nuevoTanque(Coordenada c) {
+        return new TanqueBridge(c, 1, 2, 1, new BalaTest.ControlTest(), AspectoTanque.ENEMIGO_BLINDADO);
     }
 
     @BeforeEach
     void setUp() {
         coordenada = new Coordenada(10, 2);
-        tanque = nuevoTanque(coordenada, 1);
+        tanque = nuevoTanque(coordenada);
         bala = new Bala(coordenada, Direccion.ARRIBA, 1, OrigenBala.ENEMIGO);
-        constructor = new ConstructorDeBloques();
-        fabricaLadrillo = new BloqueLadrilloFactory();
-        fabricaAcero   = new BloqueAceroFactory();
-        fabricaAgua    = new BloqueAguaFactory();
-        fabricaBosque  = new BloqueBosqueFactory();
+        ConstructorDeBloques constructor = new ConstructorDeBloques();
+        BloqueFactory fabricaLadrillo = new BloqueLadrilloFactory();
+        BloqueFactory fabricaAcero = new BloqueAceroFactory();
+        BloqueFactory fabricaAgua = new BloqueAguaFactory();
+        BloqueFactory fabricaBosque = new BloqueBosqueFactory();
         ladrillo = constructor.crearBloque(coordenada, fabricaLadrillo);
         acero    = constructor.crearBloque(coordenada, fabricaAcero);
         agua     = constructor.crearBloque(coordenada, fabricaAgua);

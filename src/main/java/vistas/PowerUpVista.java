@@ -1,7 +1,7 @@
 package vistas;
 
 import javafx.scene.canvas.GraphicsContext;
-import modelo.entidades.PowerUps.PowerUp;
+import modelo.entidades.powerUps.PowerUp;
 import modelo.entidades.Tablero;
 
 public class PowerUpVista extends Vista {

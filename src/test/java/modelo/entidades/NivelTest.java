@@ -1,8 +1,8 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.Bloque;
-import modelo.entidades.Tanques.TanqueBasicoFactory;
-import modelo.entidades.Tanques.TanqueJugadorFactory;
+import modelo.entidades.bloques.Bloque;
+import modelo.entidades.tanques.TanqueBasicoFactory;
+import modelo.entidades.tanques.TanqueJugadorFactory;
 import modelo.excepciones.JugadoresNuloError;
 import modelo.excepciones.RelojNuloError;
 import org.junit.jupiter.api.BeforeEach;
@@ -15,7 +15,6 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NivelTest {
-    private Coordenada cBaseSpawn;
     private Base base;
 
     private List<Bloque> bloques;
@@ -28,7 +27,7 @@ class NivelTest {
 
     @BeforeEach
     void setUp() {
-        cBaseSpawn = new Coordenada(390, 590);
+        Coordenada cBaseSpawn = new Coordenada(390, 590);
         base  = new Base(cBaseSpawn);
         basico = new TanqueBasicoFactory().crear(new Coordenada(100, 100));
         bloques = new ArrayList<>();

@@ -1,9 +1,9 @@
 package modelo.entidades;
 
-import modelo.entidades.Tanques.TanqueBasicoFactory;
-import modelo.entidades.Tanques.TanqueBlindadoFactory;
-import modelo.entidades.Tanques.TanquePotenteFactory;
-import modelo.entidades.Tanques.TanqueRapidoFactory;
+import modelo.entidades.tanques.TanqueBasicoFactory;
+import modelo.entidades.tanques.TanqueBlindadoFactory;
+import modelo.entidades.tanques.TanquePotenteFactory;
+import modelo.entidades.tanques.TanqueRapidoFactory;
 import modelo.interfaces.*;
 
 import java.util.Random;

@@ -1,8 +1,8 @@
 package modelo.entidades;
 
-import modelo.entidades.Tanques.TanqueBasicoFactory;
-import modelo.entidades.Tanques.TanqueBlindadoFactory;
-import modelo.entidades.Tanques.TanqueJugadorFactory;
+import modelo.entidades.tanques.TanqueBasicoFactory;
+import modelo.entidades.tanques.TanqueBlindadoFactory;
+import modelo.entidades.tanques.TanqueJugadorFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -12,9 +12,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class PowerUpTest {
     static class RelojControlable extends Reloj {
-        private long now;
+        private final long now;
         RelojControlable(long startNanos) { this.now = startNanos; }
-        public void avanzarMs(long ms) { this.now += ms * 1_000_000L; }
         @Override public long tiempoActualNanos() { return now; }
         @Override public double milisDesdeUltimoAvance() { return 0.0; }
     }

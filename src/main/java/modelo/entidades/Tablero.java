@@ -1,7 +1,7 @@
 package modelo.entidades;
 
-import modelo.entidades.Bloques.Bloque;
-import modelo.entidades.PowerUps.PowerUp;
+import modelo.entidades.bloques.Bloque;
+import modelo.entidades.powerUps.PowerUp;
 import modelo.excepciones.RelojNuloError;
 import modelo.interfaces.Actualizable;
 import modelo.interfaces.Colocable;

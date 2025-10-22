@@ -1,6 +1,6 @@
 package modelo.entidades;
 
-import modelo.entidades.Tanques.TanqueJugadorFactory;
+import modelo.entidades.tanques.TanqueJugadorFactory;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -15,8 +15,8 @@ class TanqueJugadorTest {
     private RelojControlable reloj;
 
     static final class RelojControlable extends Reloj {
-        private long ahoraNanos;
-        private double ultimoDeltaMs;
+        private final long ahoraNanos;
+        private final double ultimoDeltaMs;
 
         RelojControlable(long inicioNanos) {
             this.ahoraNanos = inicioNanos;
